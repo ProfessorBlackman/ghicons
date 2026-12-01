@@ -9,5 +9,6 @@
   },
   /* Vite builds the JavaScript; tsc only emits the declarations, so nothing
      from the playground or Storybook can leak into the published package. */
-  "include": ["src"]
+  "include": ["src"],
+  "exclude": ["src/**/*.test.ts", "src/**/*.test.tsx"]
 }

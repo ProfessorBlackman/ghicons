@@ -6,9 +6,12 @@ export interface IconProps extends React.SVGProps<SVGSVGElement> {
     className?: string;
     style?: React.CSSProperties;
     viewBox?: string;
-    // onClick?: (event: React.MouseEvent<SVGSVGElement, MouseEvent>) => void;
-    // onMouseEnter?: (event: React.MouseEvent<SVGSVGElement, MouseEvent>) => void;
-    // onMouseLeave?: (event: React.MouseEvent<SVGSVGElement, MouseEvent>) => void;
+    /**
+     * Accessible name, rendered as a `<title>` inside the svg. Setting it (or
+     * `aria-label`/`aria-labelledby`) marks the icon as meaningful; without
+     * one the icon is treated as decorative and hidden from screen readers.
+     */
+    title?: string;
 }
 
 export interface IconComponent extends React.FC<IconProps> {

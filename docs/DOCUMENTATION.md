@@ -92,6 +92,7 @@ Icons are named exports, so bundlers tree-shake the ones you don't use. They def
 | `size` | `number \| string` | `24` | Numbers are pixels; strings take any CSS unit |
 | `color` | `string` | `currentColor` | Icon colour |
 | `viewBox` | `string` | `0 0 24 24` | SVG viewBox |
+| `title` | `string` | — | Accessible name; marks the icon as meaningful |
 | `className` | `string` | — | CSS classes |
 | `style` | `React.CSSProperties` | — | Inline styles |
 
@@ -109,14 +110,17 @@ Works in Next.js Client and Server Components. No CSS import is needed.
 
 ## Accessibility
 
-You decide whether an icon is meaningful or decorative:
+Icons are decorative by default: they render with `aria-hidden="true"` and screen readers skip them. Give one an accessible name to make it meaningful:
 
 ```tsx
-<GyeNyame role="img" aria-label="Gye Nyame symbol" />    {/* meaningful */}
-<button><GyeNyame aria-hidden="true" /> Learn more</button>  {/* decorative */}
+<GyeNyame title="Gye Nyame" />                    {/* <title> + role="img" + aria-labelledby */}
+<GyeNyame aria-label="Gye Nyame" />               {/* role="img" + aria-label */}
+<button><GyeNyame /> Learn more</button>         {/* decorative: hidden automatically */}
 ```
 
-The same attributes work on inlined SVGs.
+`title` also shows as a tooltip on hover. Explicit `role` or `aria-*` props always win over these defaults. `data-testid` passes through for tests.
+
+On inlined SVGs, add these attributes yourself.
 
 ## Categories
 
