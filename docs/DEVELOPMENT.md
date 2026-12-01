@@ -89,7 +89,11 @@ Use `-C`, not `--filter` (`pack` isn't recursive). `--pack-destination` resolves
 
 ## Testing
 
-Coverage is thin: the metadata contract is tested. New tooling should come with tests, ideally for pipeline invariants — every SVG yields a registry entry and component, regeneration is identical, deletions remove exports, every export renders.
+`pnpm test` covers the metadata contract, the React generator (one component per icon, deterministic output, renames and deletions leave nothing behind), the shared `SvgIcon` accessibility behaviour, and every generated icon rendering without React warnings. It needs no prior build.
+
+`tools/verify-packages.mjs` runs after the build and checks the packages themselves, including that importing one icon from `dist` tree-shakes the other 105.
+
+New tooling should come with tests for its pipeline invariants.
 
 ## Website
 
