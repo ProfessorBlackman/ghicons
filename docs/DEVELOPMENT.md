@@ -89,9 +89,11 @@ Use `-C`, not `--filter` (`pack` isn't recursive). `--pack-destination` resolves
 
 ## Testing
 
-`pnpm test` covers the metadata contract, the React generator (one component per icon, deterministic output, renames and deletions leave nothing behind), the shared `SvgIcon` accessibility behaviour, and every generated icon rendering without React warnings. It needs no prior build.
+`pnpm test` covers the metadata contract, the React and Storybook generators (one output per icon, deterministic, renames and deletions leave nothing behind), the shared `SvgIcon` accessibility behaviour, and every generated icon rendering without React warnings. It needs no prior build.
 
-`tools/verify-packages.mjs` runs after the build and checks the packages themselves, including that importing one icon from `dist` tree-shakes the other 105.
+`tools/verify-packages.mjs` runs after the build and checks the packages themselves, including that importing one icon from `dist` tree-shakes the other 105. Pull requests run validation, tests, the build, this check and a Storybook build.
+
+Storybook has a story per icon (sizes, colours, and the decorative, `title` and `aria-label` cases, with the icon's meaning on its docs page) and an `Overview/Gallery` of the whole collection.
 
 New tooling should come with tests for its pipeline invariants.
 

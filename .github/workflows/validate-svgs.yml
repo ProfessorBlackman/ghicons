@@ -43,3 +43,15 @@ jobs:
       # and that it reaches the canonical representation intact.
       - name: Pipeline tests
         run: pnpm test
+
+      # validate -> generate -> build, then the release gate's package checks
+      # (including tree-shaking), so a PR finds out before a release does.
+      - name: Build packages
+        run: pnpm run build
+
+      - name: Verify packages
+        run: node tools/verify-packages.mjs
+
+      # Stories are generated, so a pipeline change can break them silently.
+      - name: Build Storybook
+        run: pnpm run build-storybook --quiet

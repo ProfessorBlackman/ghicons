@@ -37,7 +37,7 @@ GHIcons is in pre-1.0 development, growing from a React icon library into a fram
 - [ ] Cultural review of the authored meanings
 - [x] React: `aria-label`/`title` and `data-testid` support; icons decorative by default
 - [x] React: tests (generator invariants, every icon renders) and verified tree-shaking
-- [ ] React: full Storybook coverage
+- [x] React: full Storybook coverage (accessibility stories, meanings, gallery; built in CI)
 
 ## v1.0 — Stable GHIcons
 
