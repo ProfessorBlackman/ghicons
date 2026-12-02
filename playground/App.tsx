@@ -18,6 +18,8 @@ type Category = 'all' | (string & {})
 
 interface IconEntry {
   name: string
+  /** Sentence-case display name from the registry, e.g. "Gye Nyame". */
+  title: string
   component: IconComponent
   category: string
 }
@@ -34,9 +36,9 @@ interface IconEntry {
 const components = Icons as unknown as Record<string, IconComponent | undefined>
 
 const ALL_ICONS: IconEntry[] = registry
-  .map(({ name, category }) => {
+  .map(({ name, title, category }) => {
     const component = components[name]
-    return component ? { name, component, category } : null
+    return component ? { name, title, component, category } : null
   })
   .filter((entry): entry is IconEntry => entry !== null)
   .sort((a, b) => a.name.localeCompare(b.name))
@@ -283,7 +285,7 @@ function GalleryPage({ bg }: { bg: 'light' | 'dark' }) {
     const q = query.trim().toLowerCase()
     return ALL_ICONS.filter(entry => {
       const matchCat = category === 'all' || entry.category === category
-      const matchQ = !q || entry.name.toLowerCase().includes(q)
+      const matchQ = !q || entry.name.toLowerCase().includes(q) || entry.title.toLowerCase().includes(q)
       return matchCat && matchQ
     })
   }, [query, category])
@@ -433,7 +435,7 @@ function GalleryPage({ bg }: { bg: 'light' | 'dark' }) {
         <div className="twoCol">
           <section className="grid" aria-label="Icon gallery">
             {filtered.map(entry => {
-              const { name, component: Icon } = entry
+              const { name, title, component: Icon } = entry
               const isSelected = name === selectedName
               return (
                 <button
@@ -441,12 +443,12 @@ function GalleryPage({ bg }: { bg: 'light' | 'dark' }) {
                   type="button"
                   className={`tile ${isSelected ? 'selected' : ''}`}
                   onClick={() => setSelectedName(name)}
-                  title={`Preview "${name}"`}
+                  title={`Preview ${title} (${name})`}
                 >
                   <div className="iconWrap" aria-hidden="true">
                     <Icon size={28} color={bg === 'dark' ? '#E5E7EB' : '#111827'} />
                   </div>
-                  <div className="iconName">{name}</div>
+                  <div className="iconName">{title}</div>
                 </button>
               )
             })}
@@ -458,7 +460,7 @@ function GalleryPage({ bg }: { bg: 'light' | 'dark' }) {
           <aside className="previewPanel" aria-label="Selected icon preview">
             <div className="previewHeader">
               <div className="previewTitleBlock">
-                <div className="previewTitle">{selectedName || 'Select an icon'}</div>
+                <div className="previewTitle">{selectedEntry?.title ?? 'Select an icon'}</div>
                 <div className="previewSub">Live preview updates as you change size/color.</div>
               </div>
               <div className="previewActions">

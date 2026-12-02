@@ -24,7 +24,7 @@ Before drawing anything, read the [Icon Specification](ICON-SPEC.md) (the rules)
    </svg>
    ```
    `viewBox` exactly `0 0 24 24`; `currentColor` only; vector only; no scripts, imports or remote references.
-5. **Name it** in PascalCase with no numeric or `Icon` suffix (`GyeNyame.svg`). The name becomes the identifier everywhere, and renaming later is breaking.
+5. **Name it** in UpperCamelCase after the symbol (`GyeNyame.svg`). A second traditional form of an existing symbol takes the next number (`Sankofa2.svg`); no `Icon` suffix or [reserved suffix](ICON-SPEC.md#reserved-suffixes). The name becomes the identifier everywhere, and renaming later is breaking.
 6. **Add metadata** (optional) in `metadata/<category>/<Name>.json`:
    ```json
    { "meaning": "…", "keywords": ["…"], "aliases": ["…"], "references": ["…"] }

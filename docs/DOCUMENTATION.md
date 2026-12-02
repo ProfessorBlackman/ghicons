@@ -54,6 +54,7 @@ import registry from "ghicons/registry.json";
 registry.icons.find(i => i.slug === "gye-nyame");
 // {
 //   name: "GyeNyame",
+//   title: "Gye Nyame",
 //   slug: "gye-nyame",
 //   category: "adinkra",
 //   viewBox: "0 0 24 24",
@@ -67,10 +68,10 @@ registry.icons.find(i => i.slug === "gye-nyame");
 
 Or use the accessors: `import { icons, categories, getIcon, iconsByCategory } from "ghicons"`.
 
-`name`, `slug`, `category`, `viewBox` and `file` are always present. `meaning`, `note`, `keywords`, `aliases` and `references` are optional — treat them that way:
+`name`, `title`, `slug`, `category`, `viewBox` and `file` are always present. Show people the `title` (sentence case, e.g. "Gye Nyame"); `name` is the identifier for code. `meaning`, `note`, `keywords`, `aliases` and `references` are optional — treat them that way:
 
 ```js
-const label = icon.meaning ?? icon.name;
+const label = icon.meaning ?? icon.title;
 ```
 
 Full schema: [ICON-SPEC.md](ICON-SPEC.md#the-icon-registry).

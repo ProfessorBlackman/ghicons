@@ -46,19 +46,37 @@ See the [SVG Style Guide](wiki/SVG-Style-Guide.md).
 
 ## File naming
 
-Filenames are **PascalCase** and become the identifier everywhere:
+An icon's **name** is UpperCamelCase. It is the filename and the component name, and every other identifier is derived from it:
 
 ```text
 svg/adinkra/GyeNyame.svg
-  → import { GyeNyame } from "@ghicons/react"
-  → slug "gye-nyame"
+  → import { GyeNyame } from "@ghicons/react"     name   UpperCamelCase
+  → slug "gye-nyame"                               slug   kebab-case
+  → title "Gye Nyame"                              title  sentence case
   → ghicons/svg/adinkra/GyeNyame.svg
 ```
 
-Use the symbol's recognised name; keep it descriptive and free of abbreviations. Not allowed:
+**Everywhere a person reads the name** (the website, docs, Storybook, accessible names) use the **title**, in sentence case. It is derived from the name: the first word keeps its capital, later words are lower-cased, and acronyms stay upper case (`UACNkanea` → "UAC nkanea"). Derivation can't know proper nouns, so an icon's metadata may override the title, changing capitalisation and spacing but never spelling (`GyeNyame` → "Gye Nyame", since Nyame is God).
 
-- numeric disambiguators (`Sankofa1`) — two forms of one symbol are [variants](#future-extensions), not numbers
-- an `Icon` suffix (`GhanaCedisIcon`)
+Use the symbol's recognised name; keep it descriptive and free of abbreviations.
+
+### Shape variants
+
+When a symbol has more than one traditional form, as Sankofa does (the bird and the heart), the forms are **numbered**. The first keeps the plain name; later forms are numbered from 2, consecutively:
+
+```text
+Sankofa      the bird      title "Sankofa"
+Sankofa2     the heart     title "Sankofa 2"
+Sankofa3     a third form  (only once Sankofa2 exists)
+```
+
+Adding a form never renames an existing icon. `Sankofa1`, `Sankofa02`, a gap (`Sankofa3` without `Sankofa2`) and a number without its plain form are all rejected.
+
+### Reserved suffixes
+
+Style variants (filled/outline/weight/duotone) will be named with a suffix, so no name may end in one of: `Outline`, `Outlined`, `Filled`, `Solid`, `Duotone`, `Thin`, `Light`, `Regular`, `Bold`. An `Icon` suffix (`GhanaCedisIcon`) is also rejected; every entry is an icon.
+
+The rules live in `tools/naming.mjs`.
 
 Renaming a published icon is a **breaking change**.
 
@@ -78,6 +96,7 @@ A category is a directory under `svg/` (`adinkra`, `general`, `national`). Its n
   "icons": [
     {
       "name": "GyeNyame",
+      "title": "Gye Nyame",
       "slug": "gye-nyame",
       "category": "adinkra",
       "viewBox": "0 0 24 24",
@@ -94,6 +113,7 @@ A category is a directory under `svg/` (`adinkra`, `general`, `national`). Its n
 | Field | Source | Required |
 |---|---|---|
 | `name` | Filename | ✅ |
+| `title` | `name` in sentence case, or the authored override | ✅ |
 | `slug` | `name` in kebab-case | ✅ |
 | `category` | Directory | ✅ |
 | `viewBox` | The SVG | ✅ |
@@ -119,6 +139,7 @@ Authored fields live in `metadata/`, one JSON file per icon mirroring its SVG pa
 
 | Field | Rule |
 |---|---|
+| `title` | Only to override the derived title, e.g. for a proper noun. ≤ 80 characters; may change capitalisation and spacing, not letters |
 | `meaning` | One line, ≤ 240 characters |
 | `note` | ≤ 1200 characters: origin, variations, contested readings |
 | `keywords` | ≤ 24 entries, each ≤ 32 chars; lowercase letters, digits, spaces, hyphens |
@@ -167,7 +188,7 @@ The pipeline runs SVGO. Optimisation must never change how an icon looks; a visu
 | Colour | Only `currentColor` or `none` |
 | Raster / base64 | None |
 | Scripts / imports | None, and no remote references |
-| Filename | PascalCase, no numeric or `Icon` suffix |
+| Filename | UpperCamelCase; variants numbered from 2, consecutively, with the plain form present; no reserved or `Icon` suffix |
 
 ## Adding or modifying an icon
 
@@ -184,6 +205,8 @@ None — every icon meets this spec. Exceptions, when they exist, are listed in 
 
 Fixed in `0.1.0`: `GhanaCedisIcon` (off-canvas, rendered blank) became `GhanaCedi`; 103 hardcoded `fill='#fff'` became `currentColor`; `Sankofa1` became `SankofaHeart`.
 
+In `0.3.0`: `SankofaHeart` became `Sankofa2` under the shape-variant rule.
+
 ## Versioning
 
 | Change | Version |
@@ -199,6 +222,6 @@ Full policy: [Release Process](wiki/Release-Process.md).
 ## Future extensions
 
 - **Multicolour / duotone** — opt-in with a declared palette and a registry flag
-- **Variants** — filled/outline/weight. `Sankofa` / `SankofaHeart` is the first pair to model; their names should not change
+- **Style variants** — filled/outline/weight/duotone, named with the [reserved suffixes](#reserved-suffixes)
 - **16px-optimised set**, if needed
 - **Structured provenance** and **localised names** in Ghanaian languages

@@ -7,11 +7,12 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { accessibleName, renderStories, writeStories } from './stories.mjs';
-import { loadIcons } from '../canonical.mjs';
+import { renderStories, writeStories } from './stories.mjs';
+import { loadIcons, toTitle } from '../canonical.mjs';
 
-const icon = (name, metadata = {}, category = 'adinkra') => ({
+const icon = (name, metadata = {}, category = 'adinkra', title = toTitle(name)) => ({
     name,
+    title,
     category,
     viewBox: '0 0 24 24',
     body: '<path d="M0 0h24v24H0z"/>',
@@ -34,7 +35,7 @@ describe('renderStories', () => {
     });
 
     it('includes the accessibility stories', () => {
-        const source = renderStories([icon('GyeNyame', { aliases: ['Gye Nyame'] })])['GyeNyame.stories.tsx'];
+        const source = renderStories([icon('GyeNyame', {}, 'adinkra', 'Gye Nyame')])['GyeNyame.stories.tsx'];
         expect(source).toContain('export const Decorative: Story');
         expect(source).toContain(`export const WithTitle: Story = { args: { size: 48, title: "Gye Nyame" } };`);
         expect(source).toContain(`export const WithAriaLabel: Story = { args: { size: 48, 'aria-label': "Gye Nyame" } };`);
@@ -57,14 +58,11 @@ describe('renderStories', () => {
     });
 });
 
-describe('accessibleName', () => {
-    it('prefers the first alias', () => {
-        expect(accessibleName(icon('GyeNyame', { aliases: ['Gye Nyame', 'Except God'] }))).toBe('Gye Nyame');
-    });
-
-    it('splits the component name otherwise', () => {
-        expect(accessibleName(icon('BlackStar'))).toBe('Black Star');
-        expect(accessibleName(icon('UACNkanea'))).toBe('UAC Nkanea');
+describe('display names', () => {
+    it('uses the sentence-case title in the gallery and the decorative story', () => {
+        const files = renderStories([icon('AkomaNtoso')]);
+        expect(files['Gallery.stories.tsx']).toContain('"title": "Akoma ntoso"');
+        expect(files['AkomaNtoso.stories.tsx']).toContain('<AkomaNtoso {...args} /> Akoma ntoso');
     });
 });
 

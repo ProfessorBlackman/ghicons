@@ -24,7 +24,7 @@ assignees: ''
 
 ## Suggested Icon Name
 
-<!-- PascalCase name for the React component, e.g. GyeNyame, SankofaBird -->
+<!-- UpperCamelCase name for the React component, e.g. GyeNyame; a second form of an existing symbol is numbered, e.g. Sankofa2 -->
 
 ## Additional Notes
 

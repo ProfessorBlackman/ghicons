@@ -41,8 +41,9 @@ for (const icon of icons) {
 // Derived fields are written first and the authored ones spread over them, so
 // the shape is predictable; a sidecar cannot overwrite a derived field because
 // validation rejects one that names it.
-const entries = icons.map(({ name, slug, category, viewBox, file, metadata }) => ({
+const entries = icons.map(({ name, title, slug, category, viewBox, file, metadata }) => ({
     name,
+    title,
     slug,
     category,
     viewBox,
@@ -111,8 +112,10 @@ fs.writeFileSync(
     `${banner}
 /** A single icon in the GHIcons collection. */
 export interface Icon {
-  /** PascalCase name, and the identifier used by framework integrations. */
+  /** UpperCamelCase name, and the identifier used by framework integrations. */
   name: string;
+  /** Display name in sentence case, e.g. "Gye Nyame", "Sankofa 2". */
+  title: string;
   /** Kebab-case identifier, stable across every distribution channel. */
   slug: string;
   /** The icon's category, taken from its directory in the collection. */

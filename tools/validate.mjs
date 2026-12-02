@@ -22,6 +22,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { optimize } from 'svgo';
 import { iconFor, loadMetadata, META_DIR, SVG_DIR } from './metadata.mjs';
+import { checkName } from './naming.mjs';
 
 const SPEC = 'docs/ICON-SPEC.md';
 
@@ -133,30 +134,12 @@ const RULES = [
                         : null,
     },
     {
-        id: 'naming/pascalcase',
+        id: 'naming/name',
+        // Needs the whole collection: a numbered variant is only valid when
+        // its first form exists.
         check: (_src, file) => {
-            const name = path.basename(file, '.svg');
-            return /^[A-Z][A-Za-z0-9]*$/.test(name)
-                ? null
-                : `filename \`${name}.svg\` is not PascalCase (e.g. \`GyeNyame.svg\`)`;
-        },
-    },
-    {
-        id: 'naming/numeric-suffix',
-        check: (_src, file) => {
-            const name = path.basename(file, '.svg');
-            return /\d$/.test(name)
-                ? `filename \`${name}.svg\` ends in a digit — name the symbol, do not number it`
-                : null;
-        },
-    },
-    {
-        id: 'naming/icon-suffix',
-        check: (_src, file) => {
-            const name = path.basename(file, '.svg');
-            return /Icon$/.test(name)
-                ? `filename \`${name}.svg\` has a redundant \`Icon\` suffix — every entry is an icon`
-                : null;
+            const problems = checkName(path.basename(file, '.svg'), ALL_NAMES);
+            return problems.length ? `filename ${problems.join('; ')}` : null;
         },
     },
 ];
@@ -189,6 +172,10 @@ function collectOrphans(dir, out = []) {
 }
 
 const files = (targets.length ? targets : collect(SVG_DIR)).map((f) => f.split(path.sep).join('/')).sort();
+
+// Every name in the collection, even when only some files are being checked:
+// a numbered variant is valid only if its first form exists.
+const ALL_NAMES = new Set(collect(SVG_DIR).map((f) => path.basename(f, '.svg')));
 
 if (!files.length) {
     console.error(`No SVG files found in ${SVG_DIR}/`);

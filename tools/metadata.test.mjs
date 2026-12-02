@@ -118,6 +118,28 @@ describe('checkMetadata', () => {
     });
 });
 
+describe('title', () => {
+    it('accepts an override that changes only capitalisation', () => {
+        expect(checkMetadata({ title: 'Gye Nyame' }, { name: 'GyeNyame' })).toEqual([]);
+    });
+
+    it('accepts any capitalisation, including all lower case', () => {
+        expect(errors({ title: 'Black star' }, { name: 'BlackStar' })).toEqual([]);
+    });
+
+    it('rejects an override that changes the spelling', () => {
+        expect(errors({ title: 'Gye Onyame' }, { name: 'GyeNyame' })).toEqual([expect.stringContaining('must spell `GyeNyame`')]);
+    });
+
+    it('flags an override identical to the derived title', () => {
+        expect(warnings({ title: 'Gye nyame' }, { name: 'GyeNyame' })).toEqual([expect.stringContaining('derived anyway')]);
+    });
+
+    it.each([' Gye Nyame', 'Gye  Nyame', 'Gye\nNyame', '', 42])('rejects the malformed title %j', (title) => {
+        expect(errors({ title }, { name: 'GyeNyame' })).toHaveLength(1);
+    });
+});
+
 describe('file layout', () => {
     it('mirrors an icon path under metadata/', () => {
         expect(sidecarFor('svg/adinkra/GyeNyame.svg')).toBe(path.join('metadata', 'adinkra', 'GyeNyame.json'));
