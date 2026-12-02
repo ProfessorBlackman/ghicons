@@ -1,0 +1,69 @@
+name: Cultural Review
+description: Confirm or correct the name, meaning or notes recorded for an icon
+title: "[Cultural Accuracy]: "
+labels: ["cultural-review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reviewing. Every icon's name, meaning and notes were researched from published sources (Willis, Arthur, Rattray and others) but have not yet been checked by someone who knows the symbols first-hand. **A confirmation that an entry is right is as valuable as a correction.**
+
+        You can see what is recorded for each icon on the [tracking issue](https://github.com/ProfessorBlackman/ghicons/issues/21) or in [`metadata/`](https://github.com/ProfessorBlackman/ghicons/tree/dev/metadata). One issue per icon, please. See the [Cultural Guidelines](https://github.com/ProfessorBlackman/ghicons/wiki/Cultural-Guidelines).
+
+  - type: input
+    id: icon
+    attributes:
+      label: Icon
+      description: The icon's name as it appears in GHIcons.
+      placeholder: e.g. GyeNyame
+    validations:
+      required: true
+
+  - type: dropdown
+    id: verdict
+    attributes:
+      label: Verdict
+      options:
+        - Accurate as recorded
+        - Mostly accurate, with a small correction
+        - Meaning is wrong
+        - Name or spelling is wrong
+        - Another reading or regional variation is missing
+        - The drawing does not match the symbol
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: What is right or wrong, and what it should say instead. Include the Akan (or other local-language) name and its literal translation if you can.
+    validations:
+      required: true
+
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: |
+        Books, articles, institutions or people that support your review. Required for a correction, since every meaning in GHIcons must cite where it came from. Wikipedia alone is not enough. If your knowledge is first-hand (for example from family, a chief's palace or an adinkra workshop), describe that here.
+      placeholder: |
+        e.g. Willis, W. Bruce. The Adinkra Dictionary (1998), p. 112
+        e.g. Learned from adinkra stampers in Ntonso
+
+  - type: checkboxes
+    id: basis
+    attributes:
+      label: Your background
+      description: Optional, but it helps maintainers weigh reviews. Tick any that apply.
+      options:
+        - label: I speak Twi, Fante or another Ghanaian language
+        - label: I am from a community where this symbol is used
+        - label: I make or work with the symbols (adinkra stamping, kente weaving, carving, design)
+        - label: I study or teach Ghanaian culture, history or art
+
+  - type: input
+    id: credit
+    attributes:
+      label: Credit
+      description: Optional. How you would like to be credited if your review is used. Leave blank to be credited by your GitHub username.

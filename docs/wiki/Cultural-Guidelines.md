@@ -40,8 +40,12 @@ Beyond Adinkra, GHIcons welcomes national symbols, symbols from Ghana's many eth
 
 Sacred or ceremonial symbols are included as part of the cultural record, but describe them respectfully, not as decorative shorthand. If unsure whether one belongs, raise it in [Discussions](../discussions/categories/icon-ideas) first.
 
-## Reporting an inaccuracy
+## Reviewing existing meanings
 
-Open an issue titled `[Cultural Accuracy] IconName`, describe the problem, and cite a source for the correction. Accuracy matters more than icon count.
+The recorded meanings come from published sources but have not yet been checked by people who know the symbols first-hand. The [cultural review tracking issue](https://github.com/ProfessorBlackman/ghicons/issues/21) lists every icon with what is recorded for it.
+
+To review one, open a [Cultural Review](https://github.com/ProfessorBlackman/ghicons/issues/new?template=cultural_review.yml): say whether the entry is accurate, and if not, what it should say and how you know. Confirmations count as much as corrections. First-hand knowledge (from family, a palace, an adinkra workshop) is welcome; describe it in the sources field. A correction still needs a source a maintainer can cite.
+
+The same form is how to report an inaccuracy at any time. Accuracy matters more than icon count.
 
 Questions go to [Discussions](../discussions). See also: [SVG Style Guide](SVG-Style-Guide) · [Contributing](../blob/dev/docs/CONTRIBUTING.md)
