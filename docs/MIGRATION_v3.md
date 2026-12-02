@@ -1,0 +1,48 @@
+# Migration v3 — `0.2.x` → `0.3.0`
+
+## `SankofaHeart` is now `Sankofa2`
+
+Different traditional forms of one symbol are now numbered: the first form keeps the plain name, and later forms are numbered from 2. `Sankofa` (the bird) is unchanged; the heart form is renamed.
+
+| Before | After |
+|---|---|
+| `SankofaHeart` | `Sankofa2` |
+| slug `sankofa-heart` | slug `sankofa-2` |
+| `ghicons/svg/adinkra/SankofaHeart.svg` | `ghicons/svg/adinkra/Sankofa2.svg` |
+
+```diff
+- import { SankofaHeart } from '@ghicons/react';
++ import { Sankofa2 } from '@ghicons/react';
+```
+
+```diff
+- getIcon('sankofa-heart');
++ getIcon('sankofa-2');
+```
+
+Search still finds it as "Sankofa Heart", which stays an alias.
+
+## Icons are decorative by default (`@ghicons/react`)
+
+An icon without an accessible name now renders with `aria-hidden="true"`, so screen readers skip it. Name an icon to make it meaningful:
+
+```tsx
+<GyeNyame title="Gye Nyame" />        {/* <title>, role="img" */}
+<GyeNyame aria-label="Gye Nyame" />   {/* role="img" */}
+```
+
+If you relied on screen readers announcing an unnamed icon, add a `title` or `aria-label`. Explicit `role` and `aria-*` props still win.
+
+## New registry field: `title`
+
+Every registry entry has a `title`: the icon's display name in sentence case ("Gye Nyame", "Akoma ntoso", "Sankofa 2"). Use it wherever a person reads the name; `name` stays the identifier for code.
+
+```diff
+- const label = icon.meaning ?? icon.name;
++ const label = icon.meaning ?? icon.title;
+```
+
+## Contributors
+
+- A metadata file may set `title` to override the derived one, for proper nouns. It may change capitalisation and spacing, not spelling.
+- Numbered names must start at 2, have no gaps, and have a plain form. Names may not end in a suffix reserved for style variants (`Outline`, `Filled`, `Duotone`, …). See [ICON-SPEC.md](ICON-SPEC.md#file-naming).

@@ -38,7 +38,8 @@ iconsByCategory('national');   // [BlackStar, GhanaFlag]
 
 | Field | Always present | Description |
 |---|:---:|---|
-| `name` | ✅ | PascalCase name |
+| `name` | ✅ | UpperCamelCase identifier for code |
+| `title` | ✅ | Display name in sentence case, e.g. "Gye Nyame" |
 | `slug` | ✅ | Kebab-case identifier |
 | `category` | ✅ | `adinkra`, `general`, `national` |
 | `viewBox` | ✅ | `0 0 24 24` |

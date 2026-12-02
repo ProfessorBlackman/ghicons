@@ -14,6 +14,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { optimize } from 'svgo';
 import { loadMetadata, sidecarFor } from './metadata.mjs';
+import { toSlug, toTitle } from './naming.mjs';
+
+export { toSlug, toTitle };
 
 /** Repo root, so every tool works regardless of the directory it runs from. */
 export const ROOT = fileURLToPath(new URL('..', import.meta.url));
@@ -42,14 +45,6 @@ const SVGO_CONFIG = {
     plugins: ['preset-default'],
 };
 
-/** `GyeNyame` → `gye-nyame`, `UACNkanea` → `uac-nkanea`. */
-export function toSlug(name) {
-    return name
-        .replace(/([a-z0-9])([A-Z])/g, '$1-$2')
-        .replace(/([A-Z]+)([A-Z][a-z])/g, '$1-$2')
-        .toLowerCase();
-}
-
 function walk(dir, out = []) {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
         const full = path.join(dir, entry.name);
@@ -68,7 +63,7 @@ function walk(dir, out = []) {
  * separately.
  *
  * @returns {Array<{
- *   name: string, slug: string, category: string, viewBox: string,
+ *   name: string, title: string, slug: string, category: string, viewBox: string,
  *   body: string, svg: string, sourcePath: string, file: string,
  *   metadata: Record<string, unknown>
  * }>} sorted by name
@@ -106,8 +101,13 @@ export function loadIcons(svgDir = SVG_DIR, metaDir = META_DIR) {
             );
         }
 
+        // The title is display text, so it lives with the authored fields in the
+        // registry; only its default is derived here.
+        const { title = toTitle(name), ...authored } = metadata;
+
         return {
             name,
+            title,
             slug: toSlug(name),
             category,
             viewBox,
@@ -115,7 +115,7 @@ export function loadIcons(svgDir = SVG_DIR, metaDir = META_DIR) {
             svg: renderSvg({ viewBox, body }),
             sourcePath: sourcePath.split(path.sep).join('/'),
             file: `svg/${category}/${name}.svg`,
-            metadata,
+            metadata: authored,
         };
     });
 

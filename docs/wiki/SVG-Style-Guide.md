@@ -57,7 +57,7 @@ Merge paths that form one shape.
 
 ## Naming
 
-PascalCase, named after the symbol: `GyeNyame.svg`, not `Sankofa1.svg` or `GyeNyameIcon.svg`. Put it in `svg/adinkra/`, `svg/general/` or `svg/national/`. The filename becomes the identifier everywhere, so renaming later is a breaking change.
+UpperCamelCase, named after the symbol: `GyeNyame.svg`, not `GyeNyameIcon.svg`. A second traditional form of a symbol takes the next number, from 2: `Sankofa2.svg` beside `Sankofa.svg`, never `Sankofa1.svg`. Names may not end in a suffix reserved for style variants (`Outline`, `Filled`, `Duotone`…). Put it in `svg/adinkra/`, `svg/general/` or `svg/national/`. The filename becomes the identifier everywhere, so renaming later is a breaking change.
 
 Run `pnpm run validate` before pushing — it applies the same checks as CI.
 

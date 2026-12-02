@@ -28,6 +28,7 @@ ghicons/
 ├── metadata/               Authored research, one JSON per icon, mirroring svg/
 ├── tools/
 │   ├── canonical.mjs         SVG → canonical icon representation
+│   ├── naming.mjs            Name → slug and title; naming rules
 │   ├── metadata.mjs          Metadata contract and checks
 │   ├── validate.mjs          Spec enforcement (local + CI)
 │   ├── build-core.mjs        → the ghicons package, incl. registry.json

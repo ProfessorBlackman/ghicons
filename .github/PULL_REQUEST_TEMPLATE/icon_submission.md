@@ -18,7 +18,7 @@
 - [ ] `fill` is set to `currentColor` (no hardcoded colors — not even `#fff`)
 - [ ] Pure vector — no embedded images or base64 data
 - [ ] No `<script>` tags or external references
-- [ ] File name is PascalCase, with no numeric suffix and no `Icon` suffix
+- [ ] File name is UpperCamelCase, with no `Icon` or reserved style suffix; a second form of an existing symbol is numbered from 2 (`Sankofa2`)
 - [ ] SVG is in the right category: `svg/adinkra/`, `svg/general/` or `svg/national/`
 - [ ] `pnpm run validate` passes
 - [ ] Reviewed visually at 16px and 48px

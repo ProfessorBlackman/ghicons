@@ -21,13 +21,16 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { toTitle } from './naming.mjs';
 
 /** Fields a contributor may author. Anything else in a sidecar is a mistake. */
-export const AUTHORED_FIELDS = ['meaning', 'note', 'keywords', 'aliases', 'references'];
+export const AUTHORED_FIELDS = ['title', 'meaning', 'note', 'keywords', 'aliases', 'references'];
 
 /** Fields the pipeline derives. A sidecar that restates one is rejected. */
 export const DERIVED_FIELDS = ['name', 'slug', 'category', 'viewBox', 'file'];
 
+/** A display name, not a description. */
+const TITLE_MAX = 80;
 /** One concise sentence. Longer context belongs in `note`. */
 const MEANING_MAX = 240;
 const NOTE_MAX = 1200;
@@ -139,6 +142,28 @@ export function checkMetadata(data, { name } = {}) {
         }
         if (field === 'meaning' && /\n/.test(value)) {
             problems.push({ level: 'error', message: '`meaning` must be a single line — put the longer account in `note`' });
+        }
+    }
+
+    // The title is derived from the name in sentence case; an override exists
+    // only for what derivation can't know, such as proper nouns. It may change
+    // capitalisation and spacing but not spelling, so a title can never drift
+    // from the name a developer imports.
+    if ('title' in data) {
+        const title = data.title;
+        if (typeof title !== 'string' || !title.trim()) {
+            problems.push({ level: 'error', message: '`title` must be a non-empty string' });
+        } else if (title !== title.trim() || /\s{2,}|\n/.test(title)) {
+            problems.push({ level: 'error', message: '`title` must be one line with single spaces and no leading or trailing whitespace' });
+        } else if (title.length > TITLE_MAX) {
+            problems.push({ level: 'error', message: `\`title\` is ${title.length} characters — at most ${TITLE_MAX}` });
+        } else if (name && title.replace(/[^A-Za-z0-9]/g, '').toLowerCase() !== name.toLowerCase()) {
+            problems.push({
+                level: 'error',
+                message: `\`title\` "${title}" must spell \`${name}\` — it may change capitalisation and spacing, not letters`,
+            });
+        } else if (name && title === toTitle(name)) {
+            problems.push({ level: 'warn', message: `\`title\` "${title}" is what would be derived anyway — remove it` });
         }
     }
 

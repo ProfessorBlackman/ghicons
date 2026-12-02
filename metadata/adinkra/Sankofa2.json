@@ -1,6 +1,6 @@
 {
   "meaning": "Sankofa in its stylised heart form — go back and get it",
-  "note": "The same symbol as Sankofa, drawn as a heart rather than the bird; the source treats the two as one entry. GHIcons carries both forms, so each needs its own name.",
+  "note": "The same symbol as Sankofa, drawn as a heart rather than the bird; the source treats the two as one entry. GHIcons carries both forms: Sankofa (the bird) and Sankofa2 (the heart). Called SankofaHeart before 0.3.0.",
   "keywords": [
     "past",
     "history",
