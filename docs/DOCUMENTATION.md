@@ -18,7 +18,7 @@ Upgrading from `ghicons` `0.0.x`, when it was the React package? See [MIGRATION_
 
 ```text
 ghicons/
-├── svg/<category>/<Name>.svg
+├── svg/<Name>.svg
 ├── registry.json
 └── index.js / index.cjs / index.d.ts
 ```
@@ -26,10 +26,10 @@ ghicons/
 ### Raw SVG files
 
 ```html
-<img src="node_modules/ghicons/svg/adinkra/GyeNyame.svg" alt="Gye Nyame">
+<img src="node_modules/ghicons/svg/GyeNyame.svg" alt="Gye Nyame">
 ```
 
-Paths are stable, so a build step can copy them.
+Paths are flat and stable, so a build step can copy them. The category is in the registry, not the path, so recategorising an icon never moves its file.
 
 **To set the colour, inline the SVG.** Icons use `fill="currentColor"`, which an `<img>` cannot inherit from the page:
 
@@ -58,7 +58,7 @@ registry.icons.find(i => i.slug === "gye-nyame");
 //   slug: "gye-nyame",
 //   category: "adinkra",
 //   viewBox: "0 0 24 24",
-//   file: "svg/adinkra/GyeNyame.svg",
+//   file: "svg/GyeNyame.svg",
 //   meaning: "Except God — the omnipotence and supremacy of God in all affairs",
 //   keywords: ["god", "supremacy", "omnipotence", "faith"],
 //   aliases: ["Gye Nyame"],

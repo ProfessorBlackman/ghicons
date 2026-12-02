@@ -13,7 +13,7 @@ import { GyeNyame } from '@ghicons/react';
 ```
 
 ```html
-<img src="node_modules/ghicons/svg/adinkra/GyeNyame.svg" alt="Gye Nyame">
+<img src="node_modules/ghicons/svg/GyeNyame.svg" alt="Gye Nyame">
 ```
 
 Props are listed in the [usage docs](../blob/dev/docs/DOCUMENTATION.md#react).

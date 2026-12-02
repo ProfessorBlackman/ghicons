@@ -2,7 +2,7 @@
 /**
  * Builds the `ghicons` core package: the framework-agnostic distribution.
  *
- *   packages/core/svg/<category>/<Name>.svg   optimised canonical artwork
+ *   packages/core/svg/<Name>.svg              optimised canonical artwork (flat)
  *   packages/core/registry.json               the machine-readable index
  *   packages/core/index.js / .cjs / .d.ts     convenience entry points
  *
@@ -28,7 +28,7 @@ const icons = loadIcons();
 // ── SVG assets ────────────────────────────────────────────────────────────────
 
 for (const icon of icons) {
-    const dest = path.join(OUT, 'svg', icon.category, `${icon.name}.svg`);
+    const dest = path.join(OUT, icon.file);
     fs.mkdirSync(path.dirname(dest), { recursive: true });
     fs.writeFileSync(dest, icon.svg);
 }
@@ -118,11 +118,11 @@ export interface Icon {
   title: string;
   /** Kebab-case identifier, stable across every distribution channel. */
   slug: string;
-  /** The icon's category, taken from its directory in the collection. */
+  /** The icon's category. Recorded here only; it is not part of \`file\`. */
   category: string;
   /** Always "0 0 24 24" — see docs/ICON-SPEC.md. */
   viewBox: string;
-  /** Path to the SVG within this package, e.g. "svg/adinkra/GyeNyame.svg". */
+  /** Path to the SVG within this package, e.g. "svg/GyeNyame.svg". */
   file: string;
   /** Documented meaning of the symbol, where it has been researched. */
   meaning?: string;

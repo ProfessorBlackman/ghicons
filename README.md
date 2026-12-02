@@ -28,7 +28,7 @@ npm install ghicons
 ```
 
 ```html
-<img src="node_modules/ghicons/svg/adinkra/GyeNyame.svg" alt="Gye Nyame">
+<img src="node_modules/ghicons/svg/GyeNyame.svg" alt="Gye Nyame">
 ```
 
 ```js
