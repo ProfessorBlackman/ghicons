@@ -16,7 +16,8 @@ const icon = (name, metadata = {}, category = 'adinkra', title = toTitle(name)) 
     category,
     viewBox: '0 0 24 24',
     body: '<path d="M0 0h24v24H0z"/>',
-    file: `svg/${category}/${name}.svg`,
+    source: `svg/${category}/${name}.svg`,
+    file: `svg/${name}.svg`,
     metadata,
 });
 

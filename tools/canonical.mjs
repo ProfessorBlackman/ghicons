@@ -64,7 +64,7 @@ function walk(dir, out = []) {
  *
  * @returns {Array<{
  *   name: string, title: string, slug: string, category: string, viewBox: string,
- *   body: string, svg: string, sourcePath: string, file: string,
+ *   body: string, svg: string, sourcePath: string, source: string, file: string,
  *   metadata: Record<string, unknown>
  * }>} sorted by name
  */
@@ -114,7 +114,11 @@ export function loadIcons(svgDir = SVG_DIR, metaDir = META_DIR) {
             body,
             svg: renderSvg({ viewBox, body }),
             sourcePath: sourcePath.split(path.sep).join('/'),
-            file: `svg/${category}/${name}.svg`,
+            // Where the artwork lives in this repository, and where it is published.
+            // Published files are flat: the category is in the registry, not the
+            // path, so recategorising an icon never breaks a consumer's import.
+            source: `svg/${category}/${name}.svg`,
+            file: `svg/${name}.svg`,
             metadata: authored,
         };
     });

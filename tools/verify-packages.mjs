@@ -63,6 +63,11 @@ check(
         return shipped.every((f) => known.has(f)) && shipped.length === registry.icons.length;
     })()
 );
+check(
+    'published SVGs are flat (svg/<Name>.svg)',
+    fs.readdirSync(fromRoot('packages/core/svg'), { withFileTypes: true }).every((e) => e.isFile()) &&
+        registry.icons.every((i) => i.file === `svg/${i.name}.svg`)
+);
 check('slugs are unique', new Set(registry.icons.map((i) => i.slug)).size === registry.icons.length);
 check(
     'every shipped SVG uses currentColor',

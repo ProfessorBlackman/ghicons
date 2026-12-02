@@ -53,7 +53,7 @@ svg/adinkra/GyeNyame.svg
   → import { GyeNyame } from "@ghicons/react"     name   UpperCamelCase
   → slug "gye-nyame"                               slug   kebab-case
   → title "Gye Nyame"                              title  sentence case
-  → ghicons/svg/adinkra/GyeNyame.svg
+  → ghicons/svg/GyeNyame.svg                      published file, flat
 ```
 
 **Everywhere a person reads the name** (the website, docs, Storybook, accessible names) use the **title**, in sentence case. It is derived from the name: the first word keeps its capital, later words are lower-cased, and acronyms stay upper case (`UACNkanea` → "UAC nkanea"). Derivation can't know proper nouns, so an icon's metadata may override the title, changing capitalisation and spacing but never spelling (`GyeNyame` → "Gye Nyame", since Nyame is God).
@@ -82,7 +82,7 @@ Renaming a published icon is a **breaking change**.
 
 ## Categories
 
-A category is a directory under `svg/` (`adinkra`, `general`, `national`). Its name flows into the registry, asset paths and the website. A new directory is picked up automatically.
+A category is a directory under `svg/` (`adinkra`, `general`, `national`). Its name flows into the registry and the website, but not into published paths: published files are flat (`ghicons/svg/GyeNyame.svg`), so moving an icon between categories never moves its file or breaks an import. A new directory is picked up automatically.
 
 ## The icon registry
 
@@ -100,7 +100,7 @@ A category is a directory under `svg/` (`adinkra`, `general`, `national`). Its n
       "slug": "gye-nyame",
       "category": "adinkra",
       "viewBox": "0 0 24 24",
-      "file": "svg/adinkra/GyeNyame.svg",
+      "file": "svg/GyeNyame.svg",
       "meaning": "Except God — the omnipotence and supremacy of God in all affairs",
       "keywords": ["god", "supremacy", "omnipotence", "faith"],
       "aliases": ["Gye Nyame"],
@@ -117,7 +117,7 @@ A category is a directory under `svg/` (`adinkra`, `general`, `national`). Its n
 | `slug` | `name` in kebab-case | ✅ |
 | `category` | Directory | ✅ |
 | `viewBox` | The SVG | ✅ |
-| `file` | Path in the package | ✅ |
+| `file` | Path in the package, flat: `svg/<Name>.svg` | ✅ |
 | `meaning`, `note`, `keywords`, `aliases` | Authored | Optional |
 | `references` | Authored | With `meaning` or `note` |
 

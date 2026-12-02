@@ -8,7 +8,7 @@ Different traditional forms of one symbol are now numbered: the first form keeps
 |---|---|
 | `SankofaHeart` | `Sankofa2` |
 | slug `sankofa-heart` | slug `sankofa-2` |
-| `ghicons/svg/adinkra/SankofaHeart.svg` | `ghicons/svg/adinkra/Sankofa2.svg` |
+| `ghicons/svg/adinkra/SankofaHeart.svg` | `ghicons/svg/Sankofa2.svg` |
 
 ```diff
 - import { SankofaHeart } from '@ghicons/react';
@@ -21,6 +21,22 @@ Different traditional forms of one symbol are now numbered: the first form keeps
 ```
 
 Search still finds it as "Sankofa Heart", which stays an alias.
+
+## SVG files are flat (`ghicons`)
+
+Published SVGs no longer sit in category folders. The category is still in the registry (`icon.category`); it is just not part of the path, so moving an icon between categories never moves its file.
+
+| Before | After |
+|---|---|
+| `ghicons/svg/adinkra/GyeNyame.svg` | `ghicons/svg/GyeNyame.svg` |
+| registry `file: "svg/adinkra/GyeNyame.svg"` | `file: "svg/GyeNyame.svg"` |
+
+```diff
+- <img src="node_modules/ghicons/svg/adinkra/GyeNyame.svg" alt="Gye Nyame">
++ <img src="node_modules/ghicons/svg/GyeNyame.svg" alt="Gye Nyame">
+```
+
+If you build paths yourself, use the registry's `file` rather than joining the category in. A copy step that globbed `svg/**/*.svg` keeps working.
 
 ## Icons are decorative by default (`@ghicons/react`)
 

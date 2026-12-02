@@ -56,7 +56,7 @@ describe('generated icons', () => {
     // React warns about an invalid DOM property only once per process, so the
     // render test above catches the first offender only. This names them all.
     it.each(icons.map((i) => [i.name, i]))('%s uses JSX attribute names', (name, icon) => {
-        const source = sources[`icons/${icon.category}/${name}.tsx`];
+        const source = sources[`icons/${name}.tsx`];
         expect(source.match(/\s(?!data-|aria-)[a-z]+(?:-[a-z]+)+=/g)).toBeNull();
     });
 

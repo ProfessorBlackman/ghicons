@@ -17,10 +17,10 @@ npm install ghicons
 ## SVG files
 
 ```html
-<img src="node_modules/ghicons/svg/adinkra/GyeNyame.svg" alt="Gye Nyame">
+<img src="node_modules/ghicons/svg/GyeNyame.svg" alt="Gye Nyame">
 ```
 
-Files live at `svg/<category>/<Name>.svg`. Every icon uses a `0 0 24 24` viewBox and `fill="currentColor"` — inline the SVG to set its colour with CSS, since `<img>` can't inherit it.
+Files live at `svg/<Name>.svg`; the category is in the registry, not the path. Every icon uses a `0 0 24 24` viewBox and `fill="currentColor"` — inline the SVG to set its colour with CSS, since `<img>` can't inherit it.
 
 ## Registry
 
@@ -31,7 +31,7 @@ import { icons, categories, getIcon, iconsByCategory } from 'ghicons';
 
 getIcon('gye-nyame');
 // { name: 'GyeNyame', slug: 'gye-nyame', category: 'adinkra',
-//   viewBox: '0 0 24 24', file: 'svg/adinkra/GyeNyame.svg', meaning: '…', … }
+//   viewBox: '0 0 24 24', file: 'svg/GyeNyame.svg', meaning: '…', … }
 
 iconsByCategory('national');   // [BlackStar, GhanaFlag]
 ```

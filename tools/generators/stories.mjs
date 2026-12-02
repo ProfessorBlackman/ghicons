@@ -24,7 +24,7 @@ function description(icon) {
     return [
         meaning && `**Meaning:** ${meaning}`,
         aliases.length && `**Also known as:** ${aliases.join(', ')}`,
-        `Source: \`${icon.file}\``,
+        `Source: \`${icon.source}\``,
     ].filter(Boolean).join('\n\n');
 }
 

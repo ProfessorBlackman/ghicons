@@ -14,7 +14,8 @@ const icon = (name, category = 'adinkra', body = '<path d="M0 0h24v24H0z"/>') =>
     category,
     viewBox: '0 0 24 24',
     body,
-    file: `svg/${category}/${name}.svg`,
+    source: `svg/${category}/${name}.svg`,
+    file: `svg/${name}.svg`,
 });
 
 const exportsOf = (barrel) => [...barrel.matchAll(/export \{ default as (\w+) \}/g)].map((m) => m[1]);
@@ -23,8 +24,8 @@ describe('renderReact', () => {
     it('writes one component per icon and a barrel', () => {
         const files = renderReact([icon('GyeNyame'), icon('GhanaCedi', 'national')]);
         expect(Object.keys(files).sort()).toEqual([
-            'icons/adinkra/GyeNyame.tsx',
-            'icons/national/GhanaCedi.tsx',
+            'icons/GhanaCedi.tsx',
+            'icons/GyeNyame.tsx',
             'index.ts',
         ]);
         expect(exportsOf(files['index.ts'])).toEqual(['GyeNyame', 'GhanaCedi']);
@@ -42,15 +43,15 @@ describe('renderReact', () => {
         expect(exportsOf(after['index.ts'])).toEqual(['SankofaHeart', 'GyeNyame']);
     });
 
-    it('imports the shared base relative to the category depth', () => {
-        const files = renderReact([icon('Deep', 'adinkra/nested')]);
-        const source = files['icons/adinkra/nested/Deep.tsx'];
-        expect(source).toContain("from '../../../props'");
-        expect(source).toContain("from '../../../SvgIcon'");
+    it('writes components flat, whatever their category', () => {
+        const files = renderReact([icon('BlackStar', 'national')]);
+        expect(files['icons/BlackStar.tsx']).toContain("from '../props'");
+        expect(files['icons/BlackStar.tsx']).toContain("from '../SvgIcon'");
+        expect(files['index.ts']).toContain("export { default as BlackStar } from './icons/BlackStar';");
     });
 
     it('passes the icon viewBox and body to SvgIcon', () => {
-        const source = renderReact([{ ...icon('Wide'), viewBox: '0 0 48 24' }])['icons/adinkra/Wide.tsx'];
+        const source = renderReact([{ ...icon('Wide'), viewBox: '0 0 48 24' }])['icons/Wide.tsx'];
         expect(source).toContain('<SvgIcon viewBox="0 0 48 24" {...props}><path d="M0 0h24v24H0z"/></SvgIcon>');
         expect(source).toContain('export default Wide;');
     });
@@ -75,10 +76,10 @@ describe('writeReact', () => {
     it('removes components for deleted or renamed icons', () => {
         dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ghicons-react-'));
         writeReact([icon('Sankofa1'), icon('GyeNyame')], dir);
-        expect(fs.existsSync(path.join(dir, 'icons/adinkra/Sankofa1.tsx'))).toBe(true);
+        expect(fs.existsSync(path.join(dir, 'icons/Sankofa1.tsx'))).toBe(true);
 
         writeReact([icon('SankofaHeart'), icon('GyeNyame')], dir);
-        expect(fs.readdirSync(path.join(dir, 'icons/adinkra')).sort()).toEqual(['GyeNyame.tsx', 'SankofaHeart.tsx']);
+        expect(fs.readdirSync(path.join(dir, 'icons')).sort()).toEqual(['GyeNyame.tsx', 'SankofaHeart.tsx']);
         expect(fs.readFileSync(path.join(dir, 'index.ts'), 'utf8')).not.toContain('Sankofa1');
     });
 
