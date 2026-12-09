@@ -13,6 +13,9 @@
     "Sankofa Heart"
   ],
   "references": [
-    "https://www.adinkrasymbols.org/symbols/sankofa/"
+    {
+      "publisher": "adinkrasymbols.org",
+      "url": "https://www.adinkrasymbols.org/symbols/sankofa/"
+    }
   ]
 }

@@ -36,8 +36,11 @@ const MEANING_MAX = 240;
 const NOTE_MAX = 1200;
 const KEYWORD_MAX = 32;
 const KEYWORDS_MAX = 24;
-/** Author, title, edition and a URL in one line adds up. */
-const REFERENCE_MAX = 300;
+/** Fields of one reference. All optional, but each needs a `title` or a `url`. */
+export const REFERENCE_FIELDS = ['title', 'author', 'publisher', 'year', 'url'];
+/** Per text field of a reference; long subtitles are real. */
+const REFERENCE_FIELD_MAX = 200;
+const REFERENCE_URL_MAX = 500;
 
 /** Lowercase words, digits, spaces and hyphens: search terms, not prose. */
 const KEYWORD_PATTERN = /^[a-z0-9][a-z0-9 -]*$/;
@@ -92,6 +95,69 @@ function checkStringArray(value, field, problems, { max = Infinity, maxLength = 
         seen.add(key);
     }
     return value.filter((e) => typeof e === 'string' && e.trim());
+}
+
+/**
+ * References are objects, so a consumer can render a citation or a link
+ * without parsing prose:
+ *
+ *   { "title": "The Adinkra Dictionary", "author": "W. Bruce Willis", "year": 1998 }
+ *   { "publisher": "adinkrasymbols.org", "url": "https://www.adinkrasymbols.org/symbols/aya/" }
+ *
+ * Returns the well-formed entries.
+ */
+function checkReferences(value, problems) {
+    const error = (message) => problems.push({ level: 'error', message });
+
+    if (!Array.isArray(value)) {
+        error('`references` must be an array of objects');
+        return [];
+    }
+    if (value.length === 0) {
+        error('`references` is empty — omit it instead');
+        return [];
+    }
+
+    const valid = [];
+    const seen = new Set();
+    value.forEach((ref, i) => {
+        const at = `\`references[${i}]\``;
+        if (!isPlainObject(ref)) {
+            error(`${at} must be an object such as { "title": "…", "author": "…", "year": 1998 }`);
+            return;
+        }
+        const before = problems.length;
+
+        for (const key of Object.keys(ref)) {
+            if (!REFERENCE_FIELDS.includes(key)) {
+                error(`${at} has unknown field \`${key}\` — allowed: ${REFERENCE_FIELDS.join(', ')}`);
+            }
+        }
+        for (const key of ['title', 'author', 'publisher', 'url']) {
+            if (!(key in ref)) continue;
+            const v = ref[key];
+            const max = key === 'url' ? REFERENCE_URL_MAX : REFERENCE_FIELD_MAX;
+            if (typeof v !== 'string' || !v.trim()) error(`${at}.${key} must be a non-empty string`);
+            else if (v !== v.trim() || /\n/.test(v)) error(`${at}.${key} must be one line with no leading or trailing whitespace`);
+            else if (v.length > max) error(`${at}.${key} is ${v.length} characters — at most ${max}`);
+        }
+        if (typeof ref.url === 'string' && ref.url.trim() && !/^https?:\/\/[^\s/]+\.[^\s]+$/.test(ref.url)) {
+            error(`${at}.url \`${ref.url}\` is not an http(s) URL`);
+        }
+        if ('year' in ref && !(Number.isInteger(ref.year) && ref.year >= 1000 && ref.year <= new Date().getFullYear())) {
+            error(`${at}.year must be a four-digit year, not later than this one`);
+        }
+        if (!('title' in ref) && !('url' in ref)) {
+            error(`${at} needs a \`title\` or a \`url\` — something a reader can find`);
+        }
+
+        const key = JSON.stringify(REFERENCE_FIELDS.map((f) => String(ref[f] ?? '').toLowerCase()));
+        if (seen.has(key)) error(`${at} repeats an earlier reference`);
+        seen.add(key);
+
+        if (problems.length === before) valid.push(ref);
+    });
+    return valid;
 }
 
 /**
@@ -199,13 +265,12 @@ export function checkMetadata(data, { name } = {}) {
     const documented = typeof data.meaning === 'string' || typeof data.note === 'string';
 
     if ('references' in data) {
-        const references = checkStringArray(data.references, 'references', problems, {
-            maxLength: REFERENCE_MAX,
-        });
+        const references = checkReferences(data.references, problems);
         // Cultural-Guidelines.md: "A Wikipedia link alone is not sufficient."
         // A warning, not an error: it should be visible without blocking someone
         // part-way through their research.
-        if (references.length && references.every((r) => /wikipedia\.org|^wikipedia\b/i.test(r))) {
+        const isWikipedia = (r) => /wikipedia\.org/i.test(r.url ?? '') || /^wikipedia\b/i.test(r.publisher ?? '');
+        if (references.length && references.every(isWikipedia)) {
             problems.push({
                 level: 'warn',
                 message: 'every reference is Wikipedia — verify against a primary or institutional source (see Cultural-Guidelines.md)',

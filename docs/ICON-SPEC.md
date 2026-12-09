@@ -104,7 +104,10 @@ A category is a directory under `svg/` (`adinkra`, `general`, `national`). Its n
       "meaning": "Except God — the omnipotence and supremacy of God in all affairs",
       "keywords": ["god", "supremacy", "omnipotence", "faith"],
       "aliases": ["Gye Nyame"],
-      "references": ["Willis, W. Bruce. The Adinkra Dictionary (1998)", "https://www.adinkrasymbols.org/symbols/gye-nyame/"]
+      "references": [
+        { "title": "The Adinkra Dictionary", "author": "W. Bruce Willis", "year": 1998 },
+        { "publisher": "adinkrasymbols.org", "url": "https://www.adinkrasymbols.org/symbols/gye-nyame/" }
+      ]
     }
   ]
 }
@@ -123,6 +126,8 @@ A category is a directory under `svg/` (`adinkra`, `general`, `national`). Its n
 
 The registry describes icons; it never holds a copy of the artwork.
 
+The contract is published as a JSON Schema, [`ghicons/registry.schema.json`](../packages/core/registry.schema.json), and every release is checked against it. Fields may be added in a minor release; none is removed or changes meaning without a major one.
+
 ### Authoring metadata
 
 Authored fields live in `metadata/`, one JSON file per icon mirroring its SVG path (`metadata/adinkra/GyeNyame.json`). Never edit the generated registry — it is rebuilt every run.
@@ -133,7 +138,9 @@ Authored fields live in `metadata/`, one JSON file per icon mirroring its SVG pa
   "note": "Regional readings differ in emphasis; see the references.",
   "keywords": ["god", "supremacy", "omnipotence", "faith"],
   "aliases": ["Gye Nyame"],
-  "references": ["Willis, W. Bruce. The Adinkra Dictionary (1998)"]
+  "references": [
+    { "title": "The Adinkra Dictionary", "author": "W. Bruce Willis", "year": 1998 }
+  ]
 }
 ```
 
@@ -144,7 +151,7 @@ Authored fields live in `metadata/`, one JSON file per icon mirroring its SVG pa
 | `note` | ≤ 1200 characters: origin, variations, contested readings |
 | `keywords` | ≤ 24 entries, each ≤ 32 chars; lowercase letters, digits, spaces, hyphens |
 | `aliases` | Other names for the symbol; never the icon's own name |
-| `references` | ≤ 300 characters each. **Required with `meaning` or `note`** |
+| `references` | Objects with `title`, `author`, `publisher`, `year`, `url`, each optional but every reference needs a `title` or a `url`. Text ≤ 200 characters, `url` http(s). **Required with `meaning` or `note`** |
 
 Validation fails on:
 

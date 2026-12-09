@@ -12,6 +12,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import Ajv2020 from 'ajv/dist/2020.js';
 import { build } from 'vite';
 import { loadIcons, fromRoot } from './canonical.mjs';
 
@@ -41,6 +42,19 @@ for (const f of core.files) {
 }
 
 const registry = read(fromRoot('packages/core/registry.json'));
+{
+    // The schema is hand-written and published as the registry's contract; the
+    // registry is generated. Validating one against the other — with no extra
+    // properties allowed — keeps them from drifting apart.
+    const schema = read(fromRoot('packages/core/registry.schema.json'));
+    const validate = new Ajv2020({ allErrors: true }).compile(schema);
+    const valid = validate(registry);
+    check(
+        'registry.json matches registry.schema.json',
+        valid,
+        valid ? '' : validate.errors.slice(0, 5).map((e) => `${e.instancePath} ${e.message}`).join('; ')
+    );
+}
 check('registry version matches package', registry.version === core.version, `${registry.version}`);
 check('registry lists every icon', registry.icons.length === icons.length, `${registry.icons.length} vs ${icons.length}`);
 check(

@@ -9,6 +9,9 @@
     "god"
   ],
   "references": [
-    "https://www.adinkrasymbols.org/symbols/nsoromma/"
+    {
+      "publisher": "adinkrasymbols.org",
+      "url": "https://www.adinkrasymbols.org/symbols/nsoromma/"
+    }
   ]
 }

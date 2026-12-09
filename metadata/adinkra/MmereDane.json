@@ -13,6 +13,9 @@
     "Mmere Dane"
   ],
   "references": [
-    "https://www.adinkrasymbols.org/symbols/mmere-dane/"
+    {
+      "publisher": "adinkrasymbols.org",
+      "url": "https://www.adinkrasymbols.org/symbols/mmere-dane/"
+    }
   ]
 }

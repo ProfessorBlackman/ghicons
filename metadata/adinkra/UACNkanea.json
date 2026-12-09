@@ -13,6 +13,9 @@
     "UAC Nkanea"
   ],
   "references": [
-    "https://www.adinkrasymbols.org/symbols/uac-nkanea/"
+    {
+      "publisher": "adinkrasymbols.org",
+      "url": "https://www.adinkrasymbols.org/symbols/uac-nkanea/"
+    }
   ]
 }

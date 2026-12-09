@@ -35,6 +35,7 @@
       "require": "./index.cjs"
     },
     "./registry.json": "./registry.json",
+    "./registry.schema.json": "./registry.schema.json",
     "./svg/*": "./svg/*",
     "./package.json": "./package.json"
   },
@@ -44,6 +45,7 @@
   "files": [
     "svg",
     "registry.json",
+    "registry.schema.json",
     "index.js",
     "index.cjs",
     "index.d.ts",

@@ -9,6 +9,9 @@
     "devotion"
   ],
   "references": [
-    "https://www.adinkrasymbols.org/symbols/mpuannum/"
+    {
+      "publisher": "adinkrasymbols.org",
+      "url": "https://www.adinkrasymbols.org/symbols/mpuannum/"
+    }
   ]
 }

@@ -4,6 +4,7 @@
  *
  *   packages/core/svg/<Name>.svg              optimised canonical artwork (flat)
  *   packages/core/registry.json               the machine-readable index
+ *                                             (contract: registry.schema.json, hand-written)
  *   packages/core/index.js / .cjs / .d.ts     convenience entry points
  *
  * Everything it writes is generated and git-ignored. Run it from the
@@ -132,8 +133,18 @@ export interface Icon {
   keywords?: string[];
   /** Alternate and vernacular names. */
   aliases?: string[];
-  /** Sources the meaning was taken from. Present wherever a meaning is. */
-  references?: string[];
+  /** Sources the meaning was taken from. Present wherever a meaning or note is. */
+  references?: Reference[];
+}
+
+/** A source: a book, an article or a web page. Has a title, a url, or both. */
+export interface Reference {
+  title?: string;
+  author?: string;
+  /** The organisation or site that published it. */
+  publisher?: string;
+  year?: number;
+  url?: string;
 }
 
 export interface Registry {

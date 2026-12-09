@@ -27,9 +27,9 @@ Before drawing anything, read the [Icon Specification](ICON-SPEC.md) (the rules)
 5. **Name it** in UpperCamelCase after the symbol (`GyeNyame.svg`). A second traditional form of an existing symbol takes the next number (`Sankofa2.svg`); no `Icon` suffix or [reserved suffix](ICON-SPEC.md#reserved-suffixes). The name becomes the identifier everywhere, and renaming later is breaking.
 6. **Add metadata** (optional) in `metadata/<category>/<Name>.json`:
    ```json
-   { "meaning": "…", "keywords": ["…"], "aliases": ["…"], "references": ["…"] }
+   { "meaning": "…", "keywords": ["…"], "aliases": ["…"], "references": [{ "title": "…", "author": "…", "year": 1998 }] }
    ```
-   A `meaning` requires `references`. Rules: [ICON-SPEC.md](ICON-SPEC.md#authoring-metadata).
+   A `meaning` requires `references`; a web page is `{ "publisher": "…", "url": "…" }`. Rules: [ICON-SPEC.md](ICON-SPEC.md#authoring-metadata).
 
 You can also improve metadata for existing icons: some rest on a single reference site, and a source like Willis, Arthur, Rattray or a Ghanaian institution is a real improvement. Or open an issue with your research and a maintainer will record it.
 

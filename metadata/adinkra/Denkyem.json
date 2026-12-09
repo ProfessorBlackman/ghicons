@@ -9,6 +9,9 @@
     "water"
   ],
   "references": [
-    "https://www.adinkrasymbols.org/symbols/denkyem/"
+    {
+      "publisher": "adinkrasymbols.org",
+      "url": "https://www.adinkrasymbols.org/symbols/denkyem/"
+    }
   ]
 }

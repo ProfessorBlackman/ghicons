@@ -62,7 +62,7 @@ registry.icons.find(i => i.slug === "gye-nyame");
 //   meaning: "Except God — the omnipotence and supremacy of God in all affairs",
 //   keywords: ["god", "supremacy", "omnipotence", "faith"],
 //   aliases: ["Gye Nyame"],
-//   references: ["Willis, W. Bruce. The Adinkra Dictionary (1998)", "…"]
+//   references: [{ title: "The Adinkra Dictionary", author: "W. Bruce Willis", year: 1998 }, …]
 // }
 ```
 
@@ -73,6 +73,14 @@ Or use the accessors: `import { icons, categories, getIcon, iconsByCategory } fr
 ```js
 const label = icon.meaning ?? icon.title;
 ```
+
+A reference has a `title`, a `url` or both, plus optional `author`, `publisher` and `year`:
+
+```js
+const cite = (r) => [r.author, r.title ?? r.publisher, r.year].filter(Boolean).join(", ");
+```
+
+The full contract is the JSON Schema at `ghicons/registry.schema.json`.
 
 Full schema: [ICON-SPEC.md](ICON-SPEC.md#the-icon-registry).
 
