@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import SvgIcon from './SvgIcon';
+import { trueSize } from './props';
 
 const render = (el: React.ReactElement) => renderToStaticMarkup(el);
 const path = <path d="M0 0h24v24H0z" />;
@@ -59,17 +60,52 @@ describe('SvgIcon accessibility', () => {
 });
 
 describe('SvgIcon rendering', () => {
-    it('applies size, colour and viewBox', () => {
-        const html = render(<SvgIcon size="2rem" color="gold" viewBox="0 0 48 48">{path}</SvgIcon>);
+    it('applies size and viewBox', () => {
+        const html = render(<SvgIcon size="2rem" viewBox="0 0 48 48">{path}</SvgIcon>);
         expect(html).toContain('width="2rem"');
         expect(html).toContain('height="2rem"');
-        expect(html).toContain('fill="gold"');
         expect(html).toContain('viewBox="0 0 48 48"');
     });
 
-    it('defaults to 24px and currentColor', () => {
+    it('defaults to 24px, filled with currentColor, with no colour of its own', () => {
         const html = render(<SvgIcon>{path}</SvgIcon>);
         expect(html).toContain('width="24px"');
         expect(html).toContain('fill="currentColor"');
+        expect(html).not.toContain('style=');
     });
+
+    it('sets color as CSS color, keeping the fill on currentColor', () => {
+        const html = render(<SvgIcon color="gold">{path}</SvgIcon>);
+        expect(html).toContain('fill="currentColor"');
+        expect(html).toContain('style="color:gold"');
+    });
+
+    it('merges color into style, with color winning', () => {
+        const html = render(<SvgIcon color="gold" style={{ color: 'red', marginTop: 4 }}>{path}</SvgIcon>);
+        expect(html).toContain('style="color:gold;margin-top:4px"');
+    });
+
+    it('leaves style alone without color', () => {
+        const html = render(<SvgIcon style={{ color: 'red' }}>{path}</SvgIcon>);
+        expect(html).toContain('style="color:red"');
+    });
+
+    it('lets an explicit fill win', () => {
+        expect(render(<SvgIcon fill="red">{path}</SvgIcon>)).toContain('fill="red"');
+    });
+});
+
+describe('trueSize', () => {
+    it.each([
+        [24, '24px'],
+        [1.5, '1.5px'],
+        ['24', '24px'],
+        ['0', '0px'],
+        ['.5', '.5px'],
+        ['2rem', '2rem'],
+        ['100%', '100%'],
+        ['var(--icon-size)', 'var(--icon-size)'],
+        ['calc(1em + 2px)', 'calc(1em + 2px)'],
+        ['auto', 'auto'],
+    ])('%j → %s', (size, css) => expect(trueSize(size)).toBe(css));
 });

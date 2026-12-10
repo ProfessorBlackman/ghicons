@@ -1,11 +1,20 @@
 import * as React from "react";
 
-export interface IconProps extends React.SVGProps<SVGSVGElement> {
+export interface IconProps extends Omit<React.SVGProps<SVGSVGElement>, 'ref'> {
+    /**
+     * Width and height. A number, or a string of digits, is pixels (`24`,
+     * `"24"` → `24px`). Any other string is used as given, so every CSS length
+     * works: `"1.5rem"`, `"100%"`, `"var(--icon-size)"`, `"calc(1em + 2px)"`.
+     */
     size?: number | string;
+    /**
+     * Icon colour, as any CSS colour. Sets the svg's CSS `color`; the artwork
+     * fills with `currentColor`, so it follows. Omit it to inherit the
+     * surrounding text colour.
+     */
     color?: string;
     className?: string;
     style?: React.CSSProperties;
-    viewBox?: string;
     /**
      * Accessible name, rendered as a `<title>` inside the svg. Setting it (or
      * `aria-label`/`aria-labelledby`) marks the icon as meaningful; without
@@ -14,26 +23,18 @@ export interface IconProps extends React.SVGProps<SVGSVGElement> {
     title?: string;
 }
 
-export interface IconComponent extends React.FC<IconProps> {
-    displayName: string;
-}
+/** Every icon: a component that forwards its ref to the `<svg>`. */
+export type IconComponent = React.ForwardRefExoticComponent<IconProps & React.RefAttributes<SVGSVGElement>>;
 
 export interface IconMap {
     [key: string]: IconComponent;
 }
 
-export const trueSize = (size: string | number) => {
-    if (typeof size === 'string') {
-        // Allow zero without units
-        if (size === '0') return size;
-
-        // Regular expression for valid CSS units
-        const validUnits = /^-?\d*\.?\d+(px|em|rem|%|vh|vw|vmin|vmax|cm|mm|in|pt|pc)$/;
-
-        if (!validUnits.test(size)) {
-            return `${size}px`;
-        }
-        return size;
-    }
-    return `${size}px`;
+/**
+ * `size` → a CSS length. Numbers, and strings of digits, become pixels; any
+ * other string passes through unchanged, so units, `var()` and `calc()` work.
+ */
+export const trueSize = (size: string | number): string => {
+    if (typeof size === 'number') return `${size}px`;
+    return /^\s*-?(\d+\.?\d*|\.\d+)\s*$/.test(size) ? `${size.trim()}px` : size;
 };

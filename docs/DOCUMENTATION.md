@@ -94,18 +94,17 @@ import { GyeNyame, Sankofa } from "@ghicons/react";
 <GyeNyame size="2.5rem" className="my-icon" style={{ marginTop: 10 }} />
 ```
 
-Icons are named exports, so bundlers tree-shake the ones you don't use. They default to `currentColor` and inherit the surrounding text colour.
+Icons are named exports, so bundlers tree-shake the ones you don't use. They fill with `currentColor`, so they take the surrounding text colour; `color`, or CSS `color` on the icon, changes it.
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `size` | `number \| string` | `24` | Numbers are pixels; strings take any CSS unit |
-| `color` | `string` | `currentColor` | Icon colour |
-| `viewBox` | `string` | `0 0 24 24` | SVG viewBox |
+| `size` | `number \| string` | `24` | A number, or a string of digits, is pixels. Any other string is used as given: `"1.5rem"`, `"100%"`, `"var(--icon-size)"` |
+| `color` | `string` | inherited | Any CSS colour. Sets the svg's CSS `color`; omit it to inherit the text colour |
 | `title` | `string` | — | Accessible name; marks the icon as meaningful |
 | `className` | `string` | — | CSS classes |
 | `style` | `React.CSSProperties` | — | Inline styles |
 
-Any other SVG attribute (`onClick`, `aria-*`, `data-*`, `role`…) passes through. `IconProps` is exported for building wrappers:
+Any other SVG attribute (`onClick`, `aria-*`, `data-*`, `role`…) passes through, and a `ref` reaches the `<svg>` (for measuring, focus or animation libraries). `IconProps` and `IconComponent` are exported for building wrappers:
 
 ```tsx
 import { GyeNyame, type IconProps } from "@ghicons/react";

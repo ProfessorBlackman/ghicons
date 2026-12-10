@@ -49,6 +49,27 @@ An icon without an accessible name now renders with `aria-hidden="true"`, so scr
 
 If you relied on screen readers announcing an unnamed icon, add a `title` or `aria-label`. Explicit `role` and `aria-*` props still win.
 
+## React API (`@ghicons/react`)
+
+**Refs reach the `<svg>`.** Every icon now uses `forwardRef`, and has a `displayName`:
+
+```tsx
+const ref = useRef<SVGSVGElement>(null);
+<GyeNyame ref={ref} />
+```
+
+**`color` sets CSS `color`, not `fill`.** The svg always has `fill="currentColor"`, and `color` becomes `style.color`. It looks the same, but:
+
+- Without `color`, nothing is set, so a stylesheet can colour the icon: `.icon { color: gold }`.
+- With both, `color` wins over `style.color`.
+- To set `fill` directly, pass `fill`; it still wins.
+
+**`size` strings.** A number, or a string of digits, is pixels; any other string is now used exactly as given. `"var(--icon-size)"` and `"calc(1em + 2px)"` work, where they used to get `px` appended.
+
+**`IconComponent`** is now `React.ForwardRefExoticComponent<IconProps & React.RefAttributes<SVGSVGElement>>`. If you typed a map of icons as `React.FC<IconProps>`, switch to `IconComponent` or `React.ComponentType<IconProps>`.
+
+**`viewBox` is no longer documented as a prop.** Every icon is drawn on `0 0 24 24`; passing `viewBox` still works, as for any SVG attribute, but crops or pads the artwork.
+
 ## New registry field: `title`
 
 Every registry entry has a `title`: the icon's display name in sentence case ("Gye Nyame", "Akoma ntoso", "Sankofa 2"). Use it wherever a person reads the name; `name` stays the identifier for code.

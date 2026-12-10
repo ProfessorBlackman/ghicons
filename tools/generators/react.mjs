@@ -40,21 +40,22 @@ const SRC_DIR = fromRoot('packages/react/src');
 function component(icon, srcImport) {
     return `import * as React from "react";
 import type { IconProps } from '${srcImport}/props';
-import SvgIcon from '${srcImport}/SvgIcon';
+import SvgIcon, { createIcon } from '${srcImport}/SvgIcon';
 
 /**
- * ${icon.name} — ${icon.category} icon.
+ * ${icon.title} (${icon.category}).
  *
- * Accepts \`IconProps\`: \`size\` (number or any CSS unit), \`color\`, \`viewBox\`,
- * \`title\`, and every standard SVG attribute. Defaults to 24px and
- * \`currentColor\`, so it inherits the surrounding text colour unless told
- * otherwise. Decorative (\`aria-hidden\`) unless given \`title\` or \`aria-label\`.
+ * \`size\` is pixels for a number or a string of digits, otherwise any CSS
+ * length. \`color\` is any CSS colour; omit it to inherit the text colour.
+ * Decorative (\`aria-hidden\`) unless given \`title\` or \`aria-label\`.
+ * Every other SVG attribute passes through, and the ref reaches the \`<svg>\`.
  *
  * Generated from ${icon.source} — edit that, not this file.
  */
-const ${icon.name}: React.FC<IconProps> = (props) => (
-  <SvgIcon viewBox="${icon.viewBox}" {...props}>${toJsxAttributes(icon.body)}</SvgIcon>
-);
+// Pure: an unused icon must be droppable by the bundler. See createIcon.
+const ${icon.name} = /* @__PURE__ */ createIcon('${icon.name}', function ${icon.name}(props: IconProps, ref: React.ForwardedRef<SVGSVGElement>) {
+  return <SvgIcon ref={ref} viewBox="${icon.viewBox}" {...props}>${toJsxAttributes(icon.body)}</SvgIcon>;
+});
 
 export default ${icon.name};
 `;
