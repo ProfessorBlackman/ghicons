@@ -40,7 +40,7 @@ ghicons/
 │   ├── core/               → npm: ghicons
 │   │   └── registry.schema.json  hand-written registry contract (JSON Schema)
 │   └── react/              → npm: @ghicons/react
-│       └── src/              props.ts + SvgIcon.tsx: hand-written React contract
+│       └── src/              props.ts, SvgIcon.tsx, createIcon.ts: hand-written React contract
 ├── playground/             Vite dev app: icon browser
 ├── .storybook/
 ├── .github/workflows/
@@ -50,7 +50,7 @@ ghicons/
 
 ### Hand-written vs. generated
 
-Committed: `svg/`, `metadata/`, `tools/`, `playground/`, `packages/core/registry.schema.json`, `packages/react/src/{props.ts,SvgIcon.tsx}` and their tests.
+Committed: `svg/`, `metadata/`, `tools/`, `playground/`, `packages/core/registry.schema.json`, `packages/react/src/{props.ts,SvgIcon.tsx,createIcon.ts}` and their tests.
 
 Generated and git-ignored: `packages/core/{svg,registry.json,index.*}`, `packages/react/src/icons/`, `packages/react/src/index.ts`, `packages/react/stories/`, `packages/react/dist/`.
 
@@ -150,7 +150,7 @@ Next: release 0.3.0 with the v1.0 contract changes, then 1.0. Tracked in the [Ro
 | Add meanings, keywords, aliases | `metadata/` |
 | Change the icon rules | `ICON-SPEC.md` **and** `tools/validate.mjs` |
 | Change the registry schema | `packages/core/registry.schema.json`, `tools/build-core.mjs` and `ICON-SPEC.md` |
-| Change React props | `packages/react/src/props.ts`, `SvgIcon.tsx` **and** `tools/generators/react.mjs` |
+| Change React props | `packages/react/src/props.ts`, `SvgIcon.tsx` **and** `tools/generators/react.mjs` (`createIcon.ts` for how components are made) |
 | Change component or story output | `tools/generators/` |
 | Add a framework | New emitter in `tools/generators/` + new package |
 | Change what a package ships | Its `package.json` |

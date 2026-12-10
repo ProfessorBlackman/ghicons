@@ -6,7 +6,7 @@ One guide per breaking release. Guide numbers are not GHIcons versions — `MIGR
 |---|---|---|
 | `ghicons` `0.0.x` (the React package) | `0.1.0` | [MIGRATION_v1.md](MIGRATION_v1.md) |
 | `ghicons` or `@ghicons/react` `0.1.x` | `0.2.0` | [MIGRATION_v2.md](MIGRATION_v2.md) |
-| `ghicons` or `@ghicons/react` `0.2.x` | `0.3.0` *(unreleased)* | [MIGRATION_v3.md](MIGRATION_v3.md) |
+| `ghicons` or `@ghicons/react` `0.2.x` | `0.3.0` | [MIGRATION_v3.md](MIGRATION_v3.md) |
 
 Check your version with `npm ls ghicons @ghicons/react`, start at the matching guide, and follow each later one in order. New installs need none of them.
 
