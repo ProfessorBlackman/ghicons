@@ -24,7 +24,7 @@ A pnpm monorepo. `svg/` sits at the root because it belongs to every package equ
 
 ```text
 ghicons/
-├── svg/                    CANONICAL artwork, one directory per category
+├── svg/                    CANONICAL artwork, one directory per category (published flat)
 ├── metadata/               Authored research, one JSON per icon, mirroring svg/
 ├── tools/
 │   ├── canonical.mjs         SVG → canonical icon representation
@@ -38,8 +38,9 @@ ghicons/
 │   └── generators/           react.mjs, stories.mjs
 ├── packages/
 │   ├── core/               → npm: ghicons
+│   │   └── registry.schema.json  hand-written registry contract (JSON Schema)
 │   └── react/              → npm: @ghicons/react
-│       └── src/props.ts      hand-written React contract
+│       └── src/              props.ts + SvgIcon.tsx: hand-written React contract
 ├── playground/             Vite dev app: icon browser
 ├── .storybook/
 ├── .github/workflows/
@@ -49,7 +50,7 @@ ghicons/
 
 ### Hand-written vs. generated
 
-Committed: `svg/`, `metadata/`, `tools/`, `playground/`, `packages/react/src/props.ts`.
+Committed: `svg/`, `metadata/`, `tools/`, `playground/`, `packages/core/registry.schema.json`, `packages/react/src/{props.ts,SvgIcon.tsx}` and their tests.
 
 Generated and git-ignored: `packages/core/{svg,registry.json,index.*}`, `packages/react/src/icons/`, `packages/react/src/index.ts`, `packages/react/stories/`, `packages/react/dist/`.
 
@@ -57,9 +58,9 @@ A fresh clone has no components or registry until `pnpm run generate` runs. CI r
 
 ## Packages
 
-**`ghicons`** — optimised SVGs, `registry.json`, and ESM/CJS accessors (`getIcon`, `iconsByCategory`, …). No dependencies. The accessors inline the registry so they work in browsers too. The CDN, website and future adapters build on this package.
+**`ghicons`** — optimised SVGs at flat paths (`svg/GyeNyame.svg`), `registry.json` with its JSON Schema, and ESM/CJS accessors (`getIcon`, `iconsByCategory`, …). No dependencies. The accessors inline the registry so they work in browsers too. The CDN, website and future adapters build on this package.
 
-**`@ghicons/react`** — generated `.tsx` components and the `IconProps` type. `react` is a peer dependency.
+**`@ghicons/react`** — generated `.tsx` components that forward refs, plus the `IconProps` and `IconComponent` types. `react` is a peer dependency.
 
 **Planned** — `@ghicons/vue`, `@ghicons/svelte`, `@ghicons/web-components`, and a Flutter package. Each is a generator over the same collection, never a copy of the artwork.
 
@@ -68,7 +69,7 @@ A fresh clone has no components or registry until `pnpm run generate` runs. CI r
 ```text
 1. VALIDATE    enforce ICON-SPEC on the whole collection
 2. OPTIMISE    SVGO, without changing appearance
-3. NORMALISE   → { name, slug, category, viewBox, body, metadata }
+3. NORMALISE   → { name, title, slug, category, viewBox, body, source, file, metadata }
 4. REGISTRY    rebuild registry.json from scratch
 5. GENERATE    per-target emitters (core, React, stories)
 ```
@@ -104,7 +105,7 @@ Build tooling lives in the root package (one lockfile, one dependency set); pack
 - **`ghicons`** — no compile step; `build-core.mjs` writes everything.
 - **`@ghicons/react`** — `tsc` for types, Vite library mode for ESM + UMD; React is external.
 
-`tools/verify-packages.mjs` checks that the packages agree before publishing: every icon has a registry entry and a component, declared files exist, no dev files leaked into `dist/`, slugs are unique, versions match.
+`tools/verify-packages.mjs` checks that the packages agree before publishing: every icon has a registry entry and a component, the registry matches `registry.schema.json`, published SVGs are flat, declared files exist, no dev or test files leaked into `dist/`, slugs are unique, versions match, and importing one React icon doesn't bundle the rest.
 
 Adapters publish before the core, so a half-finished release never strands React users. See the [Release Process](wiki/Release-Process.md).
 
@@ -112,8 +113,8 @@ Adapters publish before the core, so a half-finished release never strands React
 
 | Workflow | Trigger | Does |
 |---|---|---|
-| `validate-svgs.yml` | Every PR | Validates the whole collection |
-| `release.yml` | Push/PR to `master` | Lint, validate, generate, build; publishes on push |
+| `validate-svgs.yml` | Every PR | Validate the collection, tests, build, verify packages, build Storybook |
+| `release.yml` | Push/PR to `master` | Lint, tests, build, verify packages; publishes on push |
 | `dev-pre-release.yml` | Push to `dev` | Builds a GitHub pre-release |
 
 ## Storybook, playground and website
@@ -131,14 +132,14 @@ Adapters publish before the core, so a half-finished release never strands React
 | Generated code not committed | Keeps `svg/` authoritative; no hand-edit drift | Generated output isn't reviewable in PRs |
 | Staged pipeline | New framework = one emitter | More moving parts |
 | One flat barrel per package | Ergonomic imports with tree-shaking | Non-tree-shaking bundlers get everything |
-| Categories as directories | Cheap to extend, can't desync | Richer classification lives in the registry |
+| Categories as source directories, flat published paths | Cheap to extend; recategorising never moves a published file | Names must be unique across categories |
 | Monochrome `currentColor` | Icons behave like text | Multicolour is deferred |
 
 ## Status
 
-Done: monorepo, staged pipeline, registry, whole-collection validation, spec-conformant collection, reproducible generation, both packages published, metadata for all 106 icons.
+Done: monorepo, staged pipeline, registry and its JSON Schema, whole-collection validation, naming rules, reproducible generation, metadata for all 106 icons, the v1.0 React API, tests for the pipeline and components, Storybook in CI.
 
-Open: cultural review of the authored metadata; tests beyond the metadata contract. Tracked in the [Roadmap](wiki/Roadmap.md).
+Next: release 0.3.0 with the v1.0 contract changes, then 1.0. Tracked in the [Roadmap](wiki/Roadmap.md).
 
 ## Where do I make my change?
 
@@ -148,8 +149,8 @@ Open: cultural review of the authored metadata; tests beyond the metadata contra
 | Add a category | Create `svg/<category>/` |
 | Add meanings, keywords, aliases | `metadata/` |
 | Change the icon rules | `ICON-SPEC.md` **and** `tools/validate.mjs` |
-| Change the registry schema | `tools/build-core.mjs` and `ICON-SPEC.md` |
-| Change React props | `packages/react/src/props.ts` **and** `tools/generators/react.mjs` |
+| Change the registry schema | `packages/core/registry.schema.json`, `tools/build-core.mjs` and `ICON-SPEC.md` |
+| Change React props | `packages/react/src/props.ts`, `SvgIcon.tsx` **and** `tools/generators/react.mjs` |
 | Change component or story output | `tools/generators/` |
 | Add a framework | New emitter in `tools/generators/` + new package |
 | Change what a package ships | Its `package.json` |
