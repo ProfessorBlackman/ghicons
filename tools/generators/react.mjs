@@ -40,7 +40,8 @@ const SRC_DIR = fromRoot('packages/react/src');
 function component(icon, srcImport) {
     return `import * as React from "react";
 import type { IconProps } from '${srcImport}/props';
-import SvgIcon, { createIcon } from '${srcImport}/SvgIcon';
+import SvgIcon from '${srcImport}/SvgIcon';
+import { createIcon } from '${srcImport}/createIcon';
 
 /**
  * ${icon.title} (${icon.category}).

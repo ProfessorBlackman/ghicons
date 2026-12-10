@@ -25,7 +25,7 @@ let exported;
 
 beforeAll(async () => {
     tmp = fs.mkdtempSync(path.join(PKG, '.tmp-icons-'));
-    for (const f of ['props.ts', 'SvgIcon.tsx']) fs.copyFileSync(path.join(SRC, f), path.join(tmp, f));
+    for (const f of ['props.ts', 'SvgIcon.tsx', 'createIcon.ts']) fs.copyFileSync(path.join(SRC, f), path.join(tmp, f));
     writeReact(icons, tmp);
     exported = await import(/* @vite-ignore */ path.join(tmp, 'index.ts'));
 }, 60_000);
