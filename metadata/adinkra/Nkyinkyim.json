@@ -10,6 +10,9 @@
     "resilience"
   ],
   "references": [
-    "https://www.adinkrasymbols.org/symbols/nkyinkyim/"
+    {
+      "publisher": "adinkrasymbols.org",
+      "url": "https://www.adinkrasymbols.org/symbols/nkyinkyim/"
+    }
   ]
 }

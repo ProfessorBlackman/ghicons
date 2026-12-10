@@ -1,6 +1,6 @@
 {
   "name": "ghicons",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Ghanaian symbols \u2014 optimised SVGs and a machine-readable registry. Adinkra, currency, national emblems and more. Framework-agnostic, zero dependencies.",
   "keywords": [
     "icons",
@@ -35,6 +35,7 @@
       "require": "./index.cjs"
     },
     "./registry.json": "./registry.json",
+    "./registry.schema.json": "./registry.schema.json",
     "./svg/*": "./svg/*",
     "./package.json": "./package.json"
   },
@@ -44,6 +45,7 @@
   "files": [
     "svg",
     "registry.json",
+    "registry.schema.json",
     "index.js",
     "index.cjs",
     "index.d.ts",

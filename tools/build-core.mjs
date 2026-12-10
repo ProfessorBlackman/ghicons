@@ -2,8 +2,9 @@
 /**
  * Builds the `ghicons` core package: the framework-agnostic distribution.
  *
- *   packages/core/svg/<category>/<Name>.svg   optimised canonical artwork
+ *   packages/core/svg/<Name>.svg              optimised canonical artwork (flat)
  *   packages/core/registry.json               the machine-readable index
+ *                                             (contract: registry.schema.json, hand-written)
  *   packages/core/index.js / .cjs / .d.ts     convenience entry points
  *
  * Everything it writes is generated and git-ignored. Run it from the
@@ -28,7 +29,7 @@ const icons = loadIcons();
 // ── SVG assets ────────────────────────────────────────────────────────────────
 
 for (const icon of icons) {
-    const dest = path.join(OUT, 'svg', icon.category, `${icon.name}.svg`);
+    const dest = path.join(OUT, icon.file);
     fs.mkdirSync(path.dirname(dest), { recursive: true });
     fs.writeFileSync(dest, icon.svg);
 }
@@ -41,8 +42,9 @@ for (const icon of icons) {
 // Derived fields are written first and the authored ones spread over them, so
 // the shape is predictable; a sidecar cannot overwrite a derived field because
 // validation rejects one that names it.
-const entries = icons.map(({ name, slug, category, viewBox, file, metadata }) => ({
+const entries = icons.map(({ name, title, slug, category, viewBox, file, metadata }) => ({
     name,
+    title,
     slug,
     category,
     viewBox,
@@ -111,15 +113,17 @@ fs.writeFileSync(
     `${banner}
 /** A single icon in the GHIcons collection. */
 export interface Icon {
-  /** PascalCase name, and the identifier used by framework integrations. */
+  /** UpperCamelCase name, and the identifier used by framework integrations. */
   name: string;
+  /** Display name in sentence case, e.g. "Gye Nyame", "Sankofa 2". */
+  title: string;
   /** Kebab-case identifier, stable across every distribution channel. */
   slug: string;
-  /** The icon's category, taken from its directory in the collection. */
+  /** The icon's category. Recorded here only; it is not part of \`file\`. */
   category: string;
   /** Always "0 0 24 24" — see docs/ICON-SPEC.md. */
   viewBox: string;
-  /** Path to the SVG within this package, e.g. "svg/adinkra/GyeNyame.svg". */
+  /** Path to the SVG within this package, e.g. "svg/GyeNyame.svg". */
   file: string;
   /** Documented meaning of the symbol, where it has been researched. */
   meaning?: string;
@@ -129,8 +133,18 @@ export interface Icon {
   keywords?: string[];
   /** Alternate and vernacular names. */
   aliases?: string[];
-  /** Sources the meaning was taken from. Present wherever a meaning is. */
-  references?: string[];
+  /** Sources the meaning was taken from. Present wherever a meaning or note is. */
+  references?: Reference[];
+}
+
+/** A source: a book, an article or a web page. Has a title, a url, or both. */
+export interface Reference {
+  title?: string;
+  author?: string;
+  /** The organisation or site that published it. */
+  publisher?: string;
+  year?: number;
+  url?: string;
 }
 
 export interface Registry {

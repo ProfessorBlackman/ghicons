@@ -27,6 +27,9 @@ dist-ssr
 storybook-static/
 .storybook-static/*
 /storybook-static
+# Scratch output from tools/generators/react-render.test.mjs, removed after each run
+packages/react/.tmp-icons-*/
+
 # Generated — rebuilt from svg/ by `pnpm run generate`
 packages/core/svg/
 packages/core/registry.json
@@ -45,3 +48,6 @@ packages/react/stories/
 
 # Website lives in its own git repository
 ghicons_website/
+
+# GitHub wiki lives in its own git repository
+ghicons.wiki/

@@ -12,6 +12,9 @@
     "Onyankopon Adom Nti Biribiara Beye Yie"
   ],
   "references": [
-    "https://adinkra.art/african-adinkra-symbols-and-meaning/"
+    {
+      "publisher": "adinkra.art",
+      "url": "https://adinkra.art/african-adinkra-symbols-and-meaning/"
+    }
   ]
 }

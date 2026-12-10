@@ -13,6 +13,9 @@
     "Owuo Atwedee"
   ],
   "references": [
-    "https://www.adinkrasymbols.org/symbols/owuo-atwedee/"
+    {
+      "publisher": "adinkrasymbols.org",
+      "url": "https://www.adinkrasymbols.org/symbols/owuo-atwedee/"
+    }
   ]
 }

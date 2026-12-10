@@ -12,6 +12,8 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import Ajv2020 from 'ajv/dist/2020.js';
+import { build } from 'vite';
 import { loadIcons, fromRoot } from './canonical.mjs';
 
 let failures = 0;
@@ -40,6 +42,19 @@ for (const f of core.files) {
 }
 
 const registry = read(fromRoot('packages/core/registry.json'));
+{
+    // The schema is hand-written and published as the registry's contract; the
+    // registry is generated. Validating one against the other — with no extra
+    // properties allowed — keeps them from drifting apart.
+    const schema = read(fromRoot('packages/core/registry.schema.json'));
+    const validate = new Ajv2020({ allErrors: true }).compile(schema);
+    const valid = validate(registry);
+    check(
+        'registry.json matches registry.schema.json',
+        valid,
+        valid ? '' : validate.errors.slice(0, 5).map((e) => `${e.instancePath} ${e.message}`).join('; ')
+    );
+}
 check('registry version matches package', registry.version === core.version, `${registry.version}`);
 check('registry lists every icon', registry.icons.length === icons.length, `${registry.icons.length} vs ${icons.length}`);
 check(
@@ -61,6 +76,11 @@ check(
         const known = new Set(registry.icons.map((i) => i.file));
         return shipped.every((f) => known.has(f)) && shipped.length === registry.icons.length;
     })()
+);
+check(
+    'published SVGs are flat (svg/<Name>.svg)',
+    fs.readdirSync(fromRoot('packages/core/svg'), { withFileTypes: true }).every((e) => e.isFile()) &&
+        registry.icons.every((i) => i.file === `svg/${i.name}.svg`)
 );
 check('slugs are unique', new Set(registry.icons.map((i) => i.slug)).size === registry.icons.length);
 check(
@@ -94,11 +114,46 @@ const walkDist = (d) => {
     for (const e of fs.readdirSync(d, { withFileTypes: true })) {
         const f = path.join(d, e.name);
         if (e.isDirectory()) walkDist(f);
-        else if (/(^|\/)(App|main)\.|\.stories\./.test(f)) leaked.push(f);
+        else if (/(^|\/)(App|main)\.|\.stories\.|\.test\./.test(f)) leaked.push(f);
     }
 };
 walkDist(fromRoot('packages/react/dist'));
-check('no playground or story files in dist', leaked.length === 0, leaked.join(', '));
+check('no playground, story or test files in dist', leaked.length === 0, leaked.join(', '));
+
+// Tree-shaking: a consumer importing one icon must not ship the other 105.
+// Bundle exactly that with Rollup (via Vite) against the built ES entry, then
+// count the icons that survived. The dist bundle renames identifiers, so each
+// icon is recognised by its first path's data, which is unique per icon.
+const treeShaken = await (async () => {
+    const ENTRY = '\0ghicons-treeshake-entry';
+    const target = icons[0].name;
+    const result = await build({
+        configFile: false,
+        logLevel: 'silent',
+        plugins: [{
+            name: 'ghicons-treeshake-entry',
+            resolveId: (id) => (id === ENTRY ? id : null),
+            load: (id) => (id === ENTRY
+                ? `export { ${target} } from ${JSON.stringify(fromRoot('packages/react/dist/index.es.js'))};`
+                : null),
+        }],
+        build: {
+            write: false,
+            minify: false,
+            rollupOptions: { input: ENTRY, external: ['react', 'react/jsx-runtime'], preserveEntrySignatures: 'strict' },
+        },
+    });
+    const code = [result].flat()[0].output[0].code;
+    const survivors = icons
+        .filter((i) => code.includes(i.body.match(/\sd="([^"]+)"/)?.[1] ?? `\0${i.name}`))
+        .map((i) => i.name);
+    return { target, survivors, bytes: code.length };
+})();
+check(
+    'importing one icon tree-shakes the rest',
+    treeShaken.survivors.length === 1 && treeShaken.survivors[0] === treeShaken.target,
+    `${treeShaken.target}: ${treeShaken.bytes} bytes, kept [${treeShaken.survivors.join(', ')}]`
+);
 
 // ── Cross-package agreement ───────────────────────────────────────────────────
 

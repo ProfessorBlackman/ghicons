@@ -1,12 +1,8 @@
 # @ghicons/react 🇬🇭
 
-**Ghanaian symbols as React components.**
+**Ghanaian symbols as typed, tree-shakeable React components**, generated from the [`ghicons`](https://www.npmjs.com/package/ghicons) SVG collection.
 
-Adinkra and other tribal symbols, the currency, national emblems and more — fully typed, tree-shakeable, and generated from the [`ghicons`](https://www.npmjs.com/package/ghicons) canonical SVG collection.
-
-> ⚠️ **Moved from `ghicons`.** Through `0.0.1` these components were published as `ghicons`. That name now belongs to the framework-agnostic core. See the [migration guide](https://github.com/ProfessorBlackman/ghicons/blob/master/docs/MIGRATION_v1.md).
-
----
+> ⚠️ Through `0.0.1` these components were published as `ghicons`. See the [migration guide](https://github.com/ProfessorBlackman/ghicons/blob/master/docs/MIGRATION_v1.md).
 
 ## Install
 
@@ -14,77 +10,46 @@ Adinkra and other tribal symbols, the currency, national emblems and more — fu
 npm install @ghicons/react
 ```
 
-React 18 or 19, as a peer dependency.
+Requires React 18 or 19.
 
 ## Use
 
 ```tsx
 import { GyeNyame, Sankofa } from '@ghicons/react';
 
-function App() {
-  return (
-    <div>
-      <GyeNyame />
-      <Sankofa size={40} color="gold" />
-    </div>
-  );
-}
+<GyeNyame />
+<Sankofa size={40} color="gold" />
 ```
 
-Icons use `currentColor`, so they inherit the surrounding text colour:
-
-```tsx
-<div style={{ color: 'gold' }}>
-  <GyeNyame />
-</div>
-```
-
-## Props
+Icons fill with `currentColor`, so they take the surrounding text colour, and CSS can colour them (`.icon { color: gold }`).
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `size` | `number \| string` | `24` | Numbers are pixels; strings take any CSS unit |
-| `color` | `string` | `currentColor` | Icon colour |
-| `viewBox` | `string` | `0 0 24 24` | SVG viewBox |
-| `className` | `string` | — | Additional CSS classes |
+| `size` | `number \| string` | `24` | A number, or a string of digits, is pixels. Any other string is used as given: `"1.5rem"`, `"100%"`, `"var(--icon-size)"` |
+| `color` | `string` | inherited | Any CSS colour. Sets the svg's CSS `color`; omit it to inherit the text colour |
+| `title` | `string` | — | Accessible name; marks the icon as meaningful |
+| `className` | `string` | — | CSS classes |
 | `style` | `React.CSSProperties` | — | Inline styles |
 
-Components render real `<svg>` elements, so every standard SVG attribute works too:
-
-```tsx
-<GyeNyame size="2rem" color="#b8860b" role="img" aria-label="Gye Nyame symbol" onClick={…} />
-```
-
-## TypeScript
-
-`IconProps` is exported for building wrappers:
-
-```tsx
-import { GyeNyame, type IconProps } from '@ghicons/react';
-
-const IconButton = ({ label, ...icon }: IconProps & { label: string }) => (
-  <button><GyeNyame {...icon} />{label}</button>
-);
-```
+Any other SVG attribute passes through, and a `ref` reaches the `<svg>`. `IconProps` and `IconComponent` are exported for wrappers.
 
 ## Accessibility
 
-Whether an icon is decorative or meaningful depends on how you use it, so the choice is yours:
+Icons are decorative (`aria-hidden="true"`) unless you name them:
 
 ```tsx
-<GyeNyame role="img" aria-label="Gye Nyame symbol" />   {/* meaningful */}
-<button><GyeNyame aria-hidden="true" /> Learn more</button>   {/* decorative */}
+<GyeNyame title="Gye Nyame" />              {/* meaningful: <title>, role="img" */}
+<GyeNyame aria-label="Gye Nyame" />         {/* meaningful: role="img" */}
+<button><GyeNyame /> Learn more</button>   {/* decorative */}
 ```
 
-## Not using React?
+Explicit `role` or `aria-*` props override these defaults.
 
-Install [`ghicons`](https://www.npmjs.com/package/ghicons) for the raw SVGs and the icon registry — it works with any framework, or none.
+Not using React? Use [`ghicons`](https://www.npmjs.com/package/ghicons) for raw SVGs and the registry.
 
 ## Links
 
-- [Documentation](https://github.com/ProfessorBlackman/ghicons/blob/master/docs/DOCUMENTATION.md)
-- [Contributing](https://github.com/ProfessorBlackman/ghicons/blob/master/docs/CONTRIBUTING.md)
-- [Browse the icons](https://ghicons.methuselah.site/icons)
+[Documentation](https://github.com/ProfessorBlackman/ghicons/blob/master/docs/DOCUMENTATION.md) · [Contributing](https://github.com/ProfessorBlackman/ghicons/blob/master/docs/CONTRIBUTING.md) · [Browse icons](https://ghicons.methuselah.site/icons)
 
 ## License
 

@@ -8,6 +8,9 @@
     "accountability"
   ],
   "references": [
-    "https://www.adinkrasymbols.org/symbols/sepow/"
+    {
+      "publisher": "adinkrasymbols.org",
+      "url": "https://www.adinkrasymbols.org/symbols/sepow/"
+    }
   ]
 }

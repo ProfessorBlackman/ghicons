@@ -12,6 +12,9 @@
     "Dame Dame"
   ],
   "references": [
-    "https://www.adinkrasymbols.org/symbols/dame-dame/"
+    {
+      "publisher": "adinkrasymbols.org",
+      "url": "https://www.adinkrasymbols.org/symbols/dame-dame/"
+    }
   ]
 }

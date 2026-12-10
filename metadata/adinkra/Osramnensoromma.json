@@ -14,6 +14,9 @@
     "Osram ne Nsoromma"
   ],
   "references": [
-    "https://www.adinkrasymbols.org/symbols/osram-ne-nsoromma/"
+    {
+      "publisher": "adinkrasymbols.org",
+      "url": "https://www.adinkrasymbols.org/symbols/osram-ne-nsoromma/"
+    }
   ]
 }

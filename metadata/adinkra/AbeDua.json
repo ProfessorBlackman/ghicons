@@ -13,6 +13,9 @@
     "Abe Dua"
   ],
   "references": [
-    "https://www.adinkrasymbols.org/symbols/abe-dua/"
+    {
+      "publisher": "adinkrasymbols.org",
+      "url": "https://www.adinkrasymbols.org/symbols/abe-dua/"
+    }
   ]
 }

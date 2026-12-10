@@ -10,6 +10,9 @@
     "settlement"
   ],
   "references": [
-    "https://www.adinkrasymbols.org/symbols/mpatapo/"
+    {
+      "publisher": "adinkrasymbols.org",
+      "url": "https://www.adinkrasymbols.org/symbols/mpatapo/"
+    }
   ]
 }

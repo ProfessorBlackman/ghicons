@@ -16,9 +16,12 @@ import { loadIcons } from './canonical.mjs';
 const errors = (data, icon) => checkMetadata(data, icon).filter((p) => p.level === 'error').map((p) => p.message);
 const warnings = (data, icon) => checkMetadata(data, icon).filter((p) => p.level === 'warn').map((p) => p.message);
 
+const WILLIS = { title: 'The Adinkra Dictionary', author: 'W. Bruce Willis', year: 1998 };
+const WIKI = { publisher: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Gye_Nyame' };
+
 const SOURCED = {
     meaning: 'Except God',
-    references: ['Willis, W. Bruce. The Adinkra Dictionary (1998)'],
+    references: [WILLIS],
 };
 
 const SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">' +
@@ -31,7 +34,7 @@ describe('checkMetadata', () => {
             note: 'The most widely reproduced of the Adinkra symbols.',
             keywords: ['god', 'supremacy', 'faith'],
             aliases: ['Gye Nyame'],
-            references: ['Willis, W. Bruce. The Adinkra Dictionary (1998)'],
+            references: [WILLIS],
         }, { name: 'GyeNyame' })).toEqual([]);
     });
 
@@ -51,14 +54,14 @@ describe('checkMetadata', () => {
     });
 
     it('warns when Wikipedia is the only source', () => {
-        expect(warnings({ ...SOURCED, references: ['https://en.wikipedia.org/wiki/Gye_Nyame'] }))
+        expect(warnings({ ...SOURCED, references: [WIKI] }))
             .toEqual([expect.stringContaining('primary or institutional source')]);
     });
 
     it('accepts Wikipedia alongside a stronger source without warning', () => {
         expect(warnings({
             ...SOURCED,
-            references: [...SOURCED.references, 'https://en.wikipedia.org/wiki/Gye_Nyame'],
+            references: [...SOURCED.references, WIKI],
         })).toEqual([]);
     });
 
@@ -87,10 +90,46 @@ describe('checkMetadata', () => {
         expect(errors({ aliases: ['Gye Nyame', 'gye nyame'] })).toEqual([expect.stringContaining('repeats')]);
     });
 
-    it('allows a citation with an author, a title and a URL', () => {
-        const long = `Eglash, R., Bennett, A., Babbitt, W., Lachney, M., Reinhardt, M., Hussein, F. Adinkra Mathematics: A Study of Ethnocomputing in Ghana, ${'x'.repeat(100)}`;
-        expect(long.length).toBeGreaterThan(200);
-        expect(errors({ meaning: 'Except God', references: [long] })).toEqual([]);
+    describe('references', () => {
+        const refErrors = (...references) => errors({ meaning: 'Except God', references });
+
+        it('accepts a book and a web page', () => {
+            expect(refErrors(WILLIS, { publisher: 'adinkrasymbols.org', url: 'https://www.adinkrasymbols.org/symbols/aya/' })).toEqual([]);
+        });
+
+        it('rejects a plain string, the pre-1.0 form', () => {
+            expect(refErrors('Willis, W. Bruce. The Adinkra Dictionary (1998)')).toEqual([expect.stringContaining('must be an object')]);
+        });
+
+        it('needs a title or a url', () => {
+            expect(refErrors({ author: 'W. Bruce Willis', year: 1998 })).toEqual([expect.stringContaining('needs a `title` or a `url`')]);
+        });
+
+        it('rejects unknown fields', () => {
+            expect(refErrors({ ...WILLIS, isbn: '0-9661532-0-0' })).toEqual([expect.stringContaining('unknown field `isbn`')]);
+        });
+
+        it.each([1998.5, '1998', 99, 3000])('rejects the year %s', (year) => {
+            expect(refErrors({ ...WILLIS, year })).toEqual([expect.stringContaining('four-digit year')]);
+        });
+
+        it.each(['adinkrasymbols.org/symbols/aya', 'ftp://example.com/a', 'https://example com'])('rejects the url %s', (url) => {
+            expect(refErrors({ title: 'Aya', url })).toEqual([expect.stringContaining('not an http(s) URL')]);
+        });
+
+        it('rejects empty or padded text', () => {
+            expect(refErrors({ title: ' ' })).toEqual([expect.stringContaining('non-empty string')]);
+            expect(refErrors({ title: 'Aya ' })).toEqual([expect.stringContaining('whitespace')]);
+        });
+
+        it('rejects a repeated reference, case-insensitively', () => {
+            expect(refErrors(WILLIS, { ...WILLIS, title: 'THE ADINKRA DICTIONARY' })).toEqual([expect.stringContaining('repeats')]);
+        });
+
+        it('allows a long subtitle', () => {
+            expect(refErrors({ ...WILLIS, title: 'x'.repeat(200) })).toEqual([]);
+            expect(refErrors({ ...WILLIS, title: 'x'.repeat(201) })).toEqual([expect.stringContaining('at most 200')]);
+        });
     });
 
     it('rejects an empty list rather than treating it as absent', () => {
@@ -115,6 +154,28 @@ describe('checkMetadata', () => {
 
     it('rejects a sidecar that is not an object', () => {
         expect(errors(['Except God'])).toEqual([expect.stringContaining('JSON object')]);
+    });
+});
+
+describe('title', () => {
+    it('accepts an override that changes only capitalisation', () => {
+        expect(checkMetadata({ title: 'Gye Nyame' }, { name: 'GyeNyame' })).toEqual([]);
+    });
+
+    it('accepts any capitalisation, including all lower case', () => {
+        expect(errors({ title: 'Black star' }, { name: 'BlackStar' })).toEqual([]);
+    });
+
+    it('rejects an override that changes the spelling', () => {
+        expect(errors({ title: 'Gye Onyame' }, { name: 'GyeNyame' })).toEqual([expect.stringContaining('must spell `GyeNyame`')]);
+    });
+
+    it('flags an override identical to the derived title', () => {
+        expect(warnings({ title: 'Gye nyame' }, { name: 'GyeNyame' })).toEqual([expect.stringContaining('derived anyway')]);
+    });
+
+    it.each([' Gye Nyame', 'Gye  Nyame', 'Gye\nNyame', '', 42])('rejects the malformed title %j', (title) => {
+        expect(errors({ title }, { name: 'GyeNyame' })).toHaveLength(1);
     });
 });
 

@@ -1,4 +1,5 @@
 {
+  "title": "Black Star",
   "meaning": "The Black Star — the emancipation of Africa",
   "note": "The star at the centre of Ghana’s flag, called the lodestar of Africa: a mark of independence for the continent and the diaspora, not for Ghana alone.",
   "keywords": [
@@ -13,7 +14,14 @@
     "Black Star"
   ],
   "references": [
-    "Permanent Mission of Ghana to the United Nations — “Ghana Flag & Coat of Arms”, https://www.ghanamissionun.org/ghana-flag/",
-    "https://www.adinkrasymbols.org/pages/ghana-flag/"
+    {
+      "title": "Ghana Flag & Coat of Arms",
+      "publisher": "Permanent Mission of Ghana to the United Nations",
+      "url": "https://www.ghanamissionun.org/ghana-flag/"
+    },
+    {
+      "publisher": "adinkrasymbols.org",
+      "url": "https://www.adinkrasymbols.org/pages/ghana-flag/"
+    }
   ]
 }

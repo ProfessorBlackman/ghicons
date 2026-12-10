@@ -12,6 +12,9 @@
     "Okuafo Pa"
   ],
   "references": [
-    "https://www.adinkrasymbols.org/symbols/okuafo-pa/"
+    {
+      "publisher": "adinkrasymbols.org",
+      "url": "https://www.adinkrasymbols.org/symbols/okuafo-pa/"
+    }
   ]
 }
