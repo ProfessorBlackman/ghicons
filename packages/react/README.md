@@ -21,18 +21,17 @@ import { GyeNyame, Sankofa } from '@ghicons/react';
 <Sankofa size={40} color="gold" />
 ```
 
-Icons default to `currentColor`, so they inherit the surrounding text colour.
+Icons fill with `currentColor`, so they take the surrounding text colour, and CSS can colour them (`.icon { color: gold }`).
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `size` | `number \| string` | `24` | Numbers are pixels; strings take any CSS unit |
-| `color` | `string` | `currentColor` | Icon colour |
-| `viewBox` | `string` | `0 0 24 24` | SVG viewBox |
+| `size` | `number \| string` | `24` | A number, or a string of digits, is pixels. Any other string is used as given: `"1.5rem"`, `"100%"`, `"var(--icon-size)"` |
+| `color` | `string` | inherited | Any CSS colour. Sets the svg's CSS `color`; omit it to inherit the text colour |
 | `title` | `string` | — | Accessible name; marks the icon as meaningful |
 | `className` | `string` | — | CSS classes |
 | `style` | `React.CSSProperties` | — | Inline styles |
 
-Any other SVG attribute passes through. `IconProps` is exported for wrappers.
+Any other SVG attribute passes through, and a `ref` reaches the `<svg>`. `IconProps` and `IconComponent` are exported for wrappers.
 
 ## Accessibility
 

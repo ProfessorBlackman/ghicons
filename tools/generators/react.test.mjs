@@ -52,8 +52,14 @@ describe('renderReact', () => {
 
     it('passes the icon viewBox and body to SvgIcon', () => {
         const source = renderReact([{ ...icon('Wide'), viewBox: '0 0 48 24' }])['icons/Wide.tsx'];
-        expect(source).toContain('<SvgIcon viewBox="0 0 48 24" {...props}><path d="M0 0h24v24H0z"/></SvgIcon>');
+        expect(source).toContain('<SvgIcon ref={ref} viewBox="0 0 48 24" {...props}><path d="M0 0h24v24H0z"/></SvgIcon>');
         expect(source).toContain('export default Wide;');
+    });
+
+    it('forwards the ref and sets displayName', () => {
+        const source = renderReact([icon('GyeNyame')])['icons/GyeNyame.tsx'];
+        // The annotation is what lets bundlers drop unused icons.
+        expect(source).toContain("const GyeNyame = /* @__PURE__ */ createIcon('GyeNyame', function GyeNyame(");
     });
 });
 

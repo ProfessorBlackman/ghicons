@@ -60,6 +60,10 @@ describe('generated icons', () => {
         expect(source.match(/\s(?!data-|aria-)[a-z]+(?:-[a-z]+)+=/g)).toBeNull();
     });
 
+    it('gives every icon a displayName matching its export', () => {
+        for (const [name, component] of Object.entries(exported)) expect(component.displayName).toBe(name);
+    });
+
     it('accepts a title on a generated icon', () => {
         const html = renderToStaticMarkup(React.createElement(exported.GyeNyame, { title: 'Gye Nyame' }));
         expect(html).toContain('role="img"');

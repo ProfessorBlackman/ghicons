@@ -40,21 +40,20 @@ const meta: Meta<typeof ${icon.name}> = {
         docs: { description: { component: ${JSON.stringify(description(icon))} } },
     },
     argTypes: {
-        size: { control: { type: 'text' }, description: 'Size in pixels, or any CSS unit', table: { defaultValue: { summary: '24' } } },
-        color: { control: { type: 'color' }, description: 'Icon colour', table: { defaultValue: { summary: 'currentColor' } } },
+        size: { control: { type: 'text' }, description: 'A number or string of digits is pixels; any other string is used as a CSS length', table: { defaultValue: { summary: '24' } } },
+        color: { control: { type: 'color' }, description: 'Any CSS colour; omit to inherit the text colour', table: { defaultValue: { summary: 'inherited' } } },
         title: { control: { type: 'text' }, description: 'Accessible name, rendered as <title>; makes the icon meaningful' },
         'aria-label': { control: { type: 'text' }, description: 'Accessible name without a tooltip; makes the icon meaningful' },
         className: { control: { type: 'text' }, description: 'Additional CSS classes' },
         style: { control: { type: 'object' }, description: 'Inline styles' },
-        viewBox: { control: { type: 'text' }, description: 'SVG viewBox' },
     },
 };
 
 export default meta;
 type Story = StoryObj<typeof ${icon.name}>;
 
-export const Default: Story = { args: { size: 24, color: 'currentColor' } };
-export const Large: Story = { args: { size: '48px', color: 'currentColor' } };
+export const Default: Story = { args: { size: 24 } };
+export const Large: Story = { args: { size: '48px' } };
 export const Colored: Story = { args: { size: 24, color: '#ff5722' } };
 
 /** No accessible name: hidden from screen readers with \`aria-hidden\`, as next to visible text. */

@@ -84,17 +84,17 @@ Generated at stage 4 and published in `ghicons`. Required fields come from the f
 
 ## The React integration
 
-Each component is a thin wrapper over inlined paths:
+Each component is a thin wrapper over inlined paths, rendered through the shared `SvgIcon` (`packages/react/src/SvgIcon.tsx`):
 
 ```tsx
-const GyeNyame: React.FC<IconProps> = ({ size = 24, color = 'currentColor', viewBox = "0 0 24 24", ...props }) => (
-  <svg xmlns='http://www.w3.org/2000/svg' width={trueSize(size)} height={trueSize(size)}
-       fill={color} viewBox={viewBox} {...props}>{/* paths */}</svg>
-);
+const GyeNyame = /* @__PURE__ */ createIcon('GyeNyame', function GyeNyame(props, ref) {
+  return <SvgIcon ref={ref} viewBox="0 0 24 24" {...props}>{/* paths */}</SvgIcon>;
+});
 ```
 
-- `trueSize` turns numbers and unitless strings into pixels and passes CSS units through.
-- `fill={color}` comes before `{...props}`, so `fill` can still be overridden.
+- `createIcon` wraps the render function in `forwardRef` and sets `displayName`. The `@__PURE__` annotation lets bundlers drop unused icons; without it, the call and the property assignment count as side effects and every icon is kept. `verify-packages` checks this.
+- `SvgIcon` fills with `currentColor`; `color` sets CSS `color`. It handles `size` (`trueSize`: numbers and digit strings become pixels, other strings pass through) and accessibility (decorative unless named).
+- Explicit props are spread last, so `fill`, `role` or `aria-*` still win.
 - No sprite sheet, stylesheet or network request.
 
 ## Build and publishing
