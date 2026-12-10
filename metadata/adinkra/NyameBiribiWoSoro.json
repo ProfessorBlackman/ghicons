@@ -13,6 +13,9 @@
     "Nyame Biribi Wo Soro"
   ],
   "references": [
-    "https://www.adinkrasymbols.org/symbols/nyame-biribi-wo-soro/"
+    {
+      "publisher": "adinkrasymbols.org",
+      "url": "https://www.adinkrasymbols.org/symbols/nyame-biribi-wo-soro/"
+    }
   ]
 }

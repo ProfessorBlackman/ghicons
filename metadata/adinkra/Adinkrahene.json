@@ -10,6 +10,9 @@
     "circles"
   ],
   "references": [
-    "https://www.adinkrasymbols.org/symbols/adinkrahene/"
+    {
+      "publisher": "adinkrasymbols.org",
+      "url": "https://www.adinkrasymbols.org/symbols/adinkrahene/"
+    }
   ]
 }

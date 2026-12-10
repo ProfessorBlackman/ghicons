@@ -13,6 +13,9 @@
     "Woforo Dua Pa A"
   ],
   "references": [
-    "https://www.adinkrasymbols.org/symbols/woforo-dua-pa-a/"
+    {
+      "publisher": "adinkrasymbols.org",
+      "url": "https://www.adinkrasymbols.org/symbols/woforo-dua-pa-a/"
+    }
   ]
 }

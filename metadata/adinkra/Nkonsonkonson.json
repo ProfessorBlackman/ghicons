@@ -10,6 +10,9 @@
     "togetherness"
   ],
   "references": [
-    "https://www.adinkrasymbols.org/symbols/nkonsonkonson/"
+    {
+      "publisher": "adinkrasymbols.org",
+      "url": "https://www.adinkrasymbols.org/symbols/nkonsonkonson/"
+    }
   ]
 }

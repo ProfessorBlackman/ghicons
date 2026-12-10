@@ -13,6 +13,9 @@
     "Dono Ntoaso"
   ],
   "references": [
-    "https://www.adinkrasymbols.org/symbols/dono-ntoaso/"
+    {
+      "publisher": "adinkrasymbols.org",
+      "url": "https://www.adinkrasymbols.org/symbols/dono-ntoaso/"
+    }
   ]
 }

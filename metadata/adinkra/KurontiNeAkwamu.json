@@ -13,6 +13,9 @@
     "Kuronti ne Akwamu"
   ],
   "references": [
-    "https://www.adinkrasymbols.org/symbols/kuronti-ne-akwamu/"
+    {
+      "publisher": "adinkrasymbols.org",
+      "url": "https://www.adinkrasymbols.org/symbols/kuronti-ne-akwamu/"
+    }
   ]
 }

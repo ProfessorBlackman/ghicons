@@ -58,7 +58,22 @@ Every registry entry has a `title`: the icon's display name in sentence case ("G
 + const label = icon.meaning ?? icon.title;
 ```
 
+## `references` are objects
+
+Each reference is now an object instead of a string, so you can render a citation or a link without parsing prose. Every reference has a `title`, a `url` or both; `author`, `publisher` and `year` are optional.
+
+```diff
+- "references": ["Willis, W. Bruce. The Adinkra Dictionary: A Visual Primer on the Language of Adinkra (1998)", "https://www.adinkrasymbols.org/symbols/aya/"]
++ "references": [
++   { "title": "The Adinkra Dictionary: A Visual Primer on the Language of Adinkra", "author": "W. Bruce Willis", "year": 1998 },
++   { "publisher": "adinkrasymbols.org", "url": "https://www.adinkrasymbols.org/symbols/aya/" }
++ ]
+```
+
+TypeScript users get the new `Reference` type from `ghicons`. The registry's contract is published as a JSON Schema at `ghicons/registry.schema.json`.
+
 ## Contributors
 
+- `references` in metadata are objects too; a plain string fails validation.
 - A metadata file may set `title` to override the derived one, for proper nouns. It may change capitalisation and spacing, not spelling.
 - Numbered names must start at 2, have no gaps, and have a plain form. Names may not end in a suffix reserved for style variants (`Outline`, `Filled`, `Duotone`, …). See [ICON-SPEC.md](ICON-SPEC.md#file-naming).

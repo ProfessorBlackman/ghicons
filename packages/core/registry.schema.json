@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://unpkg.com/ghicons/registry.schema.json",
+  "title": "GHIcons registry",
+  "description": "The contract for ghicons/registry.json. Fields may be added in a minor release; none is removed or changed in meaning without a major one.",
+  "type": "object",
+  "required": ["version", "count", "categories", "icons"],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "description": "The ghicons package version this registry shipped with.",
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+(-[0-9A-Za-z.-]+)?$"
+    },
+    "count": {
+      "description": "Number of icons; always icons.length.",
+      "type": "integer",
+      "minimum": 0
+    },
+    "categories": {
+      "description": "Every category in use, sorted.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/category" },
+      "uniqueItems": true
+    },
+    "icons": {
+      "description": "Every icon, sorted by name.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/icon" }
+    }
+  },
+  "$defs": {
+    "category": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "icon": {
+      "type": "object",
+      "required": ["name", "title", "slug", "category", "viewBox", "file"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "description": "UpperCamelCase identifier, and the component name in framework packages. Shape variants are numbered from 2 (Sankofa, Sankofa2).",
+          "type": "string",
+          "pattern": "^[A-Z][A-Za-z0-9]*$"
+        },
+        "title": {
+          "description": "Display name in sentence case, e.g. \"Gye Nyame\", \"Akoma ntoso\", \"Sankofa 2\".",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "slug": {
+          "description": "Kebab-case identifier derived from name, stable across every distribution channel.",
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "category": { "$ref": "#/$defs/category" },
+        "viewBox": {
+          "description": "Always \"0 0 24 24\".",
+          "const": "0 0 24 24"
+        },
+        "file": {
+          "description": "Path to the SVG within the package. Flat: the category is not part of it.",
+          "type": "string",
+          "pattern": "^svg/[A-Z][A-Za-z0-9]*\\.svg$"
+        },
+        "meaning": {
+          "description": "Documented meaning of the symbol, one line.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "note": {
+          "description": "Longer context: origin, variations, or a contested reading.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1200
+        },
+        "keywords": {
+          "description": "Search terms: lowercase words, digits, spaces and hyphens.",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 24,
+          "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9 -]*$", "maxLength": 32 }
+        },
+        "aliases": {
+          "description": "Alternate and vernacular names, free-form.",
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "references": {
+          "description": "Sources the meaning was taken from. Present wherever meaning or note is.",
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/reference" }
+        }
+      },
+      "dependentRequired": {
+        "meaning": ["references"],
+        "note": ["references"]
+      }
+    },
+    "reference": {
+      "description": "A source: a book, an article or a web page. Needs a title or a url.",
+      "type": "object",
+      "additionalProperties": false,
+      "anyOf": [{ "required": ["title"] }, { "required": ["url"] }],
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "author": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "publisher": {
+          "description": "The organisation or site that published it.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "year": { "type": "integer", "minimum": 1000 },
+        "url": { "type": "string", "pattern": "^https?://", "maxLength": 500 }
+      }
+    }
+  }
+}

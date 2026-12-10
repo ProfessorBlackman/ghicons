@@ -13,7 +13,14 @@
     "Hye Anhye"
   ],
   "references": [
-    "Willis, W. Bruce. The Adinkra Dictionary: A Visual Primer on the Language of Adinkra (1998)",
-    "https://www.adinkrasymbols.org/symbols/hye-wo-nhye/"
+    {
+      "title": "The Adinkra Dictionary: A Visual Primer on the Language of Adinkra",
+      "author": "W. Bruce Willis",
+      "year": 1998
+    },
+    {
+      "publisher": "adinkrasymbols.org",
+      "url": "https://www.adinkrasymbols.org/symbols/hye-wo-nhye/"
+    }
   ]
 }

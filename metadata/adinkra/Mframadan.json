@@ -11,6 +11,9 @@
     "wind"
   ],
   "references": [
-    "https://www.adinkrasymbols.org/symbols/mframadan/"
+    {
+      "publisher": "adinkrasymbols.org",
+      "url": "https://www.adinkrasymbols.org/symbols/mframadan/"
+    }
   ]
 }

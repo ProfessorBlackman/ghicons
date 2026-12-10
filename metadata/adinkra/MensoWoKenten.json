@@ -12,6 +12,9 @@
     "Menso Wo Kenten"
   ],
   "references": [
-    "https://www.adinkrasymbols.org/symbols/menso-wo-kenten/"
+    {
+      "publisher": "adinkrasymbols.org",
+      "url": "https://www.adinkrasymbols.org/symbols/menso-wo-kenten/"
+    }
   ]
 }

@@ -10,6 +10,9 @@
     "craftsmanship"
   ],
   "references": [
-    "https://www.adinkrasymbols.org/symbols/nsaa/"
+    {
+      "publisher": "adinkrasymbols.org",
+      "url": "https://www.adinkrasymbols.org/symbols/nsaa/"
+    }
   ]
 }

@@ -48,9 +48,9 @@ iconsByCategory('national');   // [BlackStar, GhanaFlag]
 | `note` | | Origin, variations or contested readings |
 | `keywords` | | Search terms |
 | `aliases` | | Alternate names |
-| `references` | | Sources; present wherever a meaning is |
+| `references` | | Sources, as `{ title?, author?, publisher?, year?, url? }` with a title or url; present wherever a meaning is |
 
-The registry also has `version`, `count` and `categories`. Meanings are sourced; corrections are welcome under the [cultural guidelines](https://github.com/ProfessorBlackman/ghicons/blob/master/docs/wiki/Cultural-Guidelines.md).
+The registry also has `version`, `count` and `categories`. Its contract is a JSON Schema: `ghicons/registry.schema.json`. Meanings are sourced; corrections are welcome under the [cultural guidelines](https://github.com/ProfessorBlackman/ghicons/blob/master/docs/wiki/Cultural-Guidelines.md).
 
 ## Links
 

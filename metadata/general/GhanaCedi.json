@@ -13,6 +13,10 @@
     "Ghana Cedi"
   ],
   "references": [
-    "Bank of Ghana — “Evolution of Currency in Ghana”, https://www.bog.gov.gh/bank-notes-coins/evolution-of-currency-in-ghana/"
+    {
+      "title": "Evolution of Currency in Ghana",
+      "publisher": "Bank of Ghana",
+      "url": "https://www.bog.gov.gh/bank-notes-coins/evolution-of-currency-in-ghana/"
+    }
   ]
 }
