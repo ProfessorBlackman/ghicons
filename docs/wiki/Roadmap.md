@@ -5,13 +5,13 @@ GHIcons is in pre-1.0 development, growing from a React icon library into a fram
 | Phase | Goal | Status |
 |---|---|---|
 | `v0.1` | Framework-agnostic core: raw SVG + registry, monorepo, collection on-spec | ✅ Shipped |
-| `v0.2` | Staged pipeline, authored metadata, registry-driven tooling | 🚧 Cultural review open |
-| `v1.0` | Stable icon contract, registry schema and React API | Next |
+| `v0.2` | Staged pipeline, authored metadata, registry-driven tooling | ✅ Done |
+| `v1.0` | Stable icon contract, registry schema and React API | 🚧 Built; ships as 0.3.0 first |
 | `v1.x` | More symbols; search, downloads, CDN; multicolour | Discovery mostly shipped |
 | `v2.x` | Web Components, Vue, Svelte, Flutter; API and tooling | Planned |
 | `v3.x` | Broader African cultural coverage | Exploratory |
 
-**Most useful contribution right now:** cultural review of the icon meanings. All 106 are sourced (Willis, Arthur, Rattray, institutions) but none has been checked by someone who knows the symbols first-hand. See the [Cultural Guidelines](Cultural-Guidelines).
+**Next:** release 0.3.0 with the v1.0 contract changes ([migration guide](https://github.com/ProfessorBlackman/ghicons/blob/dev/docs/MIGRATION_v3.md)), then freeze it as 1.0.
 
 ## Principles
 
@@ -27,14 +27,13 @@ GHIcons is in pre-1.0 development, growing from a React icon library into a fram
 - [x] Whole-collection validation in CI
 - [x] LICENSE and package entry-point fixes
 
-## 🚧 v0.2 — Pipeline and metadata
+## ✅ v0.2 — Pipeline and metadata
 
 - [x] Staged pipeline with a canonical icon representation
 - [x] Rebuilt (not appended) exports; clean renames and deletions; reproducible output
 - [x] Authored metadata in `metadata/`, validated and merged into the registry
 - [x] Meanings, keywords and references for all 106 icons; aliases for 68
 - [x] Playground and website read the registry
-- [ ] Cultural review of the authored meanings
 - [x] React: `aria-label`/`title` and `data-testid` support; icons decorative by default
 - [x] React: tests (generator invariants, every icon renders) and verified tree-shaking
 - [x] React: full Storybook coverage (accessibility stories, meanings, gallery; built in CI)
@@ -43,8 +42,11 @@ GHIcons is in pre-1.0 development, growing from a React icon library into a fram
 
 1.0 means the icon contract, registry format and React API are stable enough to depend on.
 
-- [ ] Stable spec, naming, categories and registry schema
-- [ ] Stable, fully typed and tested React API
+- [x] Naming: UpperCamelCase names, sentence-case titles, numbered shape variants (`Sankofa`, `Sankofa2`), reserved style suffixes
+- [x] Flat published paths (`ghicons/svg/GyeNyame.svg`); category only in the registry
+- [x] Registry contract published as a JSON Schema; `references` as objects
+- [x] React API: `forwardRef`, `displayName`, `color` as CSS colour, a stated `size` rule; typed and tested
+- [ ] Release 0.3.0 with these changes, then 1.0 with no further contract changes
 - [ ] The most widely recognised Adinkra symbols, reviewed for consistency, names and descriptions
 - [ ] Complete public API reference
 
@@ -55,7 +57,7 @@ GHIcons is in pre-1.0 development, growing from a React icon library into a fram
 - [x] Website search, category filters, per-icon pages, meanings, copy/download, usage snippets, related icons
 - [ ] Category packs and ZIPs
 - [ ] Project-owned versioned CDN (unpkg serves the package today) and a manifest endpoint
-- [ ] Multicolour/duotone support
+- [ ] Multicolour/duotone support (only for icons flagged as multicolour in the registry)
 - [ ] Icon variants (filled/outline/weight)
 
 ## v2.x — More frameworks
@@ -65,6 +67,10 @@ Web Components first (covering plain HTML, Django, Laravel, WordPress, Astro and
 ## v3.x — Broader African scope
 
 Possibly Akan diaspora and shared West African symbols, only if accurate research and community support exist. Not a generic "African icon pack".
+
+## Ongoing: cultural review
+
+All 106 meanings are sourced (Willis, Arthur, Rattray, institutions) but none has been checked by someone who knows the symbols first-hand. Reviews are welcome at any time through the [Cultural Review form](https://github.com/ProfessorBlackman/ghicons/issues/new?template=cultural_review.yml); they don't gate any release. See the [Cultural Guidelines](Cultural-Guidelines).
 
 ## Suggestions
 
