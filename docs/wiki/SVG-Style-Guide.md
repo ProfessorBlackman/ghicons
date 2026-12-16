@@ -22,7 +22,7 @@ Prefer fills. If a symbol needs strokes, use `stroke="currentColor" fill="none"`
 
 ## Canvas
 
-Fill the 24×24 canvas, leaving about 1–2px of margin. Content at the very edge can clip; content floating in whitespace looks smaller than its neighbours.
+Fill the 24×24 canvas, leaving about 1–2px of margin. Content at the very edge can clip; content floating in whitespace looks smaller than its neighbours. Validation fails anything closer than 0.5px to an edge.
 
 ## Level of detail
 

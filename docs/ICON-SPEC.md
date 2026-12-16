@@ -38,7 +38,7 @@ Multicolour symbols (flag, coat of arms, Kente) ship as monochrome silhouettes f
 
 ## Geometry
 
-- Use the canvas, with roughly 1–2px of margin.
+- Use the canvas, with roughly 1–2px of margin. Validation fails a drawing closer than 0.5px to any edge, measured along the curves themselves (stroke included), not their control points.
 - Avoid hairlines that vanish at 16px.
 - Prefer fills; where strokes are needed, `1.5` or `2` reads well.
 
@@ -190,6 +190,7 @@ The pipeline runs SVGO. Optimisation must never change how an icon looks; a visu
 |---|---|
 | Parseable | Valid XML, single `<svg>` root |
 | `viewBox` | Exactly `0 0 24 24` |
+| Margin | The drawing stays at least 0.5px inside every edge |
 | Colour | Only `currentColor` or `none` |
 | Raster / base64 | None |
 | Scripts / imports | None, and no remote references |
@@ -212,7 +213,7 @@ Fixed in `0.1.0`: `GhanaCedisIcon` (off-canvas, rendered blank) became `GhanaCed
 
 In `0.3.0`: `SankofaHeart` became `Sankofa2` under the shape-variant rule.
 
-In `0.4.0`: 14 icons were renamed to the spelling their references use (`AkomaNtoso` → `AkomaNtoaso`, `Osramnensoromma` → `OsramNeNsoromma`, …); see [MIGRATION_v4.md](MIGRATION_v4.md).
+In `0.4.0`: 14 icons were renamed to the spelling their references use (`AkomaNtoso` → `AkomaNtoaso`, `Osramnensoromma` → `OsramNeNsoromma`, …); see [MIGRATION_v4.md](MIGRATION_v4.md). `GhanaFlag` was drawn edge to edge; it now spans x 1–23, the same 3:2 flag scaled by 11/12.
 
 ## Versioning
 
