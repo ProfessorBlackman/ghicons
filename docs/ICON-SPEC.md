@@ -90,7 +90,7 @@ A category is a directory under `svg/` (`adinkra`, `general`, `national`). Its n
 
 ```json
 {
-  "version": "0.3.0",
+  "version": "0.4.0",
   "count": 106,
   "categories": ["adinkra", "general", "national"],
   "icons": [

@@ -139,7 +139,7 @@ Adapters publish before the core, so a half-finished release never strands React
 
 Done: monorepo, staged pipeline, registry and its JSON Schema, whole-collection validation, naming rules, reproducible generation, metadata for all 106 icons, the v1.0 React API, tests for the pipeline and components, Storybook in CI.
 
-Next: release 0.3.0 with the v1.0 contract changes, then 1.0. Tracked in the [Roadmap](wiki/Roadmap.md).
+Next: release 0.4.0 with the spelling fixes from the icon review, then a complete API reference and 1.0. Tracked in the [Roadmap](wiki/Roadmap.md).
 
 ## Where do I make my change?
 
