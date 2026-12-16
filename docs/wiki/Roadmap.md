@@ -6,12 +6,12 @@ GHIcons is in pre-1.0 development, growing from a React icon library into a fram
 |---|---|---|
 | `v0.1` | Framework-agnostic core: raw SVG + registry, monorepo, collection on-spec | ✅ Shipped |
 | `v0.2` | Staged pipeline, authored metadata, registry-driven tooling | ✅ Done |
-| `v1.0` | Stable icon contract, registry schema and React API | 🚧 Built; ships as 0.3.0 first |
+| `v1.0` | Stable icon contract, registry schema and React API | 🚧 0.3.0 shipped; 0.4.0 next |
 | `v1.x` | More symbols; search, downloads, CDN; multicolour | Discovery mostly shipped |
 | `v2.x` | Web Components, Vue, Svelte, Flutter; API and tooling | Planned |
 | `v3.x` | Broader African cultural coverage | Exploratory |
 
-**Next:** release 0.3.0 with the v1.0 contract changes ([migration guide](https://github.com/ProfessorBlackman/ghicons/blob/dev/docs/MIGRATION_v3.md)), then freeze it as 1.0.
+**Next:** release 0.4.0 with the spelling fixes from the icon review ([migration guide](https://github.com/ProfessorBlackman/ghicons/blob/dev/docs/MIGRATION_v4.md)), then the API reference and 1.0.
 
 ## Principles
 
@@ -47,6 +47,7 @@ GHIcons is in pre-1.0 development, growing from a React icon library into a fram
 - [x] Registry contract published as a JSON Schema; `references` as objects
 - [x] React API: `forwardRef`, `displayName`, `color` as CSS colour, a stated `size` rule; typed and tested
 - [x] Release 0.3.0 with these changes
+- [ ] Release 0.4.0 with the spelling fixes from the icon review
 - [ ] Release 1.0 with no further contract changes
 - [x] The most widely recognised Adinkra symbols, reviewed for consistency, names and descriptions
 - [ ] Complete public API reference
