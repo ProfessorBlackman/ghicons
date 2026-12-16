@@ -82,24 +82,42 @@ jobs:
       #
       # If a future adapter ever declares a dependency on `ghicons`, that
       # adapter must publish after it.
+      #
+      # Every publish step skips a version npm already has, so a failed run
+      # can be re-run from the start: a re-run resumes where the last one
+      # stopped instead of failing on the package it already published.
       - name: Publish @ghicons/react
-        run: pnpm --filter @ghicons/react publish --no-git-checks --access public
+        run: |
+          VERSION=$(node -p "require('./packages/react/package.json').version")
+          if npm view "@ghicons/react@$VERSION" version >/dev/null 2>&1; then
+            echo "@ghicons/react@$VERSION is already published — skipping"
+          else
+            pnpm --filter @ghicons/react publish --no-git-checks --access public
+          fi
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
+      # npm can take several minutes to serve a new version: 0.3.0 took about
+      # four and a half. Wait up to ten.
       - name: Verify the adapter resolves before releasing the core
         run: |
-          VERSION=$(node -p "require('./packages/core/package.json').version")
-          for i in $(seq 1 10); do
+          VERSION=$(node -p "require('./packages/react/package.json').version")
+          for i in $(seq 1 60); do
             if npm view "@ghicons/react@$VERSION" version >/dev/null 2>&1; then
               echo "@ghicons/react is live on the registry"; exit 0
             fi
-            echo "waiting for the registry to serve @ghicons/react ($i/10)"; sleep 6
+            echo "waiting for the registry to serve @ghicons/react ($i/60)"; sleep 10
           done
-          echo "::error::@ghicons/react did not appear on the registry — not publishing the core"
+          echo "::error::@ghicons/react did not appear on the registry within 10 minutes — not publishing the core. Re-run this job once it does."
           exit 1
 
       - name: Publish ghicons (core)
-        run: pnpm --filter ghicons publish --no-git-checks --access public
+        run: |
+          VERSION=$(node -p "require('./packages/core/package.json').version")
+          if npm view "ghicons@$VERSION" version >/dev/null 2>&1; then
+            echo "ghicons@$VERSION is already published — skipping"
+          else
+            pnpm --filter ghicons publish --no-git-checks --access public
+          fi
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
