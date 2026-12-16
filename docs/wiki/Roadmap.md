@@ -46,7 +46,8 @@ GHIcons is in pre-1.0 development, growing from a React icon library into a fram
 - [x] Flat published paths (`ghicons/svg/GyeNyame.svg`); category only in the registry
 - [x] Registry contract published as a JSON Schema; `references` as objects
 - [x] React API: `forwardRef`, `displayName`, `color` as CSS colour, a stated `size` rule; typed and tested
-- [ ] Release 0.3.0 with these changes, then 1.0 with no further contract changes
+- [x] Release 0.3.0 with these changes
+- [ ] Release 1.0 with no further contract changes
 - [ ] The most widely recognised Adinkra symbols, reviewed for consistency, names and descriptions
 - [ ] Complete public API reference
 
