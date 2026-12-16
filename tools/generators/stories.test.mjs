@@ -61,9 +61,9 @@ describe('renderStories', () => {
 
 describe('display names', () => {
     it('uses the sentence-case title in the gallery and the decorative story', () => {
-        const files = renderStories([icon('AkomaNtoso')]);
-        expect(files['Gallery.stories.tsx']).toContain('"title": "Akoma ntoso"');
-        expect(files['AkomaNtoso.stories.tsx']).toContain('<AkomaNtoso {...args} /> Akoma ntoso');
+        const files = renderStories([icon('AkomaNtoaso')]);
+        expect(files['Gallery.stories.tsx']).toContain('"title": "Akoma ntoaso"');
+        expect(files['AkomaNtoaso.stories.tsx']).toContain('<AkomaNtoaso {...args} /> Akoma ntoaso');
     });
 });
 

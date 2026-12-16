@@ -38,7 +38,7 @@ Multicolour symbols (flag, coat of arms, Kente) ship as monochrome silhouettes f
 
 ## Geometry
 
-- Use the canvas, with roughly 1–2px of margin.
+- Use the canvas, with roughly 1–2px of margin. Validation fails a drawing closer than 0.5px to any edge, measured along the curves themselves (stroke included), not their control points.
 - Avoid hairlines that vanish at 16px.
 - Prefer fills; where strokes are needed, `1.5` or `2` reads well.
 
@@ -90,7 +90,7 @@ A category is a directory under `svg/` (`adinkra`, `general`, `national`). Its n
 
 ```json
 {
-  "version": "0.3.0",
+  "version": "0.4.0",
   "count": 106,
   "categories": ["adinkra", "general", "national"],
   "icons": [
@@ -103,7 +103,6 @@ A category is a directory under `svg/` (`adinkra`, `general`, `national`). Its n
       "file": "svg/GyeNyame.svg",
       "meaning": "Except God — the omnipotence and supremacy of God in all affairs",
       "keywords": ["god", "supremacy", "omnipotence", "faith"],
-      "aliases": ["Gye Nyame"],
       "references": [
         { "title": "The Adinkra Dictionary", "author": "W. Bruce Willis", "year": 1998 },
         { "publisher": "adinkrasymbols.org", "url": "https://www.adinkrasymbols.org/symbols/gye-nyame/" }
@@ -137,7 +136,6 @@ Authored fields live in `metadata/`, one JSON file per icon mirroring its SVG pa
   "meaning": "Except God — the omnipotence and supremacy of God in all affairs",
   "note": "Regional readings differ in emphasis; see the references.",
   "keywords": ["god", "supremacy", "omnipotence", "faith"],
-  "aliases": ["Gye Nyame"],
   "references": [
     { "title": "The Adinkra Dictionary", "author": "W. Bruce Willis", "year": 1998 }
   ]
@@ -150,7 +148,7 @@ Authored fields live in `metadata/`, one JSON file per icon mirroring its SVG pa
 | `meaning` | One line, ≤ 240 characters |
 | `note` | ≤ 1200 characters: origin, variations, contested readings |
 | `keywords` | ≤ 24 entries, each ≤ 32 chars; lowercase letters, digits, spaces, hyphens |
-| `aliases` | Other names for the symbol; never the icon's own name |
+| `aliases` | Other names for the symbol, such as other spellings (`Nokware`: "Nokore"). Never the icon's own name respaced or recased (`GyeNyame`: not "Gye Nyame"), which search already matches |
 | `references` | Objects with `title`, `author`, `publisher`, `year`, `url`, each optional but every reference needs a `title` or a `url`. Text ≤ 200 characters, `url` http(s). **Required with `meaning` or `note`** |
 
 Validation fails on:
@@ -192,6 +190,7 @@ The pipeline runs SVGO. Optimisation must never change how an icon looks; a visu
 |---|---|
 | Parseable | Valid XML, single `<svg>` root |
 | `viewBox` | Exactly `0 0 24 24` |
+| Margin | The drawing stays at least 0.5px inside every edge |
 | Colour | Only `currentColor` or `none` |
 | Raster / base64 | None |
 | Scripts / imports | None, and no remote references |
@@ -213,6 +212,8 @@ None — every icon meets this spec. Exceptions, when they exist, are listed in 
 Fixed in `0.1.0`: `GhanaCedisIcon` (off-canvas, rendered blank) became `GhanaCedi`; 103 hardcoded `fill='#fff'` became `currentColor`; `Sankofa1` became `SankofaHeart`.
 
 In `0.3.0`: `SankofaHeart` became `Sankofa2` under the shape-variant rule.
+
+In `0.4.0`: 14 icons were renamed to the spelling their references use (`AkomaNtoso` → `AkomaNtoaso`, `Osramnensoromma` → `OsramNeNsoromma`, …); see [MIGRATION_v4.md](MIGRATION_v4.md). `GhanaFlag` was drawn edge to edge; it now spans x 1–23, the same 3:2 flag scaled by 11/12.
 
 ## Versioning
 

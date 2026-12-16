@@ -22,9 +22,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { optimize } from 'svgo';
 import { iconFor, loadMetadata, META_DIR, SVG_DIR } from './metadata.mjs';
+import { svgBounds } from './bounds.mjs';
 import { checkName } from './naming.mjs';
 
 const SPEC = 'docs/ICON-SPEC.md';
+
+/** Closest a drawing may come to the canvas edge, in px. */
+const MARGIN_MIN = 0.5;
 
 /**
  * Icons that predate a rule and are tracked for resolution in the "Known
@@ -75,6 +79,20 @@ const RULES = [
             const vb = m[1].trim().replace(/[\s,]+/g, ' ');
             if (vb !== '0 0 24 24') return `\`viewBox\` is \`${vb}\` — expected \`0 0 24 24\``;
             return null;
+        },
+    },
+    {
+        id: 'canvas/margin',
+        // The style guide asks for about 1–2px of margin. Half a pixel is the
+        // floor: closer than that, the edge can clip and the icon looks larger
+        // than its neighbours.
+        check: (src) => {
+            const b = svgBounds(src);
+            if (!b) return null;
+            const margin = Math.min(b.minX, b.minY, 24 - b.maxX, 24 - b.maxY);
+            if (margin >= MARGIN_MIN) return null;
+            const r = (n) => +n.toFixed(2);
+            return `drawing spans x ${r(b.minX)}–${r(b.maxX)}, y ${r(b.minY)}–${r(b.maxY)} — keep at least ${MARGIN_MIN}px (ideally 1–2px) from every edge of the 24×24 canvas`;
         },
     },
     {
@@ -279,6 +297,7 @@ if (jsonOutput) {
 if (process.env.GITHUB_STEP_SUMMARY) {
     const columns = [
         ['viewBox', 'canvas/viewbox'],
+        ['Margin', 'canvas/margin'],
         ['currentColor', 'colour/currentcolor'],
         ['Vector only', 'safety/no-raster'],
         ['No scripts', 'safety/no-scripts'],
