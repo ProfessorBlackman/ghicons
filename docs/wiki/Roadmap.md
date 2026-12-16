@@ -48,7 +48,7 @@ GHIcons is in pre-1.0 development, growing from a React icon library into a fram
 - [x] React API: `forwardRef`, `displayName`, `color` as CSS colour, a stated `size` rule; typed and tested
 - [x] Release 0.3.0 with these changes
 - [ ] Release 1.0 with no further contract changes
-- [ ] The most widely recognised Adinkra symbols, reviewed for consistency, names and descriptions
+- [x] The most widely recognised Adinkra symbols, reviewed for consistency, names and descriptions
 - [ ] Complete public API reference
 
 ## v1.x — Collection and discovery
