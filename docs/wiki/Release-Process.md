@@ -46,6 +46,8 @@ master
 
 Adapters go first because nothing depends on the core at runtime, and a core release without its adapter would strand React users mid-migration. If an adapter ever depends on `ghicons`, dependency order wins.
 
+**If a release fails part-way, re-run the release job.** Each publish step skips a version npm already has, so the re-run picks up where the last one stopped. npm can take several minutes to serve a new version; the job waits up to ten before publishing the core. An `E404` on `PUT` while publishing usually means `NPM_TOKEN` has expired.
+
 ## Checklist
 
 - [ ] Whole collection validates; new icons culturally reviewed
