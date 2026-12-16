@@ -20,7 +20,7 @@ describe('toSlug', () => {
 describe('toTitle', () => {
     it.each([
         ['GyeNyame', 'Gye nyame'],
-        ['AkomaNtoso', 'Akoma ntoso'],
+        ['AkomaNtoaso', 'Akoma ntoaso'],
         ['UACNkanea', 'UAC nkanea'],
         ['Sankofa2', 'Sankofa 2'],
         ['GhanaCedi', 'Ghana cedi'],

@@ -252,7 +252,9 @@ export function checkMetadata(data, { name } = {}) {
         const aliases = checkStringArray(data.aliases, 'aliases', problems);
         if (name) {
             for (const alias of aliases) {
-                if (alias === name) {
+                // Compare letters only: "Gye Nyame" is the name `GyeNyame` with a
+                // space, which search already matches, not another name for it.
+                if (alias.replace(/[^A-Za-z0-9]/g, '').toLowerCase() === name.toLowerCase()) {
                     problems.push({
                         level: 'error',
                         message: `alias \`${alias}\` is the icon's own name — aliases are the *other* things it is called`,

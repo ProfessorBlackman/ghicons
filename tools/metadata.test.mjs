@@ -33,7 +33,7 @@ describe('checkMetadata', () => {
             meaning: 'Except God',
             note: 'The most widely reproduced of the Adinkra symbols.',
             keywords: ['god', 'supremacy', 'faith'],
-            aliases: ['Gye Nyame'],
+            aliases: ['Except God'],
             references: [WILLIS],
         }, { name: 'GyeNyame' })).toEqual([]);
     });
@@ -138,6 +138,15 @@ describe('checkMetadata', () => {
 
     it("rejects an alias that is the icon's own name", () => {
         expect(errors({ aliases: ['GyeNyame'] }, { name: 'GyeNyame' })).toEqual([
+            expect.stringContaining("icon's own name"),
+        ]);
+    });
+
+    it("rejects an alias that only respaces or recases the icon's own name", () => {
+        expect(errors({ aliases: ['Gye Nyame'] }, { name: 'GyeNyame' })).toEqual([
+            expect.stringContaining("icon's own name"),
+        ]);
+        expect(errors({ aliases: ['Gye W’ani'] }, { name: 'GyeWAni' })).toEqual([
             expect.stringContaining("icon's own name"),
         ]);
     });

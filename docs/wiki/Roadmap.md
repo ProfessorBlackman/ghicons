@@ -55,6 +55,8 @@ GHIcons is in pre-1.0 development, growing from a React icon library into a fram
 
 **New symbols:** Coat of Arms, Independence Arch and other state symbols; Cedi variants and trade motifs; the Golden Stool and ceremonial objects; Kente-inspired motifs; marks of Ghanaian institutions and movements. Ghanaian brands come last, and only with a clear permission and removal policy. Many of these need multicolour support.
 
+**More Adinkra symbols:** well-known symbols not yet in the set, starting with Adwera, Ohene Aniwa, Mmra Krado and Abode Santann. Each needs artwork and its meaning checked against Willis or Arthur before it is added.
+
 - [x] Website search, category filters, per-icon pages, meanings, copy/download, usage snippets, related icons
 - [ ] Category packs and ZIPs
 - [ ] Project-owned versioned CDN (unpkg serves the package today) and a manifest endpoint

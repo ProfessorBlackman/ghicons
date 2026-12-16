@@ -61,7 +61,6 @@ registry.icons.find(i => i.slug === "gye-nyame");
 //   file: "svg/GyeNyame.svg",
 //   meaning: "Except God — the omnipotence and supremacy of God in all affairs",
 //   keywords: ["god", "supremacy", "omnipotence", "faith"],
-//   aliases: ["Gye Nyame"],
 //   references: [{ title: "The Adinkra Dictionary", author: "W. Bruce Willis", year: 1998 }, …]
 // }
 ```
