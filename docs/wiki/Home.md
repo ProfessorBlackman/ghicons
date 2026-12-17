@@ -19,7 +19,7 @@ GHIcons gathers Ghanaian symbols — Adinkra, the currency, national emblems and
 
 ## Repository docs
 
-[Icon Specification](../blob/dev/docs/ICON-SPEC.md) · [Contributing](../blob/dev/docs/CONTRIBUTING.md) · [Usage](../blob/dev/docs/DOCUMENTATION.md) · [Architecture](../blob/dev/docs/ARCHITECTURE.md) · [Development](../blob/dev/docs/DEVELOPMENT.md) · [Migration](../blob/dev/docs/MIGRATION.md)
+[Icon Specification](../blob/dev/docs/ICON-SPEC.md) · [Contributing](../blob/dev/docs/CONTRIBUTING.md) · [Usage](../blob/dev/docs/DOCUMENTATION.md) · [API Reference](../blob/dev/docs/API.md) · [Architecture](../blob/dev/docs/ARCHITECTURE.md) · [Development](../blob/dev/docs/DEVELOPMENT.md) · [Migration](../blob/dev/docs/MIGRATION.md)
 
 ## Quick links
 

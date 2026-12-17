@@ -2,7 +2,7 @@
 
 What makes a valid GHIcon. This describes the canonical SVG, not any framework's API; integrations must not redefine it.
 
-> **Status:** `v1-draft`. The [validation](#validation) rules are enforced in CI. The [registry schema](#the-icon-registry) is not frozen until 1.0.
+> **Status:** `v1`, stable from GHIcons 1.0.0. The [validation](#validation) rules are enforced in CI, and the [registry schema](#the-icon-registry) is covered by the [stability rules](API.md#stability).
 
 ## Core rules
 
@@ -90,7 +90,7 @@ A category is a directory under `svg/` (`adinkra`, `general`, `national`). Its n
 
 ```json
 {
-  "version": "0.4.0",
+  "version": "1.0.0",
   "count": 106,
   "categories": ["adinkra", "general", "national"],
   "icons": [

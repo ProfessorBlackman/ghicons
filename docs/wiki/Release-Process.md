@@ -10,7 +10,7 @@ How changes reach npm. Every published package is the output of the pipeline (va
 | `@ghicons/react` | Generated components; `react` as peer |
 | *Planned* | `@ghicons/vue`, `@ghicons/svelte`, `@ghicons/web-components`, Flutter on pub.dev |
 
-**All packages share one version and release together**, even if one didn't change. That makes it obvious which core an adapter matches. Revisit before 1.0 if the package count grows.
+**All packages share one version and release together**, even if one didn't change. That makes it obvious which core an adapter matches. Revisit if the package count grows.
 
 ## Branches
 
@@ -32,7 +32,7 @@ Semantic Versioning. The most severe change in a release decides the bump.
 
 Metadata values (`meaning`, `note`, `keywords`, `aliases`, `references`) are patches: they change no schema, and research shouldn't wait for a minor release. A new registry *field* is a minor.
 
-Pre-1.0, disruptive changes may land in a minor, but must still be documented with an upgrade path.
+What is public, and so covered by these rules, is defined in the [API Reference](../blob/dev/docs/API.md#stability). Before 1.0, disruptive changes could land in a minor; from 1.0 they wait for a major.
 
 ## Publishing
 
@@ -42,11 +42,16 @@ master
   ▼  publish @ghicons/* adapters
   ▼  wait until npm serves them
   ▼  publish ghicons (core)
+  ▼  tag v<version> and create the GitHub release
 ```
 
 Adapters go first because nothing depends on the core at runtime, and a core release without its adapter would strand React users mid-migration. If an adapter ever depends on `ghicons`, dependency order wins.
 
-**If a release fails part-way, re-run the release job.** Each publish step skips a version npm already has, so the re-run picks up where the last one stopped. npm can take several minutes to serve a new version; the job waits up to ten before publishing the core. An `E404` on `PUT` while publishing usually means `NPM_TOKEN` has expired.
+Publishing uses npm [trusted publishing](https://docs.npmjs.com/trusted-publishers): npm trades the workflow's OIDC token for a short-lived credential, so there is no npm token to store or renew, and every version gets a provenance attestation. Each package lists `ProfessorBlackman/ghicons` and the workflow `release.yml` as its trusted publisher on npmjs.com. A new package must be published once by hand before it can be configured, since npm has no pending publishers.
+
+The GitHub release's notes are the body of the `dev` → `master` PR, so write that PR as the release notes.
+
+**If a release fails part-way, re-run the release job.** Each publish step skips a version npm already has, and the tag step skips a release that exists, so the re-run picks up where the last one stopped. npm can take several minutes to serve a new version; the job waits up to ten before publishing the core. An `E404` on `PUT` while publishing usually means the package's trusted publisher on npmjs.com doesn't match the repository or workflow file name.
 
 ## Checklist
 
@@ -56,7 +61,7 @@ Adapters go first because nothing depends on the core at runtime, and a core rel
 - [ ] README and ICON-SPEC match the current behaviour
 - [ ] Breaking changes have a new `docs/MIGRATION_v<n>.md` and a row in `MIGRATION.md`
 - [ ] `(unreleased)` cleared from `MIGRATION.md` after publishing
-- [ ] Release notes written (Added / Fixed / Breaking)
+- [ ] Release notes written in the `dev` → `master` PR (Added / Fixed / Breaking)
 - [ ] Versions aligned across packages
 
 ## Breaking changes
@@ -71,7 +76,7 @@ Branch from `master`, make only the fix, validate and build, release a patch, th
 
 ## Failed releases
 
-Never publish manually as a workaround. Fix the stage that failed: validation (the SVG), generation (source or generator), build, or publish (`NPM_TOKEN`, org permissions).
+Never publish manually as a workaround. Fix the stage that failed: validation (the SVG), generation (source or generator), build, or publish (the trusted publisher settings on npmjs.com, org permissions).
 
 If a multi-package publish fails partway, publish the remaining packages at the same version. Don't unpublish — npm versions can't be reused.
 
