@@ -76,6 +76,7 @@ Adding an icon means adding an SVG — no framework code. Read the [Icon Specifi
 | Document | For |
 |---|---|
 | [Documentation](docs/DOCUMENTATION.md) | Using GHIcons |
+| [API Reference](docs/API.md) | Every export, prop and registry field, and what each version promises |
 | [Icon Specification](docs/ICON-SPEC.md) | What makes a valid icon |
 | [Contributing](docs/CONTRIBUTING.md) | Submitting icons and code |
 | [Development](docs/DEVELOPMENT.md) | Commands and workflow |
