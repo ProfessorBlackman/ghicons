@@ -173,6 +173,43 @@ check(
     registry.icons.every((i) => exported.includes(i.name))
 );
 
+// ── API reference ─────────────────────────────────────────────────────────────
+
+// docs/API.md is hand-written, so it is checked against what the packages
+// actually export: a new export, type field or prop fails here until it is
+// documented, and a stale one is visible in review.
+
+console.log('— API reference —');
+{
+    const doc = fs.readFileSync(fromRoot('docs/API.md'), 'utf8');
+    const headed = (name) => new RegExp(`^###+ \`${name}(\\(\\))?\``, 'm').test(doc);
+    const mentioned = (name) => doc.includes(`\`${name}\``);
+    const missing = (names, test) => names.filter((n) => !test(n));
+
+    const coreJs = fs.readFileSync(fromRoot('packages/core/index.js'), 'utf8');
+    const coreExports = [...coreJs.matchAll(/^export (?:const|function) (\w+)/gm)].map((m) => m[1]);
+    const undocumentedCore = missing(coreExports, headed);
+    check('every core export has a section', coreExports.length > 0 && !undocumentedCore.length, undocumentedCore.join(', '));
+
+    const dts = fs.readFileSync(fromRoot('packages/core/index.d.ts'), 'utf8');
+    for (const [, type, body] of dts.matchAll(/export interface (\w+) \{([\s\S]*?)\n\}/g)) {
+        const fields = [...body.matchAll(/^\s+(\w+)\??:/gm)].map((m) => m[1]);
+        const undocumented = missing([type], headed).concat(missing(fields, mentioned));
+        check(`\`${type}\` and its fields are documented`, !undocumented.length, undocumented.join(', '));
+    }
+
+    const reactBarrel = fs.readFileSync(fromRoot('packages/react/src/index.ts'), 'utf8');
+    const reactTypes = [...reactBarrel.matchAll(/export type \{([^}]+)\}/g)].flatMap((m) => m[1].split(',').map((s) => s.trim()));
+    const undocumentedTypes = missing(reactTypes, headed);
+    check('every react type export has a section', reactTypes.length > 0 && !undocumentedTypes.length, undocumentedTypes.join(', '));
+
+    const propsSrc = fs.readFileSync(fromRoot('packages/react/src/props.ts'), 'utf8');
+    const propsBody = propsSrc.match(/export interface IconProps[^{]*\{([\s\S]*?)\n\}/)?.[1] ?? '';
+    const props = [...propsBody.matchAll(/^\s{4}(\w+)\??:/gm)].map((m) => m[1]);
+    const undocumentedProps = missing(props, mentioned);
+    check('every IconProps prop is documented', props.length > 0 && !undocumentedProps.length, undocumentedProps.join(', '));
+}
+
 console.log();
 if (failures) {
     console.error(`${failures} check${failures === 1 ? '' : 's'} failed — not safe to publish.`);

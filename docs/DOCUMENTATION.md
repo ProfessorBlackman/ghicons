@@ -81,7 +81,7 @@ const cite = (r) => [r.author, r.title ?? r.publisher, r.year].filter(Boolean).j
 
 The full contract is the JSON Schema at `ghicons/registry.schema.json`.
 
-Full schema: [ICON-SPEC.md](ICON-SPEC.md#the-icon-registry).
+Every field and function: [API Reference](API.md#ghicons). Full schema: [ICON-SPEC.md](ICON-SPEC.md#the-icon-registry).
 
 ## React
 
@@ -113,7 +113,7 @@ const IconButton = ({ label, ...icon }: IconProps & { label: string }) => (
 );
 ```
 
-Works in Next.js Client and Server Components. No CSS import is needed.
+Works in Next.js Client and Server Components. No CSS import is needed. Every prop and type: [API Reference](API.md#ghiconsreact).
 
 ## Accessibility
 
