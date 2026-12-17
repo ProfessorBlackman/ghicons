@@ -55,12 +55,17 @@ jobs:
       - name: Install pnpm
         uses: pnpm/action-setup@v4
 
+      # Trusted publishing (OIDC, no npm token) needs Node 22.14+ and npm
+      # 11.5.1+. No `registry-url` here: it writes an .npmrc token line that
+      # can take precedence over OIDC.
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '24'
           cache: 'pnpm'
-          registry-url: 'https://registry.npmjs.org'
+
+      - name: Update npm for trusted publishing
+        run: npm install -g npm@latest && npm --version
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -86,16 +91,22 @@ jobs:
       # Every publish step skips a version npm already has, so a failed run
       # can be re-run from the start: a re-run resumes where the last one
       # stopped instead of failing on the package it already published.
+      #
+      # Publishing uses npm's trusted publishing: npm exchanges this job's
+      # OIDC token for a short-lived publish credential, so there is no npm
+      # token to store or expire. Each package must list this repository and
+      # release.yml as a trusted publisher on npmjs.com. pnpm packs the
+      # tarball (`pack` takes -C, not --filter) and npm publishes it, because
+      # npm is what performs the OIDC exchange. npm adds provenance itself.
       - name: Publish @ghicons/react
         run: |
           VERSION=$(node -p "require('./packages/react/package.json').version")
           if npm view "@ghicons/react@$VERSION" version >/dev/null 2>&1; then
             echo "@ghicons/react@$VERSION is already published — skipping"
           else
-            pnpm --filter @ghicons/react publish --no-git-checks --access public
+            pnpm -C packages/react pack --pack-destination "$RUNNER_TEMP/react"
+            npm publish "$RUNNER_TEMP"/react/*.tgz --access public
           fi
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
       # npm can take several minutes to serve a new version: 0.3.0 took about
       # four and a half. Wait up to ten.
@@ -117,7 +128,22 @@ jobs:
           if npm view "ghicons@$VERSION" version >/dev/null 2>&1; then
             echo "ghicons@$VERSION is already published — skipping"
           else
-            pnpm --filter ghicons publish --no-git-checks --access public
+            pnpm -C packages/core pack --pack-destination "$RUNNER_TEMP/core"
+            npm publish "$RUNNER_TEMP"/core/*.tgz --access public
           fi
+
+      # The notes are the body of the dev -> master PR this push merged.
+      # Skipped when the release already exists, so a re-run is safe.
+      - name: Tag and create the GitHub release
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(node -p "require('./packages/core/package.json').version")
+          TAG="v$VERSION"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "$TAG already exists — skipping"; exit 0
+          fi
+          gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" --jq '.[0].body // ""' \
+            | sed '/Generated with \[Claude Code\]/d' > "$RUNNER_TEMP/notes.md"
+          [ -s "$RUNNER_TEMP/notes.md" ] || echo "Release $VERSION" > "$RUNNER_TEMP/notes.md"
+          gh release create "$TAG" --target "$GITHUB_SHA" --title "$TAG" --notes-file "$RUNNER_TEMP/notes.md"

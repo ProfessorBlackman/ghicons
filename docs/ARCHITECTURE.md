@@ -137,9 +137,9 @@ Adapters publish before the core, so a half-finished release never strands React
 
 ## Status
 
-Done: monorepo, staged pipeline, registry and its JSON Schema, whole-collection validation, naming rules, reproducible generation, metadata for all 106 icons, the v1.0 React API, tests for the pipeline and components, Storybook in CI.
+Done (1.0): monorepo, staged pipeline, registry and its JSON Schema, whole-collection validation, naming rules, reproducible generation, metadata for all 106 icons, the v1.0 React API, tests for the pipeline and components, Storybook in CI, and the [API Reference](API.md) with its stability rules.
 
-Next: 1.0, freezing the contract in the [API Reference](API.md). Tracked in the [Roadmap](wiki/Roadmap.md).
+Next: v1.x, more symbols and category packs within the 1.0 contract. Tracked in the [Roadmap](wiki/Roadmap.md).
 
 ## Where do I make my change?
 
