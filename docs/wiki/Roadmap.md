@@ -1,17 +1,17 @@
 # Roadmap
 
-GHIcons is in pre-1.0 development, growing from a React icon library into a framework-independent collection of Ghanaian symbols.
+GHIcons 1.0 is a stable, framework-independent collection of Ghanaian symbols, growing from its React beginnings toward more symbols and frameworks.
 
 | Phase | Goal | Status |
 |---|---|---|
 | `v0.1` | Framework-agnostic core: raw SVG + registry, monorepo, collection on-spec | ✅ Shipped |
 | `v0.2` | Staged pipeline, authored metadata, registry-driven tooling | ✅ Done |
-| `v1.0` | Stable icon contract, registry schema and React API | 🚧 0.4.0 shipped; 1.0 next |
-| `v1.x` | More symbols; search, downloads, CDN; multicolour | Discovery mostly shipped |
+| `v1.0` | Stable icon contract, registry schema and React API | ✅ Shipped |
+| `v1.x` | More symbols; search, downloads, CDN; multicolour | 🚧 Next; discovery mostly shipped |
 | `v2.x` | Web Components, Vue, Svelte, Flutter; API and tooling | Planned |
 | `v3.x` | Broader African cultural coverage | Exploratory |
 
-**Next:** release 1.0: the [API Reference](https://github.com/ProfessorBlackman/ghicons/blob/dev/docs/API.md) is the contract it freezes.
+**Next:** v1.x, more symbols and category packs, all within the [1.0 contract](https://github.com/ProfessorBlackman/ghicons/blob/dev/docs/API.md#stability).
 
 ## Principles
 
@@ -38,7 +38,7 @@ GHIcons is in pre-1.0 development, growing from a React icon library into a fram
 - [x] React: tests (generator invariants, every icon renders) and verified tree-shaking
 - [x] React: full Storybook coverage (accessibility stories, meanings, gallery; built in CI)
 
-## v1.0 — Stable GHIcons
+## ✅ v1.0 — Stable GHIcons
 
 1.0 means the icon contract, registry format and React API are stable enough to depend on.
 
@@ -48,7 +48,7 @@ GHIcons is in pre-1.0 development, growing from a React icon library into a fram
 - [x] React API: `forwardRef`, `displayName`, `color` as CSS colour, a stated `size` rule; typed and tested
 - [x] Release 0.3.0 with these changes
 - [x] Release 0.4.0 with the spelling fixes from the icon review
-- [ ] Release 1.0 with no further contract changes
+- [x] Release 1.0 with no further contract changes
 - [x] The most widely recognised Adinkra symbols, reviewed for consistency, names and descriptions
 - [x] Complete public API reference, with a stability promise (docs/API.md), checked against the exports on every release
 
