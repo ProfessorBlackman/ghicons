@@ -1,8 +1,8 @@
 # @ghicons/react 🇬🇭
 
-**Ghanaian symbols as typed, tree-shakeable React components**, generated from the [`ghicons`](https://www.npmjs.com/package/ghicons) SVG collection.
+Ghanaian symbols as React components, with TypeScript types. They're generated from the SVGs in [`ghicons`](https://www.npmjs.com/package/ghicons), and your bundler only includes the icons you import.
 
-> ⚠️ Through `0.0.1` these components were published as `ghicons`. See the [migration guide](https://github.com/ProfessorBlackman/ghicons/blob/master/docs/MIGRATION_v1.md).
+(Up to `0.0.1` these components were published as `ghicons`. See the [migration guide](https://github.com/ProfessorBlackman/ghicons/blob/master/docs/MIGRATION_v1.md) if you're upgrading from that.)
 
 ## Install
 
@@ -21,21 +21,21 @@ import { GyeNyame, Sankofa } from '@ghicons/react';
 <Sankofa size={40} color="gold" />
 ```
 
-Icons fill with `currentColor`, so they take the surrounding text colour, and CSS can colour them (`.icon { color: gold }`).
+Icons fill with `currentColor`, so they take the colour of the surrounding text, and you can colour them from CSS (`.icon { color: gold }`).
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `size` | `number \| string` | `24` | A number, or a string of digits, is pixels. Any other string is used as given: `"1.5rem"`, `"100%"`, `"var(--icon-size)"` |
 | `color` | `string` | inherited | Any CSS colour. Sets the svg's CSS `color`; omit it to inherit the text colour |
-| `title` | `string` | — | Accessible name; marks the icon as meaningful |
-| `className` | `string` | — | CSS classes |
-| `style` | `React.CSSProperties` | — | Inline styles |
+| `title` | `string` | none | Accessible name. Setting it marks the icon as meaningful |
+| `className` | `string` | none | CSS classes |
+| `style` | `React.CSSProperties` | none | Inline styles |
 
-Any other SVG attribute passes through, and a `ref` reaches the `<svg>`. `IconProps` and `IconComponent` are exported for wrappers.
+Any other SVG attribute is passed through to the `<svg>`, and so is a `ref`. `IconProps` and `IconComponent` are exported if you want to wrap icons in your own components.
 
 ## Accessibility
 
-Icons are decorative (`aria-hidden="true"`) unless you name them:
+Icons are treated as decoration (`aria-hidden="true"`) unless you give them a name:
 
 ```tsx
 <GyeNyame title="Gye Nyame" />              {/* meaningful: <title>, role="img" */}
@@ -43,9 +43,9 @@ Icons are decorative (`aria-hidden="true"`) unless you name them:
 <button><GyeNyame /> Learn more</button>   {/* decorative */}
 ```
 
-Explicit `role` or `aria-*` props override these defaults.
+If you pass `role` or `aria-*` props yourself, they win over these defaults.
 
-Not using React? Use [`ghicons`](https://www.npmjs.com/package/ghicons) for raw SVGs and the registry.
+If you're not using React, [`ghicons`](https://www.npmjs.com/package/ghicons) has the raw SVGs and the registry.
 
 ## Links
 
