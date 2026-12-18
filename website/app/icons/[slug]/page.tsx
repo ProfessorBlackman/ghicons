@@ -29,8 +29,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const label = categoryLabel(icon.category)
   const description = icon.meaning
-    ? `${icon.title} — ${icon.meaning}. Preview the symbol at any size and colour, copy the JSX, download the SVG or use the CDN URL.`
-    : `${icon.title}, one of the ${label} symbols in the GHIcons collection. Preview it at any size and colour, copy the JSX, download the SVG or use the CDN URL.`
+    ? `${icon.title}: ${icon.meaning}. Free SVG icon and React component, with its meaning and sources.`
+    : `${icon.title}, one of the ${label} symbols in GHIcons. Free SVG icon and React component.`
 
   return {
     title: icon.title,
@@ -41,7 +41,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       url: `/icons/${icon.slug}/`,
       type: 'article',
       image: ogImageFor(icon.slug),
-      imageAlt: `${icon.title} — a Ghanaian symbol from ${SITE_NAME}`,
+      imageAlt: `${icon.title}, a Ghanaian symbol from ${SITE_NAME}`,
     }),
   }
 }

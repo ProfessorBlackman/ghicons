@@ -28,11 +28,11 @@ export const metadata: Metadata = {
     // Absolute URLs for canonical tags, Open Graph and the sitemap. Without it
     // every `alternates.canonical` below would resolve against localhost.
     metadataBase: new URL(SITE_URL),
-    // Pages set a bare title — "Docs", or an icon's name — and get the site name
+    // Pages set a bare title ("Docs", or an icon's name) and get the site name
     // appended here, so 106 icon pages do not each restate it.
     title: {
         default: SITE_TAGLINE,
-        template: `%s — ${SITE_NAME}`,
+        template: `%s | ${SITE_NAME}`,
     },
     description: SITE_DESCRIPTION,
     icons: "/logo.svg",

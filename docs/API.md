@@ -130,9 +130,9 @@ Every icon in the registry is a named export with the same `name`. Each is an [`
 |---|---|---|---|
 | `size` | `number \| string` | `24` | Width and height. A number, or a string of digits, is pixels (`24`, `"24"` → `24px`). Any other string is used as given: `"1.5rem"`, `"100%"`, `"var(--icon-size)"` |
 | `color` | `string` | inherited | Any CSS colour. Sets the svg's CSS `color`, which the artwork follows through `currentColor`. It overrides `style.color`. Omit it to inherit the surrounding text colour |
-| `title` | `string` | — | Accessible name, rendered as a `<title>` inside the svg. See [Accessibility](#accessibility) |
-| `className` | `string` | — | CSS classes on the `<svg>` |
-| `style` | `React.CSSProperties` | — | Inline styles on the `<svg>` |
+| `title` | `string` | none | Accessible name, rendered as a `<title>` inside the svg. See [Accessibility](#accessibility) |
+| `className` | `string` | none | CSS classes on the `<svg>` |
+| `style` | `React.CSSProperties` | none | Inline styles on the `<svg>` |
 
 Every other SVG attribute and event handler (`onClick`, `id`, `aria-*`, `data-*`, `role`, …) is passed to the `<svg>`. Anything you pass explicitly wins over the component's defaults.
 

@@ -1,51 +1,51 @@
 # Cultural Guidelines
 
-Many GHIcons — Adinkra and others like it — are cultural heritage. An icon with perfect paths but the wrong name or meaning does more harm than good, and because research is published in the registry, an error spreads to the website, search and every project using GHIcons.
+Many of the symbols in GHIcons, Adinkra especially, are cultural heritage. An icon with a perfect drawing and the wrong name or meaning does real harm, and because the meanings ship in the registry, a mistake ends up on the website, in search and in every project that uses the package.
 
-Symbols like a currency sign or an institutional mark just need to be accurate; the standards below apply wherever a symbol carries cultural meaning.
+A currency sign or an institution's mark just needs to be accurate. The rules below are for symbols that carry cultural meaning.
 
-## What to provide
+## What to send
 
-When submitting or requesting a symbol:
+When you submit or request a symbol, please include:
 
-1. **Name** — the local-language name (e.g. *Gye Nyame*) and English name where known.
-2. **Meaning and context** — what it represents and where it comes from.
-3. **A reliable source** — not Wikipedia alone.
-4. **Known variations** — and why your version differs, if it does.
-5. **Search keywords** — terms someone would use without knowing the Akan name.
+1. Its name in the local language (for example, *Gye Nyame*), and an English name if there is one.
+2. What it means, and where it comes from.
+3. At least one reliable source. Wikipedia on its own isn't enough.
+4. Any variations you know of, and why yours differs if it does.
+5. A few search keywords, for people who don't know the Akan name.
 
-You don't need to write JSON; put it in your PR or issue and a maintainer will record it in `metadata/<category>/<Name>.json`. Field rules are in the [Icon Specification](../blob/dev/docs/ICON-SPEC.md#authoring-metadata).
+You don't need to write any JSON. Put it in your pull request or issue and I'll add it to `metadata/<category>/<Name>.json`. The field rules are in the [icon specification](../blob/dev/docs/ICON-SPEC.md#authoring-metadata).
 
-**Sourcing is enforced:** a `meaning` or `note` without `references` fails validation, and Wikipedia-only sources are flagged. Use `note` for contested or regional readings.
+The validator enforces sourcing: a `meaning` or `note` without `references` fails, and a Wikipedia-only source gets flagged. If a reading is contested or regional, say so in `note`.
 
-## Reliable sources
+## Good sources
 
 - Ghana Museums and Monuments Board
 - National Commission on Culture, Ghana
 - Asante Cultural Centre, Kumasi
 - University of Ghana research archives
 - Academic publications (JSTOR, Google Scholar)
-- Recognised scholars, e.g. Kofi Antubam, R.S. Rattray
-- *The Adinkra Dictionary*, W. Bruce Willis
+- Recognised scholars such as Kofi Antubam and R. S. Rattray
+- *The Adinkra Dictionary* by W. Bruce Willis
 
-Wikipedia and image searches are starting points only.
+Wikipedia and image searches are fine for getting started, but cite something better.
 
-## Multiple interpretations
+## When a symbol has more than one meaning
 
-Document every known meaning, not the one that suits a narrative. If they conflict, say so and cite each. When unsure, ask on the PR or issue.
+Record every meaning you can find, not just the one you prefer. If they conflict, say so and cite each one. If you're unsure, ask on the pull request or issue.
 
-## Scope
+## What's in scope
 
-Beyond Adinkra, GHIcons welcomes national symbols, symbols from Ghana's many ethnic groups (Akan, Ewe, Ga, Dagomba…), and cultural artifacts such as Kente motifs, the okyeame staff and the Golden Stool. Symbols shared with neighbouring countries are welcome if the Ghanaian context is documented.
+Besides Adinkra, I welcome national symbols, symbols from Ghana's other peoples (Akan, Ewe, Ga, Dagomba and others), and objects like Kente motifs, the okyeame staff and the Golden Stool. Symbols shared with neighbouring countries are welcome too, as long as the Ghanaian context is documented.
 
-Sacred or ceremonial symbols are included as part of the cultural record, but describe them respectfully, not as decorative shorthand. If unsure whether one belongs, raise it in [Discussions](../discussions/categories/icon-ideas) first.
+Sacred and ceremonial symbols are part of the cultural record, so they belong here, but please describe them with respect rather than as decoration. If you're unsure whether a symbol belongs, ask in [Discussions](../discussions/categories/icon-ideas) first.
 
-## Reviewing existing meanings
+## Checking the existing meanings
 
-The recorded meanings come from published sources but have not yet been checked by people who know the symbols first-hand. The [cultural review tracking issue](https://github.com/ProfessorBlackman/ghicons/issues/21) lists every icon with what is recorded for it.
+Every icon's meaning comes from published sources, but none of them have been checked yet by people who know the symbols first-hand. The [cultural review issue](https://github.com/ProfessorBlackman/ghicons/issues/21) lists every icon with what's recorded for it.
 
-To review one, open a [Cultural Review](https://github.com/ProfessorBlackman/ghicons/issues/new?template=cultural_review.yml): say whether the entry is accurate, and if not, what it should say and how you know. Confirmations count as much as corrections. First-hand knowledge (from family, a palace, an adinkra workshop) is welcome; describe it in the sources field. A correction still needs a source a maintainer can cite.
+To review one, open a [cultural review](https://github.com/ProfessorBlackman/ghicons/issues/new?template=cultural_review.yml). Tell me whether the entry is right, and if it isn't, what it should say and how you know. Confirming that an entry is right is just as useful as correcting one. First-hand knowledge, from family, a palace or an adinkra workshop, is welcome; describe where it comes from in the sources field. A correction still needs a source I can cite, though.
 
-The same form is how to report an inaccuracy at any time. Accuracy matters more than icon count.
+You can use the same form to report a mistake at any time.
 
-Questions go to [Discussions](../discussions). See also: [SVG Style Guide](SVG-Style-Guide) · [Contributing](../blob/dev/docs/CONTRIBUTING.md)
+Questions go to [Discussions](../discussions). See also the [SVG Style Guide](SVG-Style-Guide) and [CONTRIBUTING.md](../blob/dev/docs/CONTRIBUTING.md).

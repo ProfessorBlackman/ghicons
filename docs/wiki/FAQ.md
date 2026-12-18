@@ -2,8 +2,8 @@
 
 ## Using GHIcons
 
-**Which package do I install?**
-`@ghicons/react` for React. `ghicons` for anything else, or if you want the SVG files and registry. (`ghicons` was the React package before `0.1.0` — see the [migration guide](../blob/dev/docs/MIGRATION_v1.md).)
+**Which package should I install?**
+`@ghicons/react` if you use React. Otherwise, or if you want the SVG files and the registry, install `ghicons`. (Before `0.1.0`, `ghicons` was the React package. The [migration guide](../blob/dev/docs/MIGRATION_v1.md) explains the change.)
 
 **How do I use an icon?**
 
@@ -16,58 +16,58 @@ import { GyeNyame } from '@ghicons/react';
 <img src="node_modules/ghicons/svg/GyeNyame.svg" alt="Gye Nyame">
 ```
 
-Props are listed in the [usage docs](../blob/dev/docs/DOCUMENTATION.md#react).
+The props are listed in the [usage docs](../blob/dev/docs/DOCUMENTATION.md#react).
 
-**How do I set the colour?**
-Icons use `currentColor`, so they inherit the parent's text colour, or pass `color` in React. For raw SVGs, inline them — an `<img>` can't inherit CSS colour.
+**How do I change the colour?**
+Icons use `currentColor`, so they take the colour of the text around them. In React you can also pass `color`. With a raw SVG, paste it inline: an `<img>` can't pick up your CSS colour.
 
-**What is `registry.json`?**
-An index of every icon, for search, pickers, docs or your own generator:
+**What's `registry.json` for?**
+It lists every icon, so you can build search, an icon picker, docs or your own generator from it:
 
 ```js
 // { version, count, categories, icons: [
-//   { name, slug, category, viewBox, file,
+//   { name, title, slug, category, viewBox, file,
 //     meaning?, note?, keywords?, aliases?, references? } ] }
 ```
 
-The first five icon fields are always present. Treat the rest as optional — a new icon can arrive before its research: `icon.meaning ?? icon.name`.
+The first six icon fields are always there. Treat the rest as optional, since a new icon might arrive before its research does: `icon.meaning ?? icon.title`.
 
-**Where do the meanings come from, and how do I correct one?**
-Every meaning cites its sources — mostly Willis's *Adinkra Dictionary* and Arthur's *Cloth as Metaphor*; the flag, Black Star and cedi cite the Permanent Mission of Ghana to the UN and the Bank of Ghana. They have **not yet been reviewed** by people who know the symbols first-hand, and a few rest on a single site. To correct one, edit `metadata/<category>/<Name>.json` or open an issue with the fix and its source. See [Cultural Guidelines](Cultural-Guidelines).
+**Where do the meanings come from? How do I correct one?**
+Every meaning cites its sources. About half rest on W. Bruce Willis's *The Adinkra Dictionary* or G. F. Kojo Arthur's *Cloth as Metaphor*, and most also cite adinkrasymbols.org. The flag, the Black Star and the cedi cite the Permanent Mission of Ghana to the UN and the Bank of Ghana. Nobody who knows the symbols first-hand has checked them yet, and a few rest on a single website. To correct one, edit `metadata/<category>/<Name>.json`, or open an issue with the fix and your source. The [Cultural Guidelines](Cultural-Guidelines) have more.
 
 **What happened to `registry.generated`?**
-It was renamed `registry.count` in `0.2.0`. See [MIGRATION_v2.md](../blob/dev/docs/MIGRATION_v2.md).
+It was renamed to `registry.count` in `0.2.0`. See [MIGRATION_v2.md](../blob/dev/docs/MIGRATION_v2.md).
 
 **My icon isn't showing up.**
-Import from `@ghicons/react`, not `ghicons`. Check the PascalCase spelling (`GyeNyame`) and that the icon exists in the [gallery](https://ghicons.methuselah.site/icons). Still broken? [File a bug](../issues/new?template=bug_report.yml).
+Make sure you're importing from `@ghicons/react`, not `ghicons`. Check the spelling of the name (`GyeNyame`, in UpperCamelCase), and that the icon is in the [gallery](https://ghicons.methuselah.site/icons). Some Adinkra names changed spelling in `0.4.0`, so an older tutorial might use the old one. If it's still broken, please [file a bug](../issues/new?template=bug_report.yml).
 
 **Is it free?**
-Yes, MIT licensed, including commercial use.
+Yes. It's MIT licensed, and that includes commercial use.
 
 ## Contributing
 
-**The symbol I want is missing.**
-[Request it](../issues/new?template=icon_request.md) with its name, meaning and a reference image — or draw it and open a PR.
+**The symbol I want isn't there.**
+[Request it](../issues/new?template=icon_request.md) with its name, its meaning and a reference image. Or draw it yourself and open a pull request.
 
 **How do I submit an icon?**
-Read the [Icon Specification](../blob/dev/docs/ICON-SPEC.md) and [SVG Style Guide](SVG-Style-Guide), then follow [CONTRIBUTING.md](../blob/dev/docs/CONTRIBUTING.md). You only supply the SVG.
+Read the [icon specification](../blob/dev/docs/ICON-SPEC.md) and the [SVG Style Guide](SVG-Style-Guide), then follow [CONTRIBUTING.md](../blob/dev/docs/CONTRIBUTING.md). You only need to supply the SVG.
 
-**I only have a PNG/JPEG.**
-[Attach it to an issue](../issues/new?template=icon_submission_non_svg.md) and a volunteer will convert it, crediting you. Or convert it yourself with [Inkscape](https://inkscape.org) or [Vectorizer.ai](https://vectorizer.ai).
+**I only have a PNG or JPEG.**
+[Attach it to an issue](../issues/new?template=icon_submission_non_svg.md) and a volunteer will convert it and credit you. You can also convert it yourself with [Inkscape](https://inkscape.org) or [Vectorizer.ai](https://vectorizer.ai).
 
 **My SVG failed validation.**
-The PR's Summary tab shows which checks failed — usually a hardcoded `fill`, a `viewBox` other than `0 0 24 24`, or a non-PascalCase filename. Validation covers the whole collection, so if an icon you didn't touch fails, flag it.
+The Summary tab of the failed check shows what went wrong. It's usually a hardcoded `fill`, a `viewBox` other than `0 0 24 24`, or a file name that isn't UpperCamelCase. Validation runs over the whole collection, so if an icon you didn't touch fails, let me know.
 
-**I'm not a developer. Can I help?**
-Yes — research, design, reviewing and conversion all help. Most useful right now: checking the meanings already recorded, since a better-sourced correction is worth more than a new icon. See [How You Can Help](https://github.com/ProfessorBlackman/ghicons/wiki/Contributing-to-GHIcons-%E2%80%94-How-You-Can-Help).
+**I'm not a developer. Can I still help?**
+Yes. Research, design, reviewing and converting images all help. If you know these symbols, the most useful thing right now is checking the meanings that are already recorded. See [How You Can Help](How-You-Can-Help).
 
 **Can I add symbols from other West African countries?**
-Shared symbols are welcome if their Ghanaian context is documented. See [Cultural Guidelines](Cultural-Guidelines).
+Yes, if the symbol is also used in Ghana and you can document that. See the [Cultural Guidelines](Cultural-Guidelines).
 
 **An icon is named or drawn wrong.**
-Open an issue titled `[Cultural Accuracy] IconName` with a reliable source. A wrong or thin meaning counts too, since it ships to every project using the registry — or fix it directly in `metadata/<category>/<Name>.json`.
+Open an issue titled `[Cultural Accuracy] IconName` with a reliable source, or fix it directly in `metadata/<category>/<Name>.json`. A wrong or vague meaning counts too, since it ends up in every project that uses the registry.
 
 **How do I claim an issue?**
-Comment on it and a maintainer will assign you. If you can't continue, say so in a comment.
+Comment on it and I'll assign it to you. If you can't finish it, just say so in a comment.
 
-Anything else: ask in [Q&A](../discussions/categories/q-and-a).
+Anything else? Ask in [Q&A](../discussions/categories/q-and-a).

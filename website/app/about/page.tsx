@@ -10,14 +10,13 @@ import './about.css'
 const REPO = 'https://github.com/ProfessorBlackman/ghicons'
 
 const countIn = (category: string) => icons.filter((i) => i.category === category).length
-const documented = icons.filter((i) => i.meaning).length
 
 export const metadata = {
   title: 'About',
   alternates: { canonical: '/about/' },
   openGraph: openGraphFor({ url: '/about/' }),
   description:
-    'What the GHIcons collection takes in, what Adinkra symbols are, how the project researches and represents them, and how to contribute — including the work that needs no code.',
+    'Why I started GHIcons, what goes into the collection, how the meanings are sourced, and how you can help.',
 }
 
 export default function AboutPage() {
@@ -26,29 +25,30 @@ export default function AboutPage() {
       <NavBar />
 
       <header className="aboutHead">
-        <h1 className="heroTitle aboutTitle">About the collection</h1>
+        <h1 className="heroTitle aboutTitle">About GHIcons</h1>
         <p className="heroLead">
-          GHIcons gathers Ghanaian symbols in one place and standardises them, so developers stop
-          hunting across the web for a usable copy. This page covers what the collection takes in,
-          how the project handles meanings, and how to help.
+          I&apos;m Methuselah, a developer in Ghana. I started GHIcons after one too many evenings
+          spent hunting for a usable Gye Nyame SVG. This page explains what the collection covers,
+          where the meanings come from, and how you can help.
         </p>
       </header>
 
       <main className="homeMain">
         <section className="band" id="scope">
-          <h2 className="bandTitle">What the collection takes in</h2>
+          <h2 className="bandTitle">What goes in the collection</h2>
           <div className="prose">
             <p>
-              Every symbol that is Ghanaian or belongs to Ghanaian life — not only the cultural
-              ones. Adinkra is where the collection started and remains the largest part, but the
-              scope also covers the currency, national and state emblems, and the marks of
-              Ghanaian movements and organisations. Ghanaian brands are a longer-term ambition,
-              and the one needing most care, since trademarks belong to their owners.
+              Any symbol that&apos;s Ghanaian or part of everyday Ghanaian life. Adinkra is where I
+              started, and it&apos;s still most of the set. I also want the cedi, the flag and other
+              state emblems, and eventually the marks of Ghanaian organisations and movements.
             </p>
             <p>
-              The thread is not that a symbol is old or ceremonial. It is that someone building
-              software for Ghana would reasonably want it, and should not have to go looking for
-              it.
+              Brands would be useful too, but they belong to their owners. I won&apos;t add any
+              without permission and a clear way for an owner to ask for removal.
+            </p>
+            <p>
+              My test for a new symbol is simple: would someone building software for a Ghanaian
+              audience reasonably want it?
             </p>
           </div>
         </section>
@@ -57,22 +57,21 @@ export default function AboutPage() {
           <h2 className="bandTitle">What Adinkra symbols are</h2>
           <div className="prose">
             <p>
-              Adinkra are visual symbols of Akan origin, associated most closely with the Asante of
-              Ghana. Each one stands for a concept, a proverb or an aphorism — Gye Nyame for the
-              supremacy of God, Sankofa for learning from the past, Dwennimmen for humility
-              together with strength.
+              Adinkra are Akan symbols, most closely associated with the Asante. Each one stands for
+              an idea or a proverb. Gye Nyame is about the supremacy of God, Sankofa about going
+              back for what you&apos;ve forgotten, and Dwennimmen (ram&apos;s horns) about humility
+              alongside strength.
             </p>
             <p>
-              They are traditionally printed onto cloth with stamps carved from calabash, arranged
-              in a grid and divided by lines drawn with a comb. That grid is where the shape of
-              this site&apos;s home page comes from, and it is also why the symbols translate so
-              readily into icons: they were designed to be stamped, repeated, and read at a glance.
+              They&apos;re traditionally stamped onto cloth with carved calabash stamps, in a grid
+              ruled with a comb. The home page borrows that grid. It&apos;s also why they work so
+              well as icons: they were made to be repeated and recognised at a glance.
             </p>
           </div>
         </section>
 
         <section className="band" id="categories">
-          <h2 className="bandTitle">What is in the collection</h2>
+          <h2 className="bandTitle">What&apos;s in it today</h2>
           <div className="categoryList">
             <article className="categoryItem">
               <Adinkrahene className="categoryMark" aria-hidden="true" />
@@ -80,10 +79,7 @@ export default function AboutPage() {
                 <h3 className="categoryName">
                   Adinkra <span className="categoryCount">{countIn('adinkra')}</span>
                 </h3>
-                <p>
-                  The largest part of the collection, and the best documented. Traditional Akan
-                  symbols, each carrying a specific meaning.
-                </p>
+                <p>Traditional Akan symbols, each with its meaning and the sources for it.</p>
               </div>
             </article>
 
@@ -94,9 +90,8 @@ export default function AboutPage() {
                   National <span className="categoryCount">{countIn('national')}</span>
                 </h3>
                 <p>
-                  Symbols representing Ghana as a nation. Several national emblems are multicolour
-                  in life; the collection is monochrome for now, so they ship as silhouettes until
-                  colour support lands.
+                  The flag and the Black Star. Every icon is a single colour for now, so the flag
+                  is drawn as a silhouette. Proper colour support is on the roadmap.
                 </p>
               </div>
             </article>
@@ -108,9 +103,8 @@ export default function AboutPage() {
                   General <span className="categoryCount">{countIn('general')}</span>
                 </h3>
                 <p>
-                  Ghanaian concepts and objects outside the Adinkra canon — currency, everyday
-                  iconography, and the things that do not fit elsewhere. This is the category with
-                  the most room to grow.
+                  Everything else, starting with the cedi sign. I expect this category to grow the
+                  most.
                 </p>
               </div>
             </article>
@@ -118,29 +112,25 @@ export default function AboutPage() {
         </section>
 
         <section className="band" id="accuracy">
-          <h2 className="bandTitle">On meanings and accuracy</h2>
+          <h2 className="bandTitle">How I handle meanings</h2>
           <div className="prose">
             <p>
-              These are real cultural symbols, so getting them wrong has a cost. An icon with
-              perfect geometry and the wrong name or meaning spreads misinformation about Ghanaian
-              culture, and it does it at the scale of every app that installs the package.
-            </p>
-            <p>
-              So the project holds to a few rules. Meanings come from reliable sources, not from
-              what sounds plausible. Where interpretations differ, that is said plainly rather than
-              one reading being presented as settled. And where nobody has done the research yet,
-              the icon says so instead of inventing something.
+              A meaning in GHIcons ends up in every app that installs the package, so I try to be
+              careful with them. Each one cites where it came from. About half rest on W. Bruce
+              Willis&apos;s <em>The Adinkra Dictionary</em> or G. F. Kojo Arthur&apos;s{' '}
+              <em>Cloth as Metaphor</em>, and most also cite adinkrasymbols.org. Where sources
+              disagree, the icon&apos;s note says so.
             </p>
             <p className="statLine">
-              Documented meanings so far: {documented} of {icons.length}.
+              All {icons.length} icons have a sourced meaning.
             </p>
             <p>
-              That is the honest state of the collection today. The field is there in the registry
-              and waiting to be filled, and moving that number is the most useful thing anyone can
-              do here.{' '}
+              Those meanings haven&apos;t yet been checked by people who know the symbols
+              first-hand, and a few rest on a single website. If you know better, I&apos;d really
+              like to hear from you.{' '}
               <a
                 className="inlineLink"
-                href={`${REPO}/blob/master/docs/wiki/Cultural-Guidelines.md`}
+                href={`${REPO}/wiki/Cultural-Guidelines`}
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -151,34 +141,20 @@ export default function AboutPage() {
         </section>
 
         <section className="band" id="contributing">
-          <h2 className="bandTitle">How to contribute</h2>
-          <p className="bandLead">
-            Most of what this project needs is not code. Pick whichever of these fits you.
-          </p>
+          <h2 className="bandTitle">How you can help</h2>
+          <p className="bandLead">You don&apos;t need to write code for most of these.</p>
 
           <div className="ways">
             <article className="way">
-              <h3 className="wayTitle">Research a symbol&apos;s meaning</h3>
-              <p>
-                Take a symbol that has no recorded meaning, find reliable sources, and write up
-                what it represents with citations. No code, no design tools. This is the work the
-                collection is most short of.
-              </p>
-              <a className="inlineLink" href={`${REPO}/issues/new`} target="_blank" rel="noopener noreferrer">
-                Open an issue with what you find
-              </a>
-            </article>
-
-            <article className="way">
               <h3 className="wayTitle">Draw a symbol</h3>
               <p>
-                Add a Ghanaian symbol that is missing. You supply one SVG on a 24×24 canvas using{' '}
-                <code>currentColor</code> — the project generates every package from it, so you
-                never write framework code.
+                If a Ghanaian symbol is missing, you can add it. All you need is one SVG on a 24×24
+                canvas that uses <code>currentColor</code>. The React components and everything else
+                are generated from it.
               </p>
               <a
                 className="inlineLink"
-                href={`${REPO}/blob/master/docs/ICON-SPEC.md`}
+                href={`${REPO}/blob/dev/docs/ICON-SPEC.md`}
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -187,11 +163,10 @@ export default function AboutPage() {
             </article>
 
             <article className="way">
-              <h3 className="wayTitle">Request or correct one</h3>
+              <h3 className="wayTitle">Request a symbol</h3>
               <p>
-                Know a symbol that should be here — cultural, national, commercial, anything
-                Ghanaian — or spot one that is named or drawn wrongly? Say so. Corrections to
-                existing icons are as valuable as new ones.
+                Can&apos;t draw it yourself? Open a request with the name, what it means and a
+                reference image, and I or another contributor will pick it up.
               </p>
               <a
                 className="inlineLink"
@@ -204,52 +179,57 @@ export default function AboutPage() {
             </article>
 
             <article className="way">
+              <h3 className="wayTitle">Correct a meaning or a drawing</h3>
+              <p>
+                If an icon is named, drawn or explained wrongly, open an issue with a source. A good
+                correction is worth as much to me as a new icon.
+              </p>
+              <a className="inlineLink" href={`${REPO}/issues/new`} target="_blank" rel="noopener noreferrer">
+                Open an issue
+              </a>
+            </article>
+
+            <article className="way">
               <h3 className="wayTitle">Build an integration</h3>
               <p>
-                Vue, Svelte, Web Components and Flutter are all planned and all unclaimed. An
-                integration is a generator over the existing collection, not a redraw of 106 icons.
+                I&apos;d like Vue, Svelte, Web Components and Flutter packages, and nobody has
+                claimed them yet. Each one is a generator over the existing SVGs, so nobody has to
+                redraw anything.
               </p>
               <a
                 className="inlineLink"
-                href={`${REPO}/blob/master/docs/ARCHITECTURE.md`}
+                href={`${REPO}/blob/dev/docs/ARCHITECTURE.md`}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Read the architecture
+                Read the architecture notes
               </a>
             </article>
           </div>
         </section>
 
         <section className="band bandClose" id="roadmap">
-          <h2 className="bandTitle">What is coming</h2>
+          <h2 className="bandTitle">What&apos;s next</h2>
           <div className="prose">
             <p>
-              GHIcons is pre-1.0. The icon collection and the React API are usable now; the pieces
-              below are in progress or planned.
+              Version 1.0 is out, so icon names, props and the registry format are stable. They
+              won&apos;t change without a major version. Here&apos;s what I&apos;m working towards:
             </p>
           </div>
           <ul className="roadmap">
             <li>
               <span className="roadmapWhen">Next</span>
-              Documented meanings, search keywords and alternate names for the whole collection
+              Colour support, for symbols like the coat of arms that aren&apos;t one colour in real
+              life
             </li>
             <li>
               <span className="roadmapWhen">Next</span>
-              Automated tests across the generation pipeline
-            </li>
-            <li>
-              <span className="roadmapWhen">1.0</span>
-              A stable icon specification, registry format and React API
+              More symbols: Adinkra I haven&apos;t covered yet, state emblems, the Golden Stool and
+              Kente motifs
             </li>
             <li>
               <span className="roadmapWhen">Later</span>
-              More of the collection — ceremonial objects, the coat of arms, Kente-inspired motifs
-            </li>
-            <li>
-              <span className="roadmapWhen">Later</span>
-              Multicolour support, so symbols that are not monochrome in life can be represented
-              faithfully
+              Downloadable packs per category, and a CDN run by the project
             </li>
             <li>
               <span className="roadmapWhen">Later</span>
@@ -257,14 +237,9 @@ export default function AboutPage() {
             </li>
           </ul>
           <p className="bandFoot">
-            The full roadmap, with everything it depends on, lives{' '}
-            <a
-              className="inlineLink"
-              href={`${REPO}/blob/master/docs/wiki/Roadmap.md`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              in the repository
+            The full list is on the{' '}
+            <a className="inlineLink" href={`${REPO}/wiki/Roadmap`} target="_blank" rel="noopener noreferrer">
+              roadmap
             </a>
             .
           </p>
@@ -273,7 +248,7 @@ export default function AboutPage() {
               Browse the icons
             </Link>
             <a className="btn" href={REPO} target="_blank" rel="noopener noreferrer">
-              View the repository
+              View on GitHub
             </a>
           </div>
         </section>

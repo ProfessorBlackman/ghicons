@@ -2,7 +2,7 @@
 
 How GHIcons is put together. For icon rules see [ICON-SPEC.md](ICON-SPEC.md); for usage see [DOCUMENTATION.md](DOCUMENTATION.md).
 
-**The SVG collection is the source of truth. Everything else is generated from it.** GHIcons is a collection of Ghanaian symbols that ships a React adapter — not a React library containing SVGs.
+GHIcons is a collection of SVG files, and everything else is generated from them. The React package is one output of that collection. If you're used to icon libraries that are React code with SVGs pasted in, this works the other way round.
 
 ```text
 svg/**/*.svg + metadata/**/*.json        (hand-authored)
@@ -58,11 +58,11 @@ A fresh clone has no components or registry until `pnpm run generate` runs. CI r
 
 ## Packages
 
-**`ghicons`** — optimised SVGs at flat paths (`svg/GyeNyame.svg`), `registry.json` with its JSON Schema, and ESM/CJS accessors (`getIcon`, `iconsByCategory`, …). No dependencies. The accessors inline the registry so they work in browsers too. The CDN, website and future adapters build on this package.
+**`ghicons`:** optimised SVGs at flat paths (`svg/GyeNyame.svg`), `registry.json` with its JSON Schema, and ESM/CJS accessors (`getIcon`, `iconsByCategory`, …). No dependencies. The accessors inline the registry so they work in browsers too. The CDN, website and future adapters build on this package.
 
-**`@ghicons/react`** — generated `.tsx` components that forward refs, plus the `IconProps` and `IconComponent` types. `react` is a peer dependency.
+**`@ghicons/react`:** generated `.tsx` components that forward refs, plus the `IconProps` and `IconComponent` types. `react` is a peer dependency.
 
-**Planned** — `@ghicons/vue`, `@ghicons/svelte`, `@ghicons/web-components`, and a Flutter package. Each is a generator over the same collection, never a copy of the artwork.
+**Planned:** `@ghicons/vue`, `@ghicons/svelte`, `@ghicons/web-components`, and a Flutter package. Each one will be another generator over the same SVGs, with no copies of the artwork.
 
 ## The pipeline
 
@@ -76,8 +76,8 @@ A fresh clone has no components or registry until `pnpm run generate` runs. CI r
 
 Stages 1–4 are framework-neutral, so a new framework needs one new emitter, not a new pipeline. The pipeline must be:
 
-- **Reproducible** — `clean` + `generate` produces byte-identical output.
-- **Complete** — indexes are rebuilt, never appended to, so deleted icons leave no stale exports.
+- **Reproducible:** `clean` followed by `generate` gives byte-identical output.
+- **Complete:** indexes are rebuilt from scratch each time, so a deleted icon doesn't leave an old export behind.
 
 ## The registry
 
@@ -102,8 +102,8 @@ const GyeNyame = /* @__PURE__ */ createIcon('GyeNyame', function GyeNyame(props,
 
 Build tooling lives in the root package (one lockfile, one dependency set); package manifests declare only runtime/peer deps and publishing metadata.
 
-- **`ghicons`** — no compile step; `build-core.mjs` writes everything.
-- **`@ghicons/react`** — `tsc` for types, Vite library mode for ESM + UMD; React is external.
+- **`ghicons`:** no compile step. `build-core.mjs` writes everything.
+- **`@ghicons/react`:** `tsc` for the types, and Vite in library mode for the ESM and UMD builds. React is left external.
 
 `tools/verify-packages.mjs` checks that the packages agree before publishing: every icon has a registry entry and a component, the registry matches `registry.schema.json`, published SVGs are flat, declared files exist, no dev or test files leaked into `dist/`, slugs are unique, versions match, and importing one React icon doesn't bundle the rest.
 
@@ -120,9 +120,9 @@ Adapters publish before the core, so a half-finished release never strands React
 
 ## Storybook, playground and website
 
-- **Storybook** (`pnpm run storybook`) — generated per-icon stories for the React package.
-- **Playground** (`pnpm run dev`) — searchable browser over the collection. Never published.
-- **Website** ([ghicons.methuselah.site](https://ghicons.methuselah.site)) — Next.js app in `website/`, linked to the workspace packages and driven by `registry.json`, so a new icon gets a page with no change to the site. It is a static export, deployed to GitHub Pages from `master`, so it goes live with each release.
+- **Storybook** (`pnpm run storybook`): a generated story for each icon in the React package.
+- **Playground** (`pnpm run dev`): a searchable local browser for the collection. It's never published.
+- **Website** ([ghicons.methuselah.site](https://ghicons.methuselah.site)): a Next.js app in `website/`. It uses the workspace packages and reads `registry.json`, so a new icon gets its own page without any change to the site. It's a static export, deployed to GitHub Pages from `master`, so it updates with each release.
 
 ## Design decisions
 

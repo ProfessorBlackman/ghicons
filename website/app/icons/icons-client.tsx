@@ -113,8 +113,8 @@ export default function IconsClient() {
         <header className="demoHeader">
           <div className="titleBlock">
             <p className="subtitle">
-              {ALL_ICONS.length} Ghanaian symbols. Pick one, tweak it, and copy the JSX — or grab
-              the raw SVG and use it with no framework at all.
+              {ALL_ICONS.length} Ghanaian symbols. Pick one, set the size and colour, and copy the
+              JSX. If you don&apos;t use React, grab the raw SVG instead.
             </p>
           </div>
 
@@ -246,7 +246,7 @@ export default function IconsClient() {
                       'Select an icon'
                     )}
                   </div>
-                  <div className="previewSub">Live preview updates as you change size/color.</div>
+                  <div className="previewSub">The preview follows your size and colour settings.</div>
                 </div>
 
                 <div className="previewActions">
@@ -280,7 +280,7 @@ export default function IconsClient() {
                 </div>
                 {selected && (
                   <Link href={iconHref(selected.slug)} className="openIconPage">
-                    Open the {selected.title} page — meaning, downloads and snippets →
+                    Open the {selected.title} page for its meaning, downloads and more snippets →
                   </Link>
                 )}
               </div>
@@ -302,15 +302,15 @@ export default function IconsClient() {
                       <p className="iconMeaning">{selected.meaning}</p>
                     ) : (
                       <p className="iconMeaningMissing">
-                        The documented meaning of this symbol has not been written up yet.{' '}
+                        I haven&apos;t written up this symbol&apos;s meaning yet. If you know it,{' '}
                         <a
-                          href="https://github.com/ProfessorBlackman/ghicons/blob/master/docs/wiki/Cultural-Guidelines.md"
+                          href="https://github.com/ProfessorBlackman/ghicons/wiki/Cultural-Guidelines"
                           target="_blank"
                           rel="noopener noreferrer"
                         >
-                          Contribute the research
-                        </a>{' '}
-                        — you do not need to write code.
+                          you can add it
+                        </a>
+                        . No code needed.
                       </p>
                     )}
 

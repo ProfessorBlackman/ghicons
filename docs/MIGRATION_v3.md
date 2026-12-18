@@ -1,4 +1,4 @@
-# Migration v3 — `0.2.x` → `0.3.0`
+# Migration v3: `0.2.x` → `0.3.0`
 
 ## `SankofaHeart` is now `Sankofa2`
 

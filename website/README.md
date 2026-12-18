@@ -1,6 +1,6 @@
 # ghicons.methuselah.site
 
-The public icon browser and documentation site for [GHIcons](https://github.com/ProfessorBlackman/ghicons) — a collection of Ghanaian cultural symbols.
+The icon browser and documentation site for [GHIcons](https://github.com/ProfessorBlackman/ghicons), my collection of Ghanaian symbols.
 
 Live at **[ghicons.methuselah.site](https://ghicons.methuselah.site)**.
 
@@ -8,7 +8,7 @@ Live at **[ghicons.methuselah.site](https://ghicons.methuselah.site)**.
 
 - **Browse** all 106 icons, filter by category, search by name, slug or keyword
 - **Preview** any icon at any size and colour, and copy the JSX
-- **A page per icon** at `/icons/<slug>/` — its meaning, the context and the sources behind it, its metadata, React and plain-HTML snippets, an SVG download and related symbols
+- **A page per icon** at `/icons/<slug>/`, with its meaning, context and sources, its metadata, React and plain-HTML snippets, an SVG download and related symbols
 - **Copy a CDN URL** for the raw SVG, for people not using React
 - **Docs** covering both packages, the registry, accessibility and migration
 
@@ -18,10 +18,10 @@ The site lives in the GHIcons monorepo as the `website/` workspace. It links the
 
 | Package | Used for |
 |---|---|
-| [`ghicons`](https://www.npmjs.com/package/ghicons) | The registry — names, slugs, categories, and the SVG paths behind the CDN links |
+| [`ghicons`](https://www.npmjs.com/package/ghicons) | The registry: names, slugs, categories, and the SVG paths behind the CDN links |
 | [`@ghicons/react`](https://www.npmjs.com/package/@ghicons/react) | The components rendered in the gallery |
 
-The gallery, the 106 icon pages, their Open Graph cards and the sitemap are all driven by the registry rather than by enumerating the React package, so categories and counts here are the same ones every other consumer sees. There is no second list to keep in step, and nothing to add by hand when an icon arrives.
+The gallery, the icon pages, their Open Graph cards and the sitemap all come from the registry, not from the list of React exports. So the categories and counts match what everyone else using the package sees, and a new icon shows up without any change to the site.
 
 ## Development
 
@@ -37,7 +37,7 @@ pnpm -C website lint
 
 ## Deployment
 
-The site is a **static export** — `output: "export"` in `next.config.ts` — and is
+The site is a **static export** (`output: "export"` in `next.config.ts`), and it's
 published to GitHub Pages by `.github/workflows/deploy-website.yml` (at the
 repository root) on every push to `master`. Pull requests that touch the site or
 the icons build and lint it but do not deploy.
@@ -45,7 +45,7 @@ the icons build and lint it but do not deploy.
 Nothing runs at request time: no middleware, no server actions, no image
 optimisation, and no route handler that reads the request. Everything is
 produced at build time and served as a file. Keep it that way, or the export
-stops working — if you ever need request-time behaviour, the site needs a
+stops working. If you ever need request-time behaviour, the site will need a
 different host.
 
 Four details that the export depends on:
@@ -54,7 +54,7 @@ Four details that the export depends on:
 |---|---|
 | `trailingSlash: true` | Emits `icons/index.html` rather than `icons.html`, so a plain static host resolves `/icons` |
 | `public/CNAME` | Holds the custom domain, which GitHub Pages otherwise forgets on each deploy |
-| `public/.nojekyll` | Stops Jekyll stripping `_next/`. Not needed by the Actions-based deploy, which serves the artifact as-is, but required if publishing from a branch — cheap insurance |
+| `public/.nojekyll` | Stops Jekyll stripping `_next/`. Not needed by the Actions-based deploy, which serves the artifact as-is, but needed if you ever publish from a branch, so it stays |
 | `dynamic = 'force-static'` | On `app/sitemap.ts`, `app/robots.ts` and the two Open Graph routes. Without it the export refuses to build them, since it has no server to run them on |
 
 The workflow checks the export before publishing: every route, `sitemap.xml`,
@@ -67,11 +67,11 @@ regression fails the build instead of the live site.
 
 | Where | What it does |
 |---|---|
-| `app/layout.tsx` | `metadataBase`, the `%s — ghicons` title template, and the site-wide Open Graph and Twitter tags |
-| `app/lib/og.ts` | `openGraphFor()` — a page **replaces** the layout's `openGraph` rather than merging into it, so every page builds the whole block through this helper or silently loses the card |
+| `app/layout.tsx` | `metadataBase`, the `%s | GHIcons` title template, and the site-wide Open Graph and Twitter tags |
+| `app/lib/og.ts` | `openGraphFor()`. A page's `openGraph` **replaces** the layout's instead of merging with it, so every page builds the whole block with this helper. Otherwise it quietly loses its card |
 | `app/sitemap.ts` | All four pages plus one entry per icon. The gallery selects an icon client-side, so without the sitemap a crawler would never reach the 106 icon pages |
 | `app/robots.ts` | Allows everything and points at the sitemap |
-| `app/og/image.png/`, `app/og/[slug]/image.png/` | 1200×630 cards rendered at build time — the site card, and one per icon showing the symbol itself |
+| `app/og/image.png/`, `app/og/[slug]/image.png/` | 1200×630 cards rendered at build time: one for the site, and one per icon showing the symbol |
 
 The cards are `.png` route handlers rather than Next's `opengraph-image`
 convention, which writes an **extensionless** file. A static host has no way to

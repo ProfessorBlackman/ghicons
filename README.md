@@ -4,24 +4,22 @@
 [![npm version](https://img.shields.io/npm/v/ghicons)](https://www.npmjs.com/package/ghicons)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-**Ghanaian symbols, gathered and standardised for developers.**
+Ghanaian symbols as icons for developers: Adinkra, the cedi sign, the flag and other national emblems, all drawn to the same 24×24 grid.
 
-Adinkra and other tribal symbols, the currency, national emblems and more, in one consistent format. The SVG files are the source of truth; every package is generated from them.
+I started GHIcons because every time I needed a Gye Nyame or a cedi sign in a project, I ended up with a blurry PNG or a hand-traced SVG that didn't match anything else on the page. Each icon here exists once, as an SVG, and the packages are generated from those files.
 
 ## Packages
 
 | Package | What it is |
 |---|---|
-| [`ghicons`](packages/core) | Optimised SVGs and a JSON registry. No dependencies; works with anything. |
-| [`@ghicons/react`](packages/react) | Typed React components. |
+| [`ghicons`](packages/core) | The SVG files and a JSON registry. No dependencies, works with any framework. |
+| [`@ghicons/react`](packages/react) | React components with TypeScript types. |
 
-Vue, Svelte, Web Components and Flutter are [planned](docs/wiki/Roadmap.md).
-
-> ⚠️ `ghicons` was the React package until `0.1.0`. React now lives in `@ghicons/react` — see the [migration guide](docs/MIGRATION_v1.md).
+I'm planning Vue, Svelte, Web Components and Flutter packages too ([roadmap](docs/wiki/Roadmap.md)).
 
 ## Quick start
 
-**Any framework, or none:**
+Without a framework:
 
 ```bash
 npm install ghicons
@@ -36,7 +34,7 @@ import registry from "ghicons/registry.json";
 const adinkra = registry.icons.filter(i => i.category === "adinkra");
 ```
 
-**React:**
+With React:
 
 ```bash
 npm install @ghicons/react
@@ -49,11 +47,11 @@ import { GyeNyame, Sankofa } from "@ghicons/react";
 <Sankofa size={40} color="gold" />
 ```
 
-Icons use `currentColor`, so they take the surrounding text colour. Props, accessibility and more: [Documentation](docs/DOCUMENTATION.md).
+Icons use `currentColor`, so they take the colour of the text around them. The [documentation](docs/DOCUMENTATION.md) covers props, accessibility and the rest.
 
 ## The collection
 
-106 icons across three categories — `adinkra`, `general` and `national`. [Browse them](https://ghicons.methuselah.site/icons) with search, previews, meanings and copyable code.
+There are 106 icons so far: 103 Adinkra symbols, the cedi sign (`general`) and two national emblems (`national`). You can [browse them on the website](https://ghicons.methuselah.site/icons), where each one has its meaning, its sources and code you can copy.
 
 ## Development
 
@@ -61,7 +59,7 @@ Icons use `currentColor`, so they take the surrounding text colour. Props, acces
 git clone https://github.com/ProfessorBlackman/ghicons.git
 cd ghicons
 pnpm install
-pnpm run generate     # required first: generated files are not committed
+pnpm run generate     # run this first; generated files aren't committed
 pnpm run dev          # icon browser playground
 pnpm build && pnpm run website:dev   # the website, at http://localhost:3000
 ```
@@ -70,7 +68,7 @@ See [DEVELOPMENT.md](docs/DEVELOPMENT.md).
 
 ## Contributing
 
-Adding an icon means adding an SVG — no framework code. Read the [Icon Specification](docs/ICON-SPEC.md), then [CONTRIBUTING.md](docs/CONTRIBUTING.md). Cultural research on existing symbols is just as welcome.
+To add an icon you only need an SVG; you don't write any React. Read the [icon specification](docs/ICON-SPEC.md) and then [CONTRIBUTING.md](docs/CONTRIBUTING.md). If you know these symbols well, corrections to the meanings help me just as much.
 
 ## Documentation
 
@@ -85,7 +83,7 @@ Adding an icon means adding an SVG — no framework code. Read the [Icon Specifi
 | [Migration](docs/MIGRATION.md) | Upgrading between releases |
 | [Roadmap](docs/wiki/Roadmap.md) | What's planned |
 
-Questions and ideas: [Discussions](https://github.com/ProfessorBlackman/ghicons/discussions). Bugs: [Issues](https://github.com/ProfessorBlackman/ghicons/issues).
+For questions and ideas, use [Discussions](https://github.com/ProfessorBlackman/ghicons/discussions). For bugs, open an [issue](https://github.com/ProfessorBlackman/ghicons/issues).
 
 ## License
 

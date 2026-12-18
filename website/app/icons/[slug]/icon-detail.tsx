@@ -210,15 +210,15 @@ export default function IconDetail({ icon, svg, version, related }: Props) {
 
                 {!icon.meaning && (
                   <p className="iconMeaningMissing">
-                    The documented meaning of this symbol has not been written up yet.{' '}
+                    I haven&apos;t written up this symbol&apos;s meaning yet. If you know it,{' '}
                     <a
-                      href={`${REPO_URL}/blob/master/docs/wiki/Cultural-Guidelines.md`}
+                      href={`${REPO_URL}/wiki/Cultural-Guidelines`}
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      Contribute the research
-                    </a>{' '}
-                    — you do not need to write code.
+                      you can add it
+                    </a>
+                    . No code needed.
                   </p>
                 )}
 
@@ -244,16 +244,15 @@ export default function IconDetail({ icon, svg, version, related }: Props) {
                       })}
                     </ul>
                     <p className="sourcesNote">
-                      These are cultural symbols, so every meaning here cites where it came
-                      from.{' '}
+                      Spotted a mistake, or know a better source?{' '}
                       <a
-                        href={`${REPO_URL}/blob/master/docs/wiki/Cultural-Guidelines.md`}
+                        href={`${REPO_URL}/wiki/Cultural-Guidelines`}
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                        Corrections and better sources
-                      </a>{' '}
-                      are welcome.
+                        Here&apos;s how to send a correction
+                      </a>
+                      .
                     </p>
                   </div>
                 )}
@@ -293,8 +292,8 @@ export default function IconDetail({ icon, svg, version, related }: Props) {
 
               <p className="snippetNote">
                 The CDN URL is pinned to <code className="mono">ghicons@{version}</code>, so it keeps
-                serving these exact bytes. Icons use <code className="mono">currentColor</code> — inline
-                the SVG and it takes its colour from CSS.
+                serving these exact bytes. An <code className="mono">&lt;img&gt;</code> can&apos;t take
+                its colour from your CSS. If you need that, paste the SVG inline instead.
               </p>
             </section>
 

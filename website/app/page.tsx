@@ -17,7 +17,7 @@ import {
   Nyansapo,
   Sankofa,
 } from '@ghicons/react'
-import { icons, categories } from 'ghicons'
+import { icons } from 'ghicons'
 import NavBar from './components/nav-bar'
 import HomeRoot from './home-client'
 import './home.css'
@@ -36,12 +36,11 @@ const CLOTH = [
 ]
 
 export const metadata = {
-  // Absolute, so the layout's "— ghicons" suffix is not appended to a title
-  // that already ends in it.
-  title: { absolute: 'ghicons — Ghanaian symbols for software' },
+  // Absolute, so the layout's title suffix isn't appended twice.
+  title: { absolute: 'GHIcons: Ghanaian symbols for software' },
   alternates: { canonical: '/' },
   description:
-    'Ghanaian symbols gathered in one place and standardised — Adinkra, currency, national emblems and more — as plain SVG, typed React components, and a machine-readable index.',
+    'Adinkra, the cedi, the flag and other Ghanaian symbols as consistent SVG icons, React components and a JSON registry. Free and MIT licensed.',
 }
 
 export default function Home() {
@@ -53,9 +52,9 @@ export default function Home() {
         <div className="heroText">
           <h1 className="heroTitle">Ghanaian symbols for software.</h1>
           <p className="heroLead">
-            Adinkra, the Cedi, national emblems — Ghanaian symbols gathered in one place and
-            standardised, so they all behave the same. {icons.length} so far, as plain SVG for any
-            framework, typed React components, and an index you can build on.
+            {icons.length} Ghanaian symbols so far, mostly Adinkra plus the cedi sign and national
+            emblems. They&apos;re all drawn to the same grid, so they look right side by side. Use them as plain SVG, as React components, or
+            through a JSON registry.
           </p>
           <div className="heroActions">
             <Link href="/icons" className="btn btnPrimary">
@@ -66,8 +65,7 @@ export default function Home() {
             </Link>
           </div>
           <p className="heroNote">
-            Free and open source under MIT. {icons.length} symbols across {categories.length}{' '}
-            categories, and the core package has no dependencies.
+            Free and open source (MIT). The core package has no dependencies.
           </p>
         </div>
 
@@ -87,25 +85,24 @@ export default function Home() {
 
       <main className="homeMain">
         <section className="band" id="why">
-          <h2 className="bandTitle">Why this exists</h2>
+          <h2 className="bandTitle">Why I made this</h2>
           <div className="prose">
             <p>
-              Ghanaian symbols are scattered. Wanting Gye Nyame, the Cedi sign or a national
-              emblem means searching the web and turning up a PNG on one page, a hand-traced SVG
-              on another, a screenshot on a third. Different sizes, different line weights,
-              different quality — and nothing built to sit beside anything else.
+              I kept needing Ghanaian symbols in my projects and kept finding them in bad shape. A
+              search for Gye Nyame turns up PNGs, hand-traced SVGs with odd sizes and line weights,
+              and screenshots. Getting two of them to match on the same page took more work than
+              the page itself.
             </p>
             <p>
-              GHIcons gathers them in one place and puts them all on the same footing. One canvas,
-              one colour model, one naming convention, one install. Any two symbols in the
-              collection line up next to each other and take the same props, because they are all
-              produced from the same source by the same pipeline.
+              GHIcons is my fix for that. Every icon is drawn on the same 24×24 canvas, uses the
+              same colour model, follows the same naming rules and takes the same props, so you
+              can drop any two next to each other and they&apos;ll fit.
             </p>
             <p>
-              Because many of these carry real meaning, the project also documents what it knows
-              and says plainly when it does not.{' '}
+              Many of these symbols mean something, so every icon also records its meaning and
+              where that meaning comes from.{' '}
               <Link href="/about" className="inlineLink">
-                More on the symbols and how they are researched
+                More about the symbols and the research
               </Link>
             </p>
           </div>
@@ -115,38 +112,33 @@ export default function Home() {
           <h2 className="bandTitle">What counts as a Ghanaian symbol</h2>
           <div className="prose">
             <p>
-              All of them. Not only the cultural ones. Adinkra is where the collection started and
-              it is still the largest part, but the aim is every symbol that is Ghanaian or
-              belongs to Ghanaian life.
+              More than Adinkra. Adinkra is where I started and it&apos;s still most of the set,
+              but I&apos;d like the collection to cover any symbol that&apos;s part of Ghanaian
+              life.
             </p>
           </div>
           <ul className="scopeList">
             <li>
-              <strong>Tribal and cultural symbols</strong>
-              <span>Adinkra and the symbol systems of Ghana&apos;s peoples. Here now.</span>
+              <strong>Cultural symbols</strong>
+              <span>Adinkra and the symbol systems of Ghana&apos;s peoples. Available now.</span>
             </li>
             <li>
               <strong>Currency</strong>
-              <span>The Cedi and the marks of Ghanaian money and trade. Here now.</span>
+              <span>The cedi sign. Available now.</span>
             </li>
             <li>
               <strong>National and state emblems</strong>
-              <span>
-                The flag, the Black Star, the coat of arms, and the symbols of government. Partly
-                here, growing.
-              </span>
+              <span>The flag and the Black Star are in. The coat of arms needs colour support first.</span>
             </li>
             <li>
-              <strong>Movements and organisations</strong>
-              <span>
-                The marks of Ghanaian institutions, movements and civic bodies. Planned.
-              </span>
+              <strong>Organisations and movements</strong>
+              <span>Planned.</span>
             </li>
             <li>
               <strong>Ghanaian brands</strong>
               <span>
-                A longer-term ambition, and the one that needs the most care — trademarks belong
-                to their owners, so this will not be approached casually.
+                Maybe, much later. Trademarks belong to their owners, so I&apos;d only add a brand
+                with permission.
               </span>
             </li>
           </ul>
@@ -155,30 +147,29 @@ export default function Home() {
         <section className="band bandSteps" id="how">
           <h2 className="bandTitle">How it works</h2>
           <p className="bandLead">
-            One SVG becomes every package. Contributors only ever draw an icon — nobody writes the
-            same symbol twice for a second framework.
+            Each icon exists once, as an SVG. The packages are generated from those files, so
+            contributors only ever draw an icon.
           </p>
           <ol className="steps">
             <li className="step">
-              <h3 className="stepTitle">An icon is one SVG</h3>
+              <h3 className="stepTitle">One SVG per icon</h3>
               <p>
-                Every symbol lives once, in a single file on a 24×24 canvas using{' '}
-                <code>currentColor</code>. That file is the source of truth for everything
-                downstream.
+                Each symbol is a single file on a 24×24 canvas, filled with{' '}
+                <code>currentColor</code>.
               </p>
             </li>
             <li className="step">
-              <h3 className="stepTitle">It is checked against a spec</h3>
+              <h3 className="stepTitle">Checked on every pull request</h3>
               <p>
-                Canvas, colour, naming and safety rules are enforced automatically on the whole
-                collection, so an icon cannot drift out of shape unnoticed.
+                A validator checks the canvas, colours, file name and safety rules for the whole
+                collection, so mistakes get caught before they ship.
               </p>
             </li>
             <li className="step">
-              <h3 className="stepTitle">Packages are generated</h3>
+              <h3 className="stepTitle">Packages generated from the SVGs</h3>
               <p>
-                The SVGs, the registry and the React components are all produced from that one
-                source. Adding Vue or Svelte means adding an output, not redrawing 106 icons.
+                The published SVGs, the registry and the React components all come from those
+                files. A Vue package would be another generator, with nothing to redraw.
               </p>
             </li>
           </ol>
@@ -190,7 +181,7 @@ export default function Home() {
             <div className="package">
               <h3 className="packageName">@ghicons/react</h3>
               <p className="packageWhat">
-                Typed React components. Tree-shakeable, no runtime dependencies.
+                React components with TypeScript types. Unused icons are tree-shaken away.
               </p>
               <pre className="snippet">
                 <code>npm install @ghicons/react</code>
@@ -205,7 +196,7 @@ export default function Home() {
             <div className="package">
               <h3 className="packageName">ghicons</h3>
               <p className="packageWhat">
-                The SVG files and a machine-readable index. Works with any framework, or none.
+                The SVG files and the registry, for any framework or none.
               </p>
               <pre className="snippet">
                 <code>npm install ghicons</code>
@@ -218,9 +209,9 @@ export default function Home() {
             </div>
           </div>
           <p className="bandFoot">
-            Vue, Svelte, Web Components and Flutter are planned.{' '}
+            I&apos;m planning Vue, Svelte, Web Components and Flutter packages.{' '}
             <Link href="/about#roadmap" className="inlineLink">
-              See what is coming
+              See the roadmap
             </Link>
           </p>
         </section>
@@ -229,11 +220,9 @@ export default function Home() {
           <h2 className="bandTitle">Add a symbol</h2>
           <div className="prose">
             <p>
-              The collection grows by contribution, and most of what it needs is not code. If a
-              symbol belongs to Ghanaian life and is not here yet, it should be. Drawing one takes
-              an SVG. Documenting what it means takes research and careful sourcing — many icons
-              still have no recorded meaning, and that is the work the project most needs right
-              now.
+              If a Ghanaian symbol is missing, I&apos;d love a contribution. Drawing one only
+              takes an SVG; you don&apos;t write any React. You can also request a symbol, or
+              correct a meaning you know to be wrong.
             </p>
           </div>
           <div className="heroActions">
@@ -246,7 +235,7 @@ export default function Home() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              View the repository
+              View on GitHub
             </a>
           </div>
         </section>

@@ -9,11 +9,11 @@
  */
 export const SITE_URL = 'https://ghicons.methuselah.site'
 
-export const SITE_NAME = 'ghicons'
+export const SITE_NAME = 'GHIcons'
 
-export const SITE_TAGLINE = 'ghicons — Ghanaian symbols for software'
+export const SITE_TAGLINE = 'GHIcons: Ghanaian symbols for software'
 
 export const SITE_DESCRIPTION =
-  'Ghanaian symbols gathered in one place and standardised — Adinkra, currency, national emblems and more. For React, for any other framework, or as plain SVG.'
+  'Adinkra, the cedi, the flag and other Ghanaian symbols as consistent SVG icons, React components and a JSON registry. Free and MIT licensed.'
 
 export const REPO_URL = 'https://github.com/ProfessorBlackman/ghicons'
