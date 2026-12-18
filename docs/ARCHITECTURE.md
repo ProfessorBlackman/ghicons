@@ -42,10 +42,10 @@ ghicons/
 │   └── react/              → npm: @ghicons/react
 │       └── src/              props.ts, SvgIcon.tsx, createIcon.ts: hand-written React contract
 ├── playground/             Vite dev app: icon browser
+├── website/                Next.js public site, static export → GitHub Pages
 ├── .storybook/
 ├── .github/workflows/
-├── docs/                   (wiki/ is mirrored to the GitHub wiki)
-└── ghicons_website/        Public site — separate git repository
+└── docs/                   (wiki/ is mirrored to the GitHub wiki)
 ```
 
 ### Hand-written vs. generated
@@ -116,12 +116,13 @@ Adapters publish before the core, so a half-finished release never strands React
 | `validate-svgs.yml` | Every PR | Validate the collection, tests, build, verify packages, build Storybook |
 | `release.yml` | Push/PR to `master` | Lint, tests, build, verify packages; publishes on push |
 | `dev-pre-release.yml` | Push to `dev` | Builds a GitHub pre-release |
+| `deploy-website.yml` | Push to `master`; PRs touching the site or icons | Builds and checks the website; deploys it on push |
 
 ## Storybook, playground and website
 
 - **Storybook** (`pnpm run storybook`) — generated per-icon stories for the React package.
 - **Playground** (`pnpm run dev`) — searchable browser over the collection. Never published.
-- **Website** ([ghicons.methuselah.site](https://ghicons.methuselah.site)) — Next.js app in `ghicons_website/`, its own repository. It consumes the *published* npm package and is driven by `registry.json`, so a new icon gets a page after the next release and dependency bump. Deploys itself to GitHub Pages.
+- **Website** ([ghicons.methuselah.site](https://ghicons.methuselah.site)) — Next.js app in `website/`, linked to the workspace packages and driven by `registry.json`, so a new icon gets a page with no change to the site. It is a static export, deployed to GitHub Pages from `master`, so it goes live with each release.
 
 ## Design decisions
 
@@ -155,6 +156,6 @@ Next: v1.x, more symbols and category packs within the 1.0 contract. Tracked in 
 | Add a framework | New emitter in `tools/generators/` + new package |
 | Change what a package ships | Its `package.json` |
 | Change CI or releases | `.github/workflows/` |
-| Change the website | `ghicons_website/` (separate repo) |
+| Change the website | `website/` |
 
 Rule of thumb: what an icon *is* belongs to the icon system; how a platform *uses* it belongs to that integration.

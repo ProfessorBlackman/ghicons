@@ -14,7 +14,7 @@ Live at **[ghicons.methuselah.site](https://ghicons.methuselah.site)**.
 
 ## How it relates to the library
 
-This site is a **consumer** of GHIcons, not part of it. It installs the published packages from npm rather than linking to the source, so a library change reaches the site only after a release and a dependency bump here.
+The site lives in the GHIcons monorepo as the `website/` workspace. It links the two packages from `packages/` (`workspace:*`) rather than installing them from npm, so it always shows the icons in the repo, and it deploys from `master`, so the live site changes with each release.
 
 | Package | Used for |
 |---|---|
@@ -25,18 +25,22 @@ The gallery, the 106 icon pages, their Open Graph cards and the sitemap are all 
 
 ## Development
 
+From the repository root:
+
 ```bash
 pnpm install
-pnpm dev        # http://localhost:3000
-pnpm build      # static export to out/
-pnpm lint
+pnpm build                # build the packages first; their outputs aren't committed
+pnpm run website:dev      # http://localhost:3000
+pnpm run website:build    # static export to website/out/
+pnpm -C website lint
 ```
 
 ## Deployment
 
 The site is a **static export** — `output: "export"` in `next.config.ts` — and is
-published to GitHub Pages by `.github/workflows/deploy.yml` on every push to
-`main`. Pull requests build and lint but do not deploy.
+published to GitHub Pages by `.github/workflows/deploy-website.yml` (at the
+repository root) on every push to `master`. Pull requests that touch the site or
+the icons build and lint it but do not deploy.
 
 Nothing runs at request time: no middleware, no server actions, no image
 optimisation, and no route handler that reads the request. Everything is
@@ -77,28 +81,18 @@ no social scraper will show.
 To preview exactly what gets deployed:
 
 ```bash
-pnpm build && npx serve out
+pnpm run website:build && npx serve website/out
 ```
 
-## Updating to a new GHIcons release
+## When the icons change
 
-```bash
-pnpm update ghicons @ghicons/react
-pnpm build
-```
+New icons appear automatically: the gallery, the icon pages, the Open Graph cards and the sitemap all read the registry. A renamed or removed icon fails the site's build if the site still imports it by name. `app/page.tsx` imports the hero icons, `app/about/page.tsx` and `app/components/nav-bar.tsx` one or two each, and `app/og/image.png/route.tsx` names five for the site card. A rename also changes that icon's URL, so it is worth a redirect or a note if anything linked to the old one.
 
-The icon pages render `note` and `references` — the longer context behind a
-symbol, and the sources its meaning rests on — which entered the registry in
-`ghicons` 0.2.0. The site still builds against an older core: the fields are
-absent, and the sections that read them do not render. `app/lib/icons.ts`
-declares them locally for exactly that reason, and that declaration can be
-deleted once the dependency is 0.2.0 or later.
-
-New icons appear automatically — the gallery, the icon pages, the Open Graph cards and the sitemap all read the registry. If a release renames or removes an icon, check that nothing on the site references it by name: `app/components/nav-bar.tsx` imports one directly for the logo, and `app/og/image.png/route.tsx` names five for the site card. A rename also changes that icon's URL, so it is worth a redirect or a note if anything linked to the old one.
+Headings, alt text and metadata use the registry's `title` ("Gye Nyame"); code snippets and gallery tiles use the component `name` (`GyeNyame`).
 
 ## Contributing icons
 
-Icon contributions go to the [main repository](https://github.com/ProfessorBlackman/ghicons), not here. You only need to supply an SVG — see the [icon specification](https://github.com/ProfessorBlackman/ghicons/blob/master/docs/ICON-SPEC.md).
+You only need to supply an SVG; see the [icon specification](../docs/ICON-SPEC.md) and [CONTRIBUTING.md](../docs/CONTRIBUTING.md).
 
 Cultural research is just as valuable and needs no code: many icons still have no documented meaning, and the site shows a prompt wherever one is missing.
 

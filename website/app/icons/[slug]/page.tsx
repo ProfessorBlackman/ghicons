@@ -29,19 +29,19 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const label = categoryLabel(icon.category)
   const description = icon.meaning
-    ? `${icon.name} — ${icon.meaning}. Preview the symbol at any size and colour, copy the JSX, download the SVG or use the CDN URL.`
-    : `${icon.name}, one of the ${label} symbols in the GHIcons collection. Preview it at any size and colour, copy the JSX, download the SVG or use the CDN URL.`
+    ? `${icon.title} — ${icon.meaning}. Preview the symbol at any size and colour, copy the JSX, download the SVG or use the CDN URL.`
+    : `${icon.title}, one of the ${label} symbols in the GHIcons collection. Preview it at any size and colour, copy the JSX, download the SVG or use the CDN URL.`
 
   return {
-    title: icon.name,
+    title: icon.title,
     description,
-    keywords: [icon.name, icon.slug, label, 'ghana', 'ghanaian symbol', 'svg icon', ...(icon.keywords ?? []), ...(icon.aliases ?? [])],
+    keywords: [icon.title, icon.name, icon.slug, label, 'ghana', 'ghanaian symbol', 'svg icon', ...(icon.keywords ?? []), ...(icon.aliases ?? [])],
     alternates: { canonical: `/icons/${icon.slug}/` },
     openGraph: openGraphFor({
       url: `/icons/${icon.slug}/`,
       type: 'article',
       image: ogImageFor(icon.slug),
-      imageAlt: `${icon.name} — a Ghanaian symbol from ${SITE_NAME}`,
+      imageAlt: `${icon.title} — a Ghanaian symbol from ${SITE_NAME}`,
     }),
   }
 }

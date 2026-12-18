@@ -28,7 +28,9 @@
     "build-storybook": "storybook build",
     "lint": "eslint .",
     "test": "vitest run --passWithNoTests",
-    "dir:rename": "node tools/clean-filenames.mjs"
+    "dir:rename": "node tools/clean-filenames.mjs",
+    "website:dev": "pnpm -C website dev",
+    "website:build": "pnpm -C website build"
   },
   "devDependencies": {
     "@chromatic-com/storybook": "^3.2.7",
@@ -67,7 +69,9 @@
   "packageManager": "pnpm@10.6.3+sha1.43e3aa4a371d889dfb0ffe7a9b5d4ca0668ccaa9",
   "pnpm": {
     "onlyBuiltDependencies": [
-      "esbuild"
+      "esbuild",
+      "sharp",
+      "unrs-resolver"
     ]
   }
 }

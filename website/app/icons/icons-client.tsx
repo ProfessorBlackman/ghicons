@@ -52,7 +52,7 @@ export default function IconsClient() {
   // and is invisible against the dark background; once the user picks a colour we
   // respect it in both themes.
   const [customColor, setCustomColor] = React.useState<string | null>(null)
-  const [selectedName, setSelectedName] = React.useState<string>(() => ALL_ICONS[0]?.name ?? '')
+  const [chosenName, setSelectedName] = React.useState<string>(() => ALL_ICONS[0]?.name ?? '')
   const [copied, setCopied] = React.useState<'code' | 'svg' | null>(null)
 
   const themeColor = theme === 'dark' ? '#E5E7EB' : '#111827'
@@ -63,10 +63,12 @@ export default function IconsClient() {
     return ALL_ICONS.filter((icon) => {
       if (category !== 'all' && icon.category !== category) return false
       if (!q) return true
-      // Search the slug and keywords too, so people who know a symbol by meaning
-      // rather than by its Akan name can still find it.
+      // Search the slug, aliases and keywords too, so people who know a symbol by
+      // another spelling, or by meaning rather than by its Akan name, still find it.
       return (
         icon.name.toLowerCase().includes(q) ||
+        icon.title.toLowerCase().includes(q) ||
+        (icon.aliases?.some((a) => a.toLowerCase().includes(q)) ?? false) ||
         icon.slug.includes(q) ||
         (icon.meaning?.toLowerCase().includes(q) ?? false) ||
         (icon.keywords?.some((k) => k.toLowerCase().includes(q)) ?? false)
@@ -74,12 +76,11 @@ export default function IconsClient() {
     })
   }, [query, category])
 
-  React.useEffect(() => {
-    if (!selectedName) return
-    if (!filtered.some((i) => i.name === selectedName) && filtered[0]) {
-      setSelectedName(filtered[0].name)
-    }
-  }, [filtered, selectedName])
+  // When a search or category filters the chosen icon out, preview the first
+  // match instead. Derived rather than set in an effect, so the choice comes back
+  // when the filter is cleared and there is no extra render.
+  const selectedName =
+    filtered.some((i) => i.name === chosenName) || !filtered[0] ? chosenName : filtered[0].name
 
   const selected = React.useMemo(
     () => ALL_ICONS.find((i) => i.name === selectedName),
@@ -239,7 +240,7 @@ export default function IconsClient() {
                   <div className="previewTitle">
                     {selected ? (
                       <Link href={iconHref(selected.slug)} className="previewTitleLink">
-                        {selected.name}
+                        {selected.title}
                       </Link>
                     ) : (
                       'Select an icon'
@@ -279,7 +280,7 @@ export default function IconsClient() {
                 </div>
                 {selected && (
                   <Link href={iconHref(selected.slug)} className="openIconPage">
-                    Open the {selected.name} page — meaning, downloads and snippets →
+                    Open the {selected.title} page — meaning, downloads and snippets →
                   </Link>
                 )}
               </div>

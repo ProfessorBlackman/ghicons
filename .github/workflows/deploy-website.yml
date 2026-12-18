@@ -1,9 +1,20 @@
-name: Deploy to GitHub Pages
+name: Website
 
+# The site builds against the workspace packages, so it deploys from master: what
+# goes live is the release that just went to npm. Pull requests build and check
+# it without deploying.
 on:
   push:
-    branches: [main]
+    branches: [master]
   pull_request:
+    paths:
+      - 'website/**'
+      - 'packages/**'
+      - 'svg/**'
+      - 'metadata/**'
+      - 'tools/**'
+      - 'pnpm-lock.yaml'
+      - '.github/workflows/deploy-website.yml'
   workflow_dispatch:
 
 # Let a running deploy finish rather than cancelling it, so the live site is
@@ -11,6 +22,9 @@ on:
 concurrency:
   group: pages
   cancel-in-progress: false
+
+permissions:
+  contents: read
 
 jobs:
   build:
@@ -32,16 +46,23 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Lint
-        run: pnpm lint
-
-      # `output: "export"` in next.config.ts writes the static site to out/.
-      - name: Build
+      # The packages' outputs are generated, not committed: build them first so
+      # the site's workspace links resolve to the current icons.
+      - name: Build the packages
         run: pnpm build
+
+      - name: Lint
+        run: pnpm -C website lint
+
+      # `output: "export"` in website/next.config.ts writes the static site to
+      # website/out/.
+      - name: Build the site
+        run: pnpm -C website build
 
       # A silent export regression — a missing route, or Jekyll eating _next/ —
       # is invisible until the site is live. Check before publishing.
       - name: Check the export
+        working-directory: website
         run: |
           for f in index.html icons/index.html docs/index.html about/index.html 404.html \
                    sitemap.xml robots.txt og/image.png \
@@ -78,7 +99,7 @@ jobs:
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./out
+          path: ./website/out
 
   deploy:
     name: Deploy

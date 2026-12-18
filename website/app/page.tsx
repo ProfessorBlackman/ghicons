@@ -3,7 +3,7 @@ import {
   Adinkrahene,
   Akofena,
   Akoma,
-  AnanseNtontan,
+  AnanseNtentan,
   Aya,
   Denkyem,
   Duafe,
@@ -24,7 +24,7 @@ import './home.css'
 
 /**
  * Adinkra cloth is a grid of stamped symbols divided by comb-drawn lines
- * (nkyimu). The hero borrows that directly: real icons from the library,
+ * (nkyemu). The hero borrows that directly: real icons from the library,
  * stamped into a panel. It is the most characteristic image in this subject's
  * world, and it doubles as a live demo.
  */
@@ -32,7 +32,7 @@ const CLOTH = [
   GyeNyame, Sankofa, Adinkrahene, Dwennimmen,
   Akoma, Nkyinkyim, Aya, Duafe,
   Fihankra, Nyansapo, Akofena, Eban,
-  MateMasie, Mmusuyidee, Denkyem, AnanseNtontan,
+  MateMasie, Mmusuyidee, Denkyem, AnanseNtentan,
 ]
 
 export const metadata = {
@@ -213,7 +213,7 @@ export default function Home() {
               <pre className="snippet snippetCode">
                 <code>{`import { getIcon } from 'ghicons';
 
-<img src="node_modules/ghicons/svg/adinkra/GyeNyame.svg">`}</code>
+<img src="node_modules/ghicons/svg/GyeNyame.svg">`}</code>
               </pre>
             </div>
           </div>

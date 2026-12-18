@@ -1,6 +1,6 @@
 {
-  "name": "ghicons_website",
-  "version": "0.1.0",
+  "name": "@ghicons/website",
+  "version": "0.0.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -9,11 +9,11 @@
     "lint": "eslint"
   },
   "dependencies": {
-    "@ghicons/react": "^0.1.0",
-    "ghicons": "^0.1.0",
+    "@ghicons/react": "workspace:*",
+    "ghicons": "workspace:*",
     "next": "16.1.6",
-    "react": "19.2.3",
-    "react-dom": "19.2.3"
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
@@ -24,6 +24,5 @@
     "eslint-config-next": "16.1.6",
     "tailwindcss": "^4",
     "typescript": "^5"
-  },
-  "packageManager": "pnpm@10.30.3+sha1.e73903d314ca7c463712a4e6e3c696d4b0ffa4b0"
+  }
 }

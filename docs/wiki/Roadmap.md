@@ -59,6 +59,7 @@ GHIcons 1.0 is a stable, framework-independent collection of Ghanaian symbols, g
 **More Adinkra symbols:** well-known symbols not yet in the set, starting with Adwera, Ohene Aniwa, Mmra Krado and Abode Santann. Each needs artwork and its meaning checked against Willis or Arthur before it is added.
 
 - [x] Website search, category filters, per-icon pages, meanings, copy/download, usage snippets, related icons
+- [x] Website moved into the monorepo (`website/`), built from the workspace packages and deployed with each release
 - [ ] Category packs and ZIPs
 - [ ] Project-owned versioned CDN (unpkg serves the package today) and a manifest endpoint
 - [ ] Multicolour/duotone support (only for icons flagged as multicolour in the registry)

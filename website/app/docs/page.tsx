@@ -48,7 +48,7 @@ export default function DocsPage() {
             <a href="#without-react" className="sidebarLink">Without React</a>
             <a href="#registry" className="sidebarLink">The icon registry</a>
             <a href="#accessibility" className="sidebarLink">Accessibility</a>
-            <a href="#migrating" className="sidebarLink">Migrating from 0.0.x</a>
+            <a href="#upgrading" className="sidebarLink">Upgrading to 1.0</a>
             <a href="#raise-issue" className="sidebarLink">Raise an issue</a>
             <a href="#contributing" className="sidebarLink">Contributing</a>
             <div className="sidebarDivider" />
@@ -88,15 +88,6 @@ export default function DocsPage() {
                 GitHub repo
               </a>
             </div>
-          </div>
-
-          <div className="callout calloutWarn">
-            <p className="calloutTitle">Upgrading from ghicons 0.0.x?</p>
-            <p className="docsPara">
-              The <code>ghicons</code> package changed meaning in <code>0.1.0</code>. It is now the
-              framework-agnostic core; the React components moved to <code>@ghicons/react</code>.
-              See <a href="#migrating" className="docsLink">Migrating from 0.0.x</a>.
-            </p>
           </div>
 
           <Section id="packages" title="Which package?">
@@ -171,19 +162,19 @@ function MyComponent() {
                 <code className="propName">size</code>
                 <code className="propType">number | string</code>
                 <code className="propDefault">24</code>
-                <span>Width and height. Numbers are pixels; strings accept any CSS unit (e.g. <code>&quot;2rem&quot;</code>).</span>
+                <span>Width and height. A number, or a string of digits, is pixels; any other string is used as given (<code>&quot;2rem&quot;</code>, <code>&quot;100%&quot;</code>, <code>&quot;var(--icon-size)&quot;</code>).</span>
               </div>
               <div className="propsRow">
                 <code className="propName">color</code>
                 <code className="propType">string</code>
-                <code className="propDefault">currentColor</code>
-                <span>Fill color. Defaults to inheriting the text color of the parent element.</span>
+                <code className="propDefault">inherited</code>
+                <span>Any CSS color. Omit it to inherit the text color of the parent element.</span>
               </div>
               <div className="propsRow">
-                <code className="propName">viewBox</code>
+                <code className="propName">title</code>
                 <code className="propType">string</code>
-                <code className="propDefault">0 0 24 24</code>
-                <span>SVG viewBox. Rarely needs overriding — every icon is drawn on the same canvas.</span>
+                <code className="propDefault">—</code>
+                <span>Accessible name, rendered as a <code>&lt;title&gt;</code> inside the svg. See <a href="#accessibility" className="docsLink">Accessibility</a>.</span>
               </div>
               <div className="propsRow">
                 <code className="propName">className</code>
@@ -201,7 +192,8 @@ function MyComponent() {
             <p className="docsPara">
               Components render real <code>&lt;svg&gt;</code> elements, so every standard SVG
               attribute works too — <code>onClick</code>, <code>aria-*</code>, <code>data-*</code>,{' '}
-              <code>role</code>, and the rest.
+              <code>role</code>, and the rest. Icons forward their <code>ref</code> to the{' '}
+              <code>&lt;svg&gt;</code>, and work in both Client and Server Components.
             </p>
 
             <h3 className="subsectionTitle">Sizing</h3>
@@ -228,7 +220,7 @@ function MyComponent() {
           <Section id="typescript" title="TypeScript">
             <p className="docsPara">
               Full type definitions are included. <code>IconProps</code> is exported for building
-              wrapper components.
+              wrapper components, and <code>IconComponent</code> for accepting an icon as a prop.
             </p>
             <CodeBlock>{`import { GyeNyame, type IconProps } from '@ghicons/react';
 
@@ -250,11 +242,11 @@ const IconButton = ({ label, ...iconProps }: IconButtonProps) => (
               paths. No build step, no framework.
             </p>
             <CodeBlock>{`npm install ghicons`}</CodeBlock>
-            <CodeBlock>{`<img src="node_modules/ghicons/svg/adinkra/GyeNyame.svg" alt="Gye Nyame">`}</CodeBlock>
+            <CodeBlock>{`<img src="node_modules/ghicons/svg/GyeNyame.svg" alt="Gye Nyame">`}</CodeBlock>
             <p className="docsPara">
               Or straight from a CDN, with no install at all:
             </p>
-            <CodeBlock>{`<img src="https://unpkg.com/ghicons/svg/adinkra/GyeNyame.svg" alt="Gye Nyame">`}</CodeBlock>
+            <CodeBlock>{`<img src="https://unpkg.com/ghicons@1/svg/GyeNyame.svg" alt="Gye Nyame">`}</CodeBlock>
 
             <div className="callout">
               <p className="calloutTitle">To control the color, inline the SVG</p>
@@ -295,8 +287,9 @@ const IconButton = ({ label, ...iconProps }: IconButtonProps) => (
             <CodeBlock>{`import { icons, categories, getIcon, iconsByCategory } from 'ghicons';
 
 getIcon('gye-nyame');
-// { name: 'GyeNyame', slug: 'gye-nyame', category: 'adinkra',
-//   viewBox: '0 0 24 24', file: 'svg/adinkra/GyeNyame.svg' }
+// { name: 'GyeNyame', title: 'Gye Nyame', slug: 'gye-nyame',
+//   category: 'adinkra', viewBox: '0 0 24 24', file: 'svg/GyeNyame.svg',
+//   meaning: 'Except God — …', keywords: […], references: […] }
 
 iconsByCategory('national');   // [BlackStar, GhanaFlag]
 categories;                    // ['adinkra', 'general', 'national']`}</CodeBlock>
@@ -305,65 +298,51 @@ categories;                    // ['adinkra', 'general', 'national']`}</CodeBloc
             </p>
             <CodeBlock>{`import registry from 'ghicons/registry.json';`}</CodeBlock>
             <p className="docsPara">
-              <code>name</code>, <code>slug</code>, <code>category</code>, <code>viewBox</code> and{' '}
-              <code>file</code> are always present. <code>meaning</code>, <code>keywords</code> and{' '}
-              <code>aliases</code> are optional and are being researched and filled in across the
-              collection — <a href={`${REPO}/blob/master/docs/wiki/Cultural-Guidelines.md`} target="_blank" rel="noopener noreferrer" className="docsLink">contributions welcome ↗</a>.
+              <code>name</code>, <code>title</code>, <code>slug</code>, <code>category</code>,{' '}
+              <code>viewBox</code> and <code>file</code> are always present. <code>meaning</code>,{' '}
+              <code>note</code>, <code>keywords</code>, <code>aliases</code> and{' '}
+              <code>references</code> are optional. The registry is also published as a JSON Schema,{' '}
+              <code>ghicons/registry.schema.json</code>. Every export is listed in the{' '}
+              <a href={`${REPO}/blob/master/docs/API.md`} target="_blank" rel="noopener noreferrer" className="docsLink">API reference ↗</a>.
             </p>
           </Section>
 
           <Section id="accessibility" title="Accessibility">
             <p className="docsPara">
-              Whether an icon is decorative or meaningful depends on how you use it, so GHIcons
-              leaves the decision to you and makes both straightforward.
+              Icons are decorative by default and get <code>aria-hidden=&quot;true&quot;</code>.
+              Give one a <code>title</code> (or an <code>aria-label</code>) and it becomes{' '}
+              <code>role=&quot;img&quot;</code> with that accessible name.
             </p>
             <CodeBlock>{`{/* Meaningful — give it an accessible name */}
-<GyeNyame role="img" aria-label="Gye Nyame symbol" />
+<GyeNyame title="Gye Nyame" />
 
-{/* Decorative — hide it when adjacent text carries the meaning */}
+{/* Decorative — the default: hidden from screen readers */}
 <button>
-  <GyeNyame aria-hidden="true" />
+  <GyeNyame />
   Learn more
 </button>`}</CodeBlock>
             <p className="docsPara">
-              The same applies to an inlined raw SVG. No external CSS file is required in either
-              case — icons are inline SVG with no stylesheet.
+              For an inlined raw SVG, add <code>role=&quot;img&quot;</code> and an{' '}
+              <code>aria-label</code>, or <code>aria-hidden=&quot;true&quot;</code>, yourself. No
+              CSS file is required in either case.
             </p>
           </Section>
 
-          <Section id="migrating" title="Migrating from 0.0.x">
+          <Section id="upgrading" title="Upgrading to 1.0">
             <p className="docsPara">
-              In <code>0.1.0</code>, <code>ghicons</code> became the framework-agnostic core and the
-              React components moved to <code>@ghicons/react</code>. Two steps:
+              <code>1.0.0</code> is the first stable release: names, props and registry fields now
+              change only in a major version. It has no breaking changes of its own; coming from an
+              earlier <code>0.x</code>, these releases need code edits:
             </p>
-            <CodeBlock>{`npm uninstall ghicons
-npm install @ghicons/react`}</CodeBlock>
-            <CodeBlock>{`- import { GyeNyame, Sankofa } from 'ghicons';
-+ import { GyeNyame, Sankofa } from '@ghicons/react';`}</CodeBlock>
+            <ul className="docsList">
+              <li><strong>0.1.0</strong> — <code>ghicons</code> became the framework-agnostic core and the React components moved to <code>@ghicons/react</code>.</li>
+              <li><strong>0.3.0</strong> — SVG files are flat (<code>ghicons/svg/GyeNyame.svg</code>), <code>SankofaHeart</code> is now <code>Sankofa2</code>, icons are decorative by default, and <code>references</code> in the registry are objects rather than strings.</li>
+              <li><strong>0.4.0</strong> — fourteen Adinkra icons were renamed to the spelling their sources use, such as <code>AnanseNtontan</code> → <code>AnanseNtentan</code>.</li>
+            </ul>
             <p className="docsPara">
-              The component API is unchanged. Two icons were also renamed:
-            </p>
-            <div className="propsTable">
-              <div className="propsRow propsHeader">
-                <span>Before</span>
-                <span>After</span>
-                <span>Why</span>
-              </div>
-              <div className="propsRow propsRow3col">
-                <code className="propName">GhanaCedisIcon</code>
-                <code className="propName">GhanaCedi</code>
-                <span>The <code>Icon</code> suffix was redundant. This icon also rendered blank in 0.0.x — its artwork sat outside the declared viewBox — and now displays correctly.</span>
-              </div>
-              <div className="propsRow propsRow3col">
-                <code className="propName">Sankofa1</code>
-                <code className="propName">SankofaHeart</code>
-                <span>It is the stylised heart form of Sankofa. <code>Sankofa</code> itself, the standard bird form, is unchanged.</span>
-              </div>
-            </div>
-            <p className="docsPara">
-              Full details in the{' '}
+              Each step has a guide with the full list:{' '}
               <a href={`${REPO}/blob/master/docs/MIGRATION.md`} target="_blank" rel="noopener noreferrer" className="docsLink">
-                migration guide ↗
+                migration guides ↗
               </a>
               .
             </p>
@@ -402,7 +381,7 @@ npm install @ghicons/react`}</CodeBlock>
 
             <h3 className="subsectionTitle">Ways to contribute</h3>
             <ul className="docsList">
-              <li><strong>Submit a new icon</strong> — add a clean SVG under <code>svg/&lt;category&gt;/</code> and open a PR.</li>
+              <li><strong>Submit a new icon</strong> — add a clean SVG under <code>svg/&lt;category&gt;/</code> in the repo and open a PR.</li>
               <li><strong>Contribute cultural research</strong> — meanings, context and references for symbols already in the collection. No code required, and it is what powers search and the descriptions on this site.</li>
               <li><strong>Submit a non-SVG for conversion</strong> — open an issue with your PNG/JPEG and a volunteer will convert it.</li>
               <li><strong>Request an icon</strong> — open an issue with the symbol name, meaning, and a reference image.</li>
@@ -429,7 +408,7 @@ npm install @ghicons/react`}</CodeBlock>
               </div>
               <div className="propsRow propsRow2col">
                 <code className="propName">Naming</code>
-                <span>PascalCase, e.g. <code>GyeNyame.svg</code>. No numeric suffix, no <code>Icon</code> suffix</span>
+                <span>UpperCamelCase, e.g. <code>GyeNyame.svg</code>. A second form of a symbol is numbered from 2 (<code>Sankofa2</code>); no <code>Icon</code> suffix</span>
               </div>
               <div className="propsRow propsRow2col">
                 <code className="propName">Paths</code>

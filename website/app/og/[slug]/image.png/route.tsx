@@ -24,7 +24,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ slu
   // and a long one runs off the card. 648px is the text column between the
   // symbol and the right edge; 0.55em is a fair average glyph width for this
   // face. OnyankoponAdomNtiBiribiaraBeyeYie is the name that forces the floor.
-  const titleSize = Math.min(84, Math.max(30, Math.round(648 / (icon.name.length * 0.55))))
+  const titleSize = Math.min(84, Math.max(30, Math.round(648 / (icon.title.length * 0.55))))
 
   return new ImageResponse(
     (
@@ -48,7 +48,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ slu
             {categoryLabel(icon.category).toUpperCase()}
           </div>
           <div style={{ fontSize: titleSize, fontWeight: 700, lineHeight: 1.1, marginTop: 12 }}>
-            {icon.name}
+            {icon.title}
           </div>
           {icon.meaning ? (
             <div style={{ fontSize: 32, opacity: 0.8, marginTop: 20, lineHeight: 1.35 }}>

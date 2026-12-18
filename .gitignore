@@ -46,8 +46,10 @@ packages/react/stories/
 # Packed tarballs from `pnpm pack`
 *.tgz
 
-# Website lives in its own git repository
-ghicons_website/
+# Website build output
+website/.next/
+website/out/
+website/next-env.d.ts
 
 # GitHub wiki lives in its own git repository
 ghicons.wiki/

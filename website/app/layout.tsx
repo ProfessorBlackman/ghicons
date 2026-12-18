@@ -4,7 +4,6 @@ import "./globals.css";
 import {openGraphFor} from "./lib/og";
 import {SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL} from "./lib/site";
 import {ThemeProvider} from "./components/theme-provider";
-import MigrationBanner from "./components/migration-banner";
 import React from "react";
 
 const geistSans = Geist({
@@ -63,7 +62,6 @@ export default function RootLayout({
             className={`${geistSans.variable} ${geistMono.variable} ${bricolage.variable} antialiased`}
         >
         <ThemeProvider>
-            <MigrationBanner/>
             {children}
         </ThemeProvider>
         </body>

@@ -3,7 +3,8 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   // The site is fully static — no route handlers, middleware, server actions or
   // image optimisation — so it exports to plain files and can be hosted
-  // anywhere. Deployed to GitHub Pages from .github/workflows/deploy.yml.
+  // anywhere. Deployed to GitHub Pages by .github/workflows/deploy-website.yml
+  // at the repository root.
   output: "export",
 
   // Produces icons/index.html rather than icons.html, so a bare static host

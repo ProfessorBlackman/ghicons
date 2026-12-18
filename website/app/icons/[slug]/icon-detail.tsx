@@ -3,10 +3,10 @@
 import * as React from 'react'
 import Link from 'next/link'
 import * as Icons from '@ghicons/react'
-import type { Icon } from 'ghicons'
+import type { Icon, Reference } from 'ghicons'
 import NavBar from '../../components/nav-bar'
 import { useTheme } from '../../components/theme-provider'
-import { categoryLabel, iconHref, type DocumentedIcon } from '../../lib/icons'
+import { categoryLabel, iconHref } from '../../lib/icons'
 import { REPO_URL } from '../../lib/site'
 import '../icons.css'
 import './icon-detail.css'
@@ -21,27 +21,22 @@ type IconComponent = React.ComponentType<{
 const componentsByName = Icons as unknown as Record<string, IconComponent | undefined>
 
 /**
- * A reference is one citation line, and it usually ends in a URL:
- *
- *   Willis, W. Bruce. The Adinkra Dictionary … (1998)
- *   Carter G. Woodson Center, Berea College — “The Power of Sankofa”, https://…
- *   https://www.adinkrasymbols.org/symbols/gye-nyame/
- *
- * Split the two so the citation reads as a citation and the link is clickable,
- * rather than printing a bare URL in the middle of a sentence.
+ * A reference as one citation line: author, title, publisher and year, in that
+ * order, with whichever are present. The URL is kept apart so the citation
+ * reads as a citation and the link is clickable. A reference with only a URL is
+ * labelled by its host and path.
  */
-function splitReference(reference: string) {
-  const match = reference.match(/(https?:\/\/\S+)\s*$/)
-  if (!match) return { label: reference, href: null }
-
-  const href = match[1].replace(/[.,;]+$/, '')
-  const label = reference.slice(0, match.index).replace(/[\s,—–-]+$/, '').trim()
-  const pretty = href.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')
-  return { label: label || pretty, href }
+function formatReference(reference: Reference) {
+  const href = reference.url ?? null
+  const parts = [reference.author, reference.title, reference.publisher].filter(Boolean)
+  let label = parts.join(', ')
+  if (reference.year) label = label ? `${label} (${reference.year})` : String(reference.year)
+  if (!label && href) label = href.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')
+  return { label, href }
 }
 
 type Props = {
-  icon: DocumentedIcon
+  icon: Icon
   /** The canonical SVG markup, inlined at build time by the page. */
   svg: string
   /** The `ghicons` version this page was built against, for the pinned CDN URL. */
@@ -93,7 +88,7 @@ export default function IconDetail({ icon, svg, version, related }: Props) {
   const cdnUrl = `https://unpkg.com/ghicons@${version}/${icon.file}`
   const jsx = `<${icon.name} size={${size}} color="${color}" />`
   const importLine = `import { ${icon.name} } from '@ghicons/react'`
-  const htmlSnippet = `<img src="${cdnUrl}" alt="${icon.name}" width="${size}" height="${size}">`
+  const htmlSnippet = `<img src="${cdnUrl}" alt="${icon.title}" width="${size}" height="${size}">`
 
   const copy = async (text: string, which: string) => {
     try {
@@ -133,12 +128,12 @@ export default function IconDetail({ icon, svg, version, related }: Props) {
           <span aria-hidden="true">/</span>
           <span className="crumbCategory">{categoryLabel(icon.category)}</span>
           <span aria-hidden="true">/</span>
-          <span aria-current="page">{icon.name}</span>
+          <span aria-current="page">{icon.title}</span>
         </nav>
 
         <header className="detailHead">
           <div>
-            <h1 className="detailTitle">{icon.name}</h1>
+            <h1 className="detailTitle">{icon.title}</h1>
             <p className="detailSub">
               {icon.meaning ?? `One of the ${categoryLabel(icon.category)} symbols in the collection.`}
             </p>
@@ -147,7 +142,7 @@ export default function IconDetail({ icon, svg, version, related }: Props) {
         </header>
 
         <main className="detailCols">
-          <section className="detailStageCard" aria-label={`${icon.name} preview`}>
+          <section className="detailStageCard" aria-label={`${icon.title} preview`}>
             <div className="previewStage detailStage">
               <Symbol name={icon.name} size={size} color={color} svg={svg} />
             </div>
@@ -233,10 +228,10 @@ export default function IconDetail({ icon, svg, version, related }: Props) {
                   <div className="sources">
                     <h3 className="sourcesTitle">Sources</h3>
                     <ul className="sourcesList">
-                      {icon.references.map((reference) => {
-                        const { label: citation, href } = splitReference(reference)
+                      {icon.references.map((reference, i) => {
+                        const { label: citation, href } = formatReference(reference)
                         return (
-                          <li key={reference}>
+                          <li key={i}>
                             {href ? (
                               <a href={href} target="_blank" rel="noopener noreferrer">
                                 {citation}
@@ -345,7 +340,7 @@ export default function IconDetail({ icon, svg, version, related }: Props) {
                   <div className="iconWrap" aria-hidden="true">
                     <Symbol name={other.name} size={28} color={themeColor} />
                   </div>
-                  <div className="iconName">{other.name}</div>
+                  <div className="iconName">{other.title}</div>
                 </Link>
               ))}
             </div>

@@ -1,7 +1,7 @@
 /* Landing page.
 
    The visual idea is adinkra cloth: symbols stamped in a grid, divided by
-   comb-drawn lines (nkyimu). The cloth panel in the hero is the one bold
+   comb-drawn lines (nkyemu). The cloth panel in the hero is the one bold
    element; everything below it stays quiet so the symbols carry the page. */
 
 .homeRoot {
@@ -123,7 +123,7 @@
   overflow: hidden;
 }
 
-/* nkyimu — the dividing lines are drawn with a comb, so they read as a set of
+/* nkyemu — the dividing lines are drawn with a comb, so they read as a set of
    fine parallel striations rather than a single hairline. */
 .clothCell {
   position: relative;
