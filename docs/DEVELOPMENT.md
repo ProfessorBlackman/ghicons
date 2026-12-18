@@ -99,7 +99,16 @@ New tooling should come with tests for its pipeline invariants.
 
 ## Website
 
-`ghicons_website/` is a separate repository consuming the **published** package. To try unreleased changes, use `pnpm link` or `pnpm pack`, and undo it before committing. Commit website changes in its own repo.
+`website/` is the Next.js site at [ghicons.methuselah.site](https://ghicons.methuselah.site). It is a workspace package that links `ghicons` and `@ghicons/react` from `packages/`, so it always shows the icons in the repo. Build the packages first; their outputs aren't committed:
+
+```bash
+pnpm build                # the packages
+pnpm run website:dev      # http://localhost:3000
+pnpm run website:build    # static export to website/out/
+pnpm -C website lint      # Next's own lint rules; the root `pnpm lint` skips website/
+```
+
+`deploy-website.yml` checks the site on pull requests that touch it or the icons, and deploys it to GitHub Pages on every push to `master`, so the live site changes with each release. See [website/README.md](../website/README.md).
 
 ## Changing the icon system
 

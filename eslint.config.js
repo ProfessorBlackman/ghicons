@@ -10,9 +10,9 @@ export default tseslint.config(
       'dist',
       'storybook-static',
       '.storybook',
-      // Separate git repository with its own eslint config — linting it from
-      // here reports on code this repo does not own.
-      'ghicons_website',
+      // Next.js app with its own eslint config (Next's rules); linted by
+      // `pnpm -C website lint`, not by the library config.
+      'website',
     ],
   },
   {

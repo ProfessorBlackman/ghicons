@@ -63,6 +63,7 @@ cd ghicons
 pnpm install
 pnpm run generate     # required first: generated files are not committed
 pnpm run dev          # icon browser playground
+pnpm build && pnpm run website:dev   # the website, at http://localhost:3000
 ```
 
 See [DEVELOPMENT.md](docs/DEVELOPMENT.md).
