@@ -1,4 +1,4 @@
-# Migration v2 — `0.1.x` → `0.2.0`
+# Migration v2: `0.1.x` → `0.2.0`
 
 **Icons and components are unchanged.** If you never read the registry, just upgrade.
 
@@ -22,7 +22,7 @@ The field always held the icon count; the old name looked like a timestamp.
 | `note` | `string` | Origin, variations or contested readings |
 | `references` | `string[]` | Sources, present wherever `meaning` or `note` is |
 
-All of these remain optional — new icons may arrive before their research:
+All of these are still optional, because a new icon might arrive before its research does:
 
 ```js
 const label = icon.meaning ?? icon.name;

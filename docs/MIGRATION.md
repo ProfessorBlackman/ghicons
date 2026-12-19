@@ -1,6 +1,6 @@
 # Migration Guides
 
-One guide per breaking release. Guide numbers are not GHIcons versions — `MIGRATION_v2.md` is the second guide, not GHIcons `2.0`.
+There's one guide for each release that broke something. The guide numbers aren't GHIcons versions: `MIGRATION_v2.md` is the second guide, not a guide for GHIcons `2.0`.
 
 | You are on | Upgrading to | Guide |
 |---|---|---|

@@ -1,4 +1,4 @@
-# Migration v1 — `ghicons` 0.0.x → 0.1.0
+# Migration v1: `ghicons` 0.0.x → 0.1.0
 
 **The `ghicons` name now belongs to the framework-agnostic core. React components moved to `@ghicons/react`.** The artwork, props and `currentColor` behaviour are unchanged.
 
@@ -23,7 +23,7 @@ Replace `from "ghicons"` with `from "@ghicons/react"` across your project:
 | `GhanaCedisIcon` | `GhanaCedi` |
 | `Sankofa1` | `SankofaHeart` (the heart form; `Sankofa` is unchanged) |
 
-`GhanaCedisIcon` rendered **blank** in every `0.0.x` release because its artwork sat outside the 24×24 viewBox. `GhanaCedi` renders correctly — remove any workaround or custom `viewBox` you added.
+`GhanaCedisIcon` rendered **blank** in every `0.0.x` release because its artwork sat outside the 24×24 viewBox. `GhanaCedi` renders correctly, so you can remove any workaround or custom `viewBox` you added.
 
 ## Everyone else
 

@@ -43,9 +43,9 @@ Add or edit `svg/<category>/<Name>.svg` following [ICON-SPEC.md](ICON-SPEC.md), 
 pnpm run validate && pnpm run generate && pnpm run dev
 ```
 
-Validation covers the whole collection, not just your change — that is deliberate.
+Validation checks the whole collection, including icons you didn't touch. That's on purpose.
 
-**Metadata** goes in `metadata/<category>/<Name>.json` ([rules](ICON-SPEC.md#authoring-metadata)). A `meaning` without `references` fails validation. Every icon has a meaning today, so the useful work is improving sources — e.g. replacing a single reference site with Willis, Arthur, Rattray or an institution.
+**Metadata** goes in `metadata/<category>/<Name>.json` ([rules](ICON-SPEC.md#authoring-metadata)). A `meaning` without `references` fails validation. Every icon has a meaning now, so the useful work is improving the sources, for example adding Willis, Arthur, Rattray or an institution where an icon only cites one website.
 
 **Renaming or deleting** is a breaking change. Move the metadata with the artwork, or validation flags the orphan:
 
@@ -55,7 +55,7 @@ git mv metadata/adinkra/OldName.json metadata/adinkra/NewName.json
 pnpm run generate
 ```
 
-A stale export that survives regeneration is a generator bug — report it.
+If an old export survives regeneration, that's a bug in the generator. Please report it.
 
 ## Generation
 
@@ -68,7 +68,7 @@ A stale export that survives regeneration is a generator bug — report it.
 | `packages/react/stories/**` | `generate:stories` |
 | `packages/react/dist/**` | `build:react` |
 
-Generated code never appears in PRs — review the SVG and the generator.
+Generated code never appears in pull requests, so review the SVG and the generator instead.
 
 ## Packaging
 
@@ -99,7 +99,16 @@ New tooling should come with tests for its pipeline invariants.
 
 ## Website
 
-`ghicons_website/` is a separate repository consuming the **published** package. To try unreleased changes, use `pnpm link` or `pnpm pack`, and undo it before committing. Commit website changes in its own repo.
+`website/` is the Next.js site at [ghicons.methuselah.site](https://ghicons.methuselah.site). It is a workspace package that links `ghicons` and `@ghicons/react` from `packages/`, so it always shows the icons in the repo. Build the packages first; their outputs aren't committed:
+
+```bash
+pnpm build                # the packages
+pnpm run website:dev      # http://localhost:3000
+pnpm run website:build    # static export to website/out/
+pnpm -C website lint      # Next's own lint rules; the root `pnpm lint` skips website/
+```
+
+`deploy-website.yml` checks the site on pull requests that touch it or the icons, and deploys it to GitHub Pages on every push to `master`, so the live site changes with each release. See [website/README.md](../website/README.md).
 
 ## Changing the icon system
 
@@ -113,7 +122,7 @@ Spec, naming, registry schema or API changes affect every consumer. State the pr
 | Icon is cropped, off-centre or blank | `viewBox` isn't `0 0 24 24` |
 | Icon is invisible or white-on-white | Hardcoded `fill`; use `currentColor` |
 | Export exists for a deleted icon | `pnpm run clean && pnpm run generate`; if it persists, it's a generator bug |
-| Validation fails on an icon you didn't touch | Expected — fix or flag it; don't narrow the validator |
+| Validation fails on an icon you didn't touch | That's expected. Fix it or flag it, but don't make the validator skip it |
 | Storybook shows no stories | `pnpm run generate:stories` |
 | React warns "Invalid DOM property" | Add the attribute to `toJsxAttributes` in `tools/generators/react.mjs` |
 | Website doesn't show changes | It uses the published package; release or link locally |

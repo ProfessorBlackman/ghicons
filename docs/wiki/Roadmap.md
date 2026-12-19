@@ -1,81 +1,64 @@
 # Roadmap
 
-GHIcons 1.0 is a stable, framework-independent collection of Ghanaian symbols, growing from its React beginnings toward more symbols and frameworks.
+GHIcons 1.0 is out. Icon names, the React props and the registry format are now stable, and they'll only change in a major version ([what that promise covers](https://github.com/ProfessorBlackman/ghicons/blob/dev/docs/API.md#stability)). From here I want to add more symbols, and then more frameworks.
 
-| Phase | Goal | Status |
+| Version | Focus | Status |
 |---|---|---|
-| `v0.1` | Framework-agnostic core: raw SVG + registry, monorepo, collection on-spec | ✅ Shipped |
-| `v0.2` | Staged pipeline, authored metadata, registry-driven tooling | ✅ Done |
-| `v1.0` | Stable icon contract, registry schema and React API | ✅ Shipped |
-| `v1.x` | More symbols; search, downloads, CDN; multicolour | 🚧 Next; discovery mostly shipped |
-| `v2.x` | Web Components, Vue, Svelte, Flutter; API and tooling | Planned |
-| `v3.x` | Broader African cultural coverage | Exploratory |
+| `v0.1` to `v0.4` | Framework-independent core, build pipeline, metadata, naming | Done |
+| `v1.0` | Stable icons, registry and React API | Released |
+| `v1.x` | More symbols, colour support, downloads and a CDN | Working on it |
+| `v2.x` | Web Components, Vue, Svelte, Flutter | Planned |
+| `v3.x` | Symbols from beyond Ghana | Maybe |
 
-**Next:** v1.x, more symbols and category packs, all within the [1.0 contract](https://github.com/ProfessorBlackman/ghicons/blob/dev/docs/API.md#stability).
+A few things I try to stick to:
 
-## Principles
+- Each icon is drawn once, as an SVG. Framework packages are generated from it, never maintained by hand.
+- Get one framework beyond React working well before adding lots of them.
+- A correct icon matters more than a bigger collection.
 
-- One canonical SVG source; never a separately maintained per-framework copy.
-- Prove the abstraction with one non-React consumer before building many adapters.
-- Accuracy over icon count.
+## Done so far
 
-## ✅ v0.1 — Framework-agnostic core
+**0.1:** Split the project into `ghicons` (SVGs and a registry, usable anywhere) and `@ghicons/react`. Fixed 103 icons that had a hardcoded white fill, and set up validation of the whole collection in CI.
 
-- [x] pnpm monorepo; `ghicons` is the core, React moved to `@ghicons/react`
-- [x] Optimised SVGs at stable paths, plus `registry.json`
-- [x] Collection brought on-spec: 103 hardcoded fills fixed, `GhanaCedi` re-scoped and renamed, `Sankofa1` → `SankofaHeart`
-- [x] Whole-collection validation in CI
-- [x] LICENSE and package entry-point fixes
+**0.2:** Rebuilt the build pipeline so output is reproducible and renames don't leave old files behind. Added the `metadata/` folder, and wrote meanings, keywords and sources for all 106 icons. Made React icons accessible (decorative by default, named with `title` or `aria-label`), and added tests and Storybook.
 
-## ✅ v0.2 — Pipeline and metadata
+**0.3 and 0.4:** Settled the naming rules (UpperCamelCase names, sentence-case titles, a second form of a symbol numbered from 2), flattened the published file paths, and published the registry format as a JSON Schema. In 0.4, fourteen Adinkra names were corrected to the spelling their sources use.
 
-- [x] Staged pipeline with a canonical icon representation
-- [x] Rebuilt (not appended) exports; clean renames and deletions; reproducible output
-- [x] Authored metadata in `metadata/`, validated and merged into the registry
-- [x] Meanings, keywords and references for all 106 icons; aliases for 68
-- [x] Playground and website read the registry
-- [x] React: `aria-label`/`title` and `data-testid` support; icons decorative by default
-- [x] React: tests (generator invariants, every icon renders) and verified tree-shaking
-- [x] React: full Storybook coverage (accessibility stories, meanings, gallery; built in CI)
+**1.0:** No contract changes since 0.4. Added a full [API reference](https://github.com/ProfessorBlackman/ghicons/blob/dev/docs/API.md) that's checked against the real exports on every release, and moved publishing to npm trusted publishing.
 
-## ✅ v1.0 — Stable GHIcons
+## v1.x: more symbols
 
-1.0 means the icon contract, registry format and React API are stable enough to depend on.
+The symbols I'd like to add next:
 
-- [x] Naming: UpperCamelCase names, sentence-case titles, numbered shape variants (`Sankofa`, `Sankofa2`), reserved style suffixes
-- [x] Flat published paths (`ghicons/svg/GyeNyame.svg`); category only in the registry
-- [x] Registry contract published as a JSON Schema; `references` as objects
-- [x] React API: `forwardRef`, `displayName`, `color` as CSS colour, a stated `size` rule; typed and tested
-- [x] Release 0.3.0 with these changes
-- [x] Release 0.4.0 with the spelling fixes from the icon review
-- [x] Release 1.0 with no further contract changes
-- [x] The most widely recognised Adinkra symbols, reviewed for consistency, names and descriptions
-- [x] Complete public API reference, with a stability promise (docs/API.md), checked against the exports on every release
+- **More Adinkra:** starting with Adwera, Ohene Aniwa, Mmra Krado and Abode Santann. Each one needs artwork, and its meaning checked against Willis or Arthur, before it goes in.
+- **State symbols:** the coat of arms, the Independence Arch and others.
+- **Money and trade:** cedi variants and trade motifs.
+- **Ceremonial objects:** the Golden Stool and others.
+- **Kente motifs.**
+- **Ghanaian institutions and movements.**
+- **Brands,** last of all, and only with permission and a clear way for an owner to ask for removal.
 
-## v1.x — Collection and discovery
+Many of these aren't a single colour in real life, which is why colour support comes first.
 
-**New symbols:** Coat of Arms, Independence Arch and other state symbols; Cedi variants and trade motifs; the Golden Stool and ceremonial objects; Kente-inspired motifs; marks of Ghanaian institutions and movements. Ghanaian brands come last, and only with a clear permission and removal policy. Many of these need multicolour support.
+- [x] Website with search, category filters and a page for every icon
+- [x] Website moved into this repository and deployed with each release
+- [ ] Colour support, for icons flagged as multicolour in the registry
+- [ ] Downloadable packs per category
+- [ ] A versioned CDN run by the project (unpkg serves the files today), with a manifest
+- [ ] Style variants (filled, outline, weights)
 
-**More Adinkra symbols:** well-known symbols not yet in the set, starting with Adwera, Ohene Aniwa, Mmra Krado and Abode Santann. Each needs artwork and its meaning checked against Willis or Arthur before it is added.
+## v2.x: more frameworks
 
-- [x] Website search, category filters, per-icon pages, meanings, copy/download, usage snippets, related icons
-- [ ] Category packs and ZIPs
-- [ ] Project-owned versioned CDN (unpkg serves the package today) and a manifest endpoint
-- [ ] Multicolour/duotone support (only for icons flagged as multicolour in the registry)
-- [ ] Icon variants (filled/outline/weight)
+Web Components first, since they cover plain HTML, Django, Laravel, WordPress, Astro and Angular in one go. Then Vue, Svelte and Flutter, depending on demand and on whether someone can help maintain them. After that, maybe a CLI, an icon picker, and Figma or editor plugins.
 
-## v2.x — More frameworks
+## v3.x: beyond Ghana
 
-Web Components first (covering plain HTML, Django, Laravel, WordPress, Astro and Angular), then Vue, Svelte and Flutter, driven by demand and maintainer availability. Later: a read-only icon API, CLI, pickers, Figma and editor integrations.
+Possibly symbols from the Akan diaspora and ones shared across West Africa, but only if the research is solid and people who know the symbols are involved. I don't want GHIcons to turn into a generic "African icon pack".
 
-## v3.x — Broader African scope
+## Ongoing: checking the meanings
 
-Possibly Akan diaspora and shared West African symbols, only if accurate research and community support exist. Not a generic "African icon pack".
-
-## Ongoing: cultural review
-
-All 106 meanings are sourced (Willis, Arthur, Rattray, institutions) but none has been checked by someone who knows the symbols first-hand. Reviews are welcome at any time through the [Cultural Review form](https://github.com/ProfessorBlackman/ghicons/issues/new?template=cultural_review.yml); they don't gate any release. See the [Cultural Guidelines](Cultural-Guidelines).
+All 106 meanings cite their sources, but nobody who knows the symbols first-hand has checked them yet. If you can, please use the [cultural review form](https://github.com/ProfessorBlackman/ghicons/issues/new?template=cultural_review.yml) at any time. Releases don't wait on it. The [Cultural Guidelines](Cultural-Guidelines) explain what's useful.
 
 ## Suggestions
 
-Open an [issue](https://github.com/ProfessorBlackman/ghicons/issues) or [discussion](https://github.com/ProfessorBlackman/ghicons/discussions). Feedback on which frameworks and categories to prioritise is especially useful.
+Open an [issue](https://github.com/ProfessorBlackman/ghicons/issues) or start a [discussion](https://github.com/ProfessorBlackman/ghicons/discussions). I'd especially like to hear which frameworks and which kinds of symbols you want first.

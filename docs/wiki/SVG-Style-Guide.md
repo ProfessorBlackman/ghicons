@@ -1,8 +1,8 @@
 # SVG Style Guide
 
-How to draw and prepare an icon in practice. The rules themselves are in the [Icon Specification](../blob/dev/docs/ICON-SPEC.md), which is what validation enforces.
+This page is the practical side of drawing and preparing an icon. The rules themselves are in the [icon specification](../blob/dev/docs/ICON-SPEC.md), and that's what the validator checks.
 
-## Template
+## Starting point
 
 ```svg
 <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
@@ -12,31 +12,31 @@ How to draw and prepare an icon in practice. The rules themselves are in the [Ic
 
 ## Colour
 
-**Never hardcode colours** — not `#000`, `black`, `white` or Ghana gold. Use `currentColor` so consumers control the colour. A hardcoded fill is hidden in React but shows up in the raw SVG; 103 of the first 106 icons once shipped with `fill='#fff'` this way.
+Don't hardcode any colour, including `#000`, `black`, `white` or Ghana gold. Use `currentColor` so whoever uses the icon can set the colour. A hardcoded fill can hide in React but shows up in the raw SVG. That's how 103 of the first 106 icons once shipped with `fill='#fff'`.
 
-Multicolour symbols (flag, coat of arms, Kente) are drawn as monochrome silhouettes for now; `GhanaFlag` is the reference.
+Symbols that have several colours in real life (the flag, the coat of arms, Kente) are drawn as single-colour silhouettes for now. Use `GhanaFlag` as the example to follow.
 
 ## Fill vs stroke
 
-Prefer fills. If a symbol needs strokes, use `stroke="currentColor" fill="none"` with a `stroke-width` of `1.5` or `2`.
+Use fills where you can. If a symbol needs strokes, use `stroke="currentColor" fill="none"` with a `stroke-width` of `1.5` or `2`.
 
 ## Canvas
 
-Fill the 24×24 canvas, leaving about 1–2px of margin. Content at the very edge can clip; content floating in whitespace looks smaller than its neighbours. Validation fails anything closer than 0.5px to an edge.
+Fill the 24×24 canvas, leaving 1 to 2px of margin. Anything right at the edge can get clipped, and a symbol with lots of empty space around it looks smaller than the icons next to it. The validator rejects anything closer than 0.5px to an edge.
 
 ## Level of detail
 
-Recognisability beats perfect reproduction. Simplify details that turn to noise at small sizes, prefer a well-known simplified form, and check the icon at 24px and 48px.
+Being recognisable matters more than being an exact copy. Simplify details that turn to noise at small sizes, use the simplified form people already know if there is one, and look at the icon at 24px and 48px before you submit it.
 
 ## Clean paths
 
-Before submitting, remove:
+Before you submit, remove:
 
 - editor metadata (`<metadata>`, `sodipodi:*`, `inkscape:*`, `<desc>`)
 - unnecessary `<g>` groups and wrapper transforms (apply them to the path)
 - empty elements
 
-Merge paths that form one shape.
+Also merge paths that make up a single shape.
 
 ```svg
 <!-- Before -->
@@ -53,19 +53,21 @@ Merge paths that form one shape.
 
 ## Not allowed
 
-`<image>` elements, base64 data, external URLs, `<script>`, or `@import`. Retrace raster sources as vector paths.
+No `<image>` elements, base64 data, external URLs, `<script>` or `@import`. If you started from a raster image, trace it as vector paths.
 
 ## Naming
 
-UpperCamelCase, named after the symbol: `GyeNyame.svg`, not `GyeNyameIcon.svg`. A second traditional form of a symbol takes the next number, from 2: `Sankofa2.svg` beside `Sankofa.svg`, never `Sankofa1.svg`. Names may not end in a suffix reserved for style variants (`Outline`, `Filled`, `Duotone`…). Put it in `svg/adinkra/`, `svg/general/` or `svg/national/`. The filename becomes the identifier everywhere, so renaming later is a breaking change.
+Name the file after the symbol, in UpperCamelCase: `GyeNyame.svg`, without an `Icon` suffix. If a symbol has a second traditional form, number it from 2, so `Sankofa2.svg` sits next to `Sankofa.svg` (there's no `Sankofa1.svg`). Don't end a name with a word reserved for style variants, like `Outline`, `Filled` or `Duotone`. Put the file in `svg/adinkra/`, `svg/general/` or `svg/national/`.
 
-Run `pnpm run validate` before pushing — it applies the same checks as CI.
+The file name becomes the icon's name everywhere, including the React component, so changing it later is a breaking change. It's worth getting right the first time.
+
+Run `pnpm run validate` before you push. It runs the same checks as CI.
 
 ## Tools
 
-- [Inkscape](https://inkscape.org) — free vector editor for tracing and cleanup
-- [Vectorizer.ai](https://vectorizer.ai) — raster to SVG
-- [SVGOMG](https://jakearchibald.github.io/svgomg/) — browser-based optimiser
-- [SVG Viewer](https://www.svgviewer.dev) — preview and inspect SVG code
+- [Inkscape](https://inkscape.org): a free vector editor, good for tracing and cleaning up
+- [Vectorizer.ai](https://vectorizer.ai): turns a raster image into an SVG
+- [SVGOMG](https://jakearchibald.github.io/svgomg/): an SVG optimiser that runs in the browser
+- [SVG Viewer](https://www.svgviewer.dev): preview an SVG and inspect its code
 
-Unsure? Post your SVG in [Discussions](../discussions) or open a draft PR.
+If you're not sure about something, post your SVG in [Discussions](../discussions) or open a draft pull request and I'll take a look.

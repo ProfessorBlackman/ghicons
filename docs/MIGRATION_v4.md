@@ -1,4 +1,4 @@
-# Migration v4 — `0.3.x` → `0.4.0`
+# Migration v4: `0.3.x` → `0.4.0`
 
 ## Fourteen icons are renamed to their usual spelling
 

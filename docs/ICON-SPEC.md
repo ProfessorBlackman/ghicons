@@ -21,20 +21,20 @@ What makes a valid GHIcon. This describes the canonical SVG, not any framework's
 
 - Valid SVG with a single `<svg>` root
 - `viewBox` exactly `0 0 24 24`
-- `width`/`height` of `24` (advisory — integrations override them)
+- `width`/`height` of `24` (only a hint, since integrations set their own)
 - Vector geometry only
 
 Strip editor metadata, redundant groups and empty elements where you can; the pipeline also optimises with SVGO.
 
-**Why the exact viewBox matters:** generated components default to `0 0 24 24`, so an icon drawn on another canvas is silently clipped — `GhanaCedisIcon` rendered blank throughout `0.0.x` for this reason.
+The exact viewBox matters because the generated components assume `0 0 24 24`. An icon drawn on any other canvas gets clipped without any warning. That's why `GhanaCedisIcon` rendered blank in every `0.0.x` release.
 
 ## Colour
 
-Filled geometry uses `fill="currentColor"`; stroked geometry uses `fill="none" stroke="currentColor"`. **No other colour value is allowed anywhere** — root, paths or `<style>`.
+Filled geometry uses `fill="currentColor"`; stroked geometry uses `fill="none" stroke="currentColor"`. No other colour value is allowed anywhere: not on the root, on paths, or in a `<style>`.
 
 This lets the icon inherit colour like text in every integration. A hardcoded colour breaks that: a white fill is hidden in React (the generator replaces the root tag) but renders white-on-white as a raw SVG.
 
-Multicolour symbols (flag, coat of arms, Kente) ship as monochrome silhouettes for now — `GhanaFlag` is the reference. Don't add palette colours ahead of [multicolour support](#future-extensions).
+Symbols with several colours in real life (the flag, the coat of arms, Kente) are single-colour silhouettes for now, following `GhanaFlag`. Please don't add colours before [colour support](#future-extensions) exists.
 
 ## Geometry
 
@@ -101,7 +101,7 @@ A category is a directory under `svg/` (`adinkra`, `general`, `national`). Its n
       "category": "adinkra",
       "viewBox": "0 0 24 24",
       "file": "svg/GyeNyame.svg",
-      "meaning": "Except God — the omnipotence and supremacy of God in all affairs",
+      "meaning": "Except God: the omnipotence and supremacy of God in all affairs",
       "keywords": ["god", "supremacy", "omnipotence", "faith"],
       "references": [
         { "title": "The Adinkra Dictionary", "author": "W. Bruce Willis", "year": 1998 },
@@ -129,11 +129,11 @@ The contract is published as a JSON Schema, [`ghicons/registry.schema.json`](../
 
 ### Authoring metadata
 
-Authored fields live in `metadata/`, one JSON file per icon mirroring its SVG path (`metadata/adinkra/GyeNyame.json`). Never edit the generated registry — it is rebuilt every run.
+Authored fields live in `metadata/`, one JSON file per icon mirroring its SVG path (`metadata/adinkra/GyeNyame.json`). Don't edit the generated registry; it's rebuilt on every run.
 
 ```json
 {
-  "meaning": "Except God — the omnipotence and supremacy of God in all affairs",
+  "meaning": "Except God: the omnipotence and supremacy of God in all affairs",
   "note": "Regional readings differ in emphasis; see the references.",
   "keywords": ["god", "supremacy", "omnipotence", "faith"],
   "references": [
@@ -184,7 +184,7 @@ The pipeline runs SVGO. Optimisation must never change how an icon looks; a visu
 
 ## Validation
 
-`pnpm run validate` runs locally and in CI, across the **entire collection** on every run — checking only changed files is how 103 icons once drifted to `fill='#fff'`.
+`pnpm run validate` runs locally and in CI, and it checks the whole collection every time. When only changed files were checked, 103 icons ended up with `fill='#fff'` without anyone noticing.
 
 | Check | Requirement |
 |---|---|
@@ -207,7 +207,7 @@ Never edit generated components or keep per-framework copies of an SVG.
 
 ## Known exceptions
 
-None — every icon meets this spec. Exceptions, when they exist, are listed in `tools/validate.mjs` so they warn instead of fail, while new violations still fail.
+None. Every icon meets this spec. If an exception is ever needed, it goes in `tools/validate.mjs`, where it produces a warning instead of a failure. New violations still fail.
 
 Fixed in `0.1.0`: `GhanaCedisIcon` (off-canvas, rendered blank) became `GhanaCedi`; 103 hardcoded `fill='#fff'` became `currentColor`; `Sankofa1` became `SankofaHeart`.
 
@@ -229,7 +229,7 @@ Full policy: [Release Process](wiki/Release-Process.md).
 
 ## Future extensions
 
-- **Multicolour / duotone** — opt-in with a declared palette and a registry flag
-- **Style variants** — filled/outline/weight/duotone, named with the [reserved suffixes](#reserved-suffixes)
+- **Colour and duotone:** opt-in, with a declared palette and a registry flag
+- **Style variants:** filled, outline, weights and duotone, named with the [reserved suffixes](#reserved-suffixes)
 - **16px-optimised set**, if needed
 - **Structured provenance** and **localised names** in Ghanaian languages
